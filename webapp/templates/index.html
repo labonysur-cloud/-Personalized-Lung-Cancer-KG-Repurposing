@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BGLC-KG · NSCLC Knowledge Graph Platform</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- vis.js Network -->
+    <link href="https://cdn.jsdelivr.net/npm/vis-network@9.1.9/dist/dist/vis-network.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<!-- ═══════════════════════════════ NAVBAR ═══════════════════════════════ -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+    <div class="container-fluid px-4">
+        <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="#">
+            <i class="bi bi-diagram-3-fill brand-icon"></i>
+            <span>BGLC-KG</span>
+        </a>
+        <span class="navbar-text text-light opacity-75 small d-none d-md-block">
+            Bangladeshi Lung Cancer Knowledge Graph · NSCLC Drug Repurposing Platform
+        </span>
+        <span id="audit-badge" class="badge bg-success ms-auto d-none">
+            <i class="bi bi-shield-check me-1"></i>Real Data Only
+        </span>
+    </div>
+</nav>
+
+<!-- ═══════════════════════════════ TABS ════════════════════════════════ -->
+<div class="bg-white border-bottom shadow-sm">
+    <div class="container-fluid px-4">
+        <ul class="nav nav-tabs border-0" id="mainTabs" role="tablist">
+            <li class="nav-item">
+                <button class="nav-link active tab-btn" data-bs-toggle="tab" data-bs-target="#tab-dashboard" type="button">
+                    <i class="bi bi-bar-chart-fill me-1"></i>KG Dashboard
+                </button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link tab-btn" data-bs-toggle="tab" data-bs-target="#tab-graph" type="button" id="tab-graph-btn">
+                    <i class="bi bi-diagram-3-fill me-1"></i>Graph Explorer
+                </button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link tab-btn" data-bs-toggle="tab" data-bs-target="#tab-drugs" type="button" id="tab-drugs-btn">
+                    <i class="bi bi-capsule me-1"></i>Drug Library
+                </button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link tab-btn" data-bs-toggle="tab" data-bs-target="#tab-inference" type="button">
+                    <i class="bi bi-cpu-fill me-1"></i>Patient Inference
+                </button>
+            </li>
+        </ul>
+    </div>
+</div>
+
+<!-- ═══════════════════════════ TAB CONTENT ══════════════════════════════ -->
+<div class="tab-content container-fluid px-4 py-4" id="mainTabsContent">
+
+    <!-- ─────────────────────── TAB 1: DASHBOARD ─────────────────────── -->
+    <div class="tab-pane fade show active" id="tab-dashboard" role="tabpanel">
+
+        <!-- Stat Cards Row -->
+        <div class="row g-3 mb-4" id="stat-cards">
+            <div class="col-6 col-md-3 col-xl-2">
+                <div class="stat-card card border-0 shadow-sm h-100 text-center py-3">
+                    <div class="stat-icon text-primary"><i class="bi bi-diagram-3-fill"></i></div>
+                    <div class="stat-value" id="stat-nodes">—</div>
+                    <div class="stat-label">KG Nodes</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3 col-xl-2">
+                <div class="stat-card card border-0 shadow-sm h-100 text-center py-3">
+                    <div class="stat-icon text-success"><i class="bi bi-share-fill"></i></div>
+                    <div class="stat-value" id="stat-edges">—</div>
+                    <div class="stat-label">KG Edges</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3 col-xl-2">
+                <div class="stat-card card border-0 shadow-sm h-100 text-center py-3">
+                    <div class="stat-icon text-info"><i class="bi bi-capsule-pill"></i></div>
+                    <div class="stat-value" id="stat-drugs">—</div>
+                    <div class="stat-label">Drugs</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3 col-xl-2">
+                <div class="stat-card card border-0 shadow-sm h-100 text-center py-3">
+                    <div class="stat-icon text-warning"><i class="bi bi-person-lines-fill"></i></div>
+                    <div class="stat-value" id="stat-samples">—</div>
+                    <div class="stat-label">GENIE Samples</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3 col-xl-2">
+                <div class="stat-card card border-0 shadow-sm h-100 text-center py-3">
+                    <div class="stat-icon text-danger"><i class="bi bi-activity"></i></div>
+                    <div class="stat-value" id="stat-variants">—</div>
+                    <div class="stat-label">Somatic Variants</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3 col-xl-2">
+                <div class="stat-card card border-0 shadow-sm h-100 text-center py-3">
+                    <div class="stat-icon text-purple"><i class="bi bi-bezier2"></i></div>
+                    <div class="stat-value" id="stat-pathways">—</div>
+                    <div class="stat-label">Reactome Pathways</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Node / Edge Type Breakdown -->
+        <div class="row g-3 mb-4">
+            <div class="col-md-6">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-header bg-white fw-bold border-0 pb-0 pt-3">
+                        <i class="bi bi-pie-chart-fill me-2 text-primary"></i>Node Type Composition
+                    </div>
+                    <div class="card-body">
+                        <div id="node-type-bars"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-header bg-white fw-bold border-0 pb-0 pt-3">
+                        <i class="bi bi-diagram-2-fill me-2 text-success"></i>Edge Relation Counts
+                    </div>
+                    <div class="card-body">
+                        <div id="edge-type-bars"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Data Sources -->
+        <div class="row g-3 mb-4">
+            <div class="col-12">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-white fw-bold border-0 pb-0 pt-3">
+                        <i class="bi bi-database-fill me-2 text-info"></i>Integrated Data Sources
+                    </div>
+                    <div class="card-body">
+                        <div id="data-sources-list" class="row g-2"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- EDA Figures Gallery -->
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white fw-bold border-0 pb-0 pt-3">
+                <i class="bi bi-images me-2 text-warning"></i>Exploratory Data Analysis · Pipeline Output Figures
+                <span class="badge bg-secondary ms-2" id="figure-count-badge">0</span>
+            </div>
+            <div class="card-body">
+                <div id="figures-gallery" class="row g-3">
+                    <div class="col-12 text-center text-muted py-4">
+                        <div class="spinner-border spinner-border-sm me-2" role="status"></div>Loading figures…
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ─────────────────────── TAB 2: GRAPH EXPLORER ─────────────────── -->
+    <div class="tab-pane fade" id="tab-graph" role="tabpanel">
+        <div class="row g-3 mb-3">
+            <div class="col-12">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-white border-0 pt-3 pb-2 d-flex flex-wrap align-items-center gap-2">
+                        <span class="fw-bold">
+                            <i class="bi bi-diagram-3-fill me-2 text-primary"></i>Interactive Knowledge Graph
+                        </span>
+                        <span class="text-muted small ms-auto" id="graph-stats-label">Loading…</span>
+
+                        <!-- Legend -->
+                        <div class="ms-3 d-flex gap-2 flex-wrap align-items-center">
+                            <span class="legend-dot" style="background:#2980b9"></span><small>Drug</small>
+                            <span class="legend-dot" style="background:#27ae60"></span><small>Target</small>
+                            <span class="legend-dot" style="background:#e67e22"></span><small>Variant</small>
+                            <span class="legend-dot" style="background:#8e44ad"></span><small>Pathway</small>
+                            <span class="legend-dot" style="background:#c0392b"></span><small>Disease</small>
+                        </div>
+
+                        <!-- Controls -->
+                        <div class="ms-3 d-flex gap-2">
+                            <button class="btn btn-sm btn-outline-secondary" id="graph-fit-btn" title="Fit view">
+                                <i class="bi bi-fullscreen"></i>
+                            </button>
+                            <button class="btn btn-sm btn-outline-secondary" id="graph-physics-btn" title="Toggle physics">
+                                <i class="bi bi-play-circle"></i> Physics
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Filter bar -->
+                    <div class="px-3 pb-2 bg-white border-bottom">
+                        <div class="d-flex flex-wrap gap-2 align-items-center">
+                            <small class="text-muted fw-bold">Show:</small>
+                            <div class="form-check form-check-inline mb-0">
+                                <input class="form-check-input node-filter" type="checkbox" id="filter-drug" value="Drug" checked>
+                                <label class="form-check-label small" for="filter-drug" style="color:#2980b9">Drug</label>
+                            </div>
+                            <div class="form-check form-check-inline mb-0">
+                                <input class="form-check-input node-filter" type="checkbox" id="filter-target" value="Target" checked>
+                                <label class="form-check-label small" for="filter-target" style="color:#27ae60">Target</label>
+                            </div>
+                            <div class="form-check form-check-inline mb-0">
+                                <input class="form-check-input node-filter" type="checkbox" id="filter-variant" value="Variant" checked>
+                                <label class="form-check-label small" for="filter-variant" style="color:#e67e22">Variant</label>
+                            </div>
+                            <div class="form-check form-check-inline mb-0">
+                                <input class="form-check-input node-filter" type="checkbox" id="filter-pathway" value="Pathway" checked>
+                                <label class="form-check-label small" for="filter-pathway" style="color:#8e44ad">Pathway</label>
+                            </div>
+                            <div class="form-check form-check-inline mb-0">
+                                <input class="form-check-input node-filter" type="checkbox" id="filter-disease" value="Disease" checked>
+                                <label class="form-check-label small" for="filter-disease" style="color:#c0392b">Disease</label>
+                            </div>
+                            <input type="text" class="form-control form-control-sm ms-auto" id="graph-search"
+                                   placeholder="Search node by name or ID..." style="max-width:200px">
+                        </div>
+                    </div>
+
+                    <!-- Graph canvas -->
+                    <div id="kg-graph-container">
+                        <div id="kg-graph-loading" class="text-center text-muted py-5">
+                            <div class="spinner-border text-primary mb-3" role="status"></div>
+                            <p>Building graph from <strong>8_kg_nodes.csv</strong> + <strong>8_kg_edges.csv</strong>…</p>
+                        </div>
+                        <div id="kg-graph"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Node detail panel -->
+        <div class="card border-0 shadow-sm d-none" id="node-detail-card">
+            <div class="card-header bg-white fw-bold border-0 pt-3 pb-1">
+                <i class="bi bi-info-circle-fill me-2 text-primary"></i>Selected Node Detail
+            </div>
+            <div class="card-body" id="node-detail-body"></div>
+        </div>
+    </div>
+
+    <!-- ─────────────────────── TAB 3: DRUG LIBRARY ───────────────────── -->
+    <div class="tab-pane fade" id="tab-drugs" role="tabpanel">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white fw-bold border-0 pt-3 d-flex align-items-center gap-3">
+                <span><i class="bi bi-capsule-pill me-2 text-info"></i>ChEMBL Drug Library</span>
+                <span class="badge bg-info text-dark ms-1" id="drug-count-badge">…</span>
+                <input type="text" class="form-control form-control-sm ms-auto" id="drug-search"
+                       placeholder="Filter by name, ChEMBL ID, target..." style="max-width:300px">
+                <button class="btn btn-sm btn-outline-secondary" id="drug-export-btn">
+                    <i class="bi bi-download me-1"></i>CSV
+                </button>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive" style="max-height:70vh; overflow-y:auto;">
+                    <table class="table table-sm table-hover mb-0 align-middle" id="drug-table">
+                        <thead class="table-light sticky-top">
+                            <tr>
+                                <th class="sortable" data-col="Drug_ChEMBL_ID">#ChEMBL <i class="bi bi-arrow-down-up text-muted small"></i></th>
+                                <th class="sortable" data-col="Pref_Name">Name <i class="bi bi-arrow-down-up text-muted small"></i></th>
+                                <th class="sortable" data-col="Molecule_Type">Type</th>
+                                <th class="sortable" data-col="Max_Phase">Max Phase <i class="bi bi-arrow-down-up text-muted small"></i></th>
+                                <th>OT Stage</th>
+                                <th>Seed Targets</th>
+                                <th class="sortable" data-col="Molecular_Weight">MW <i class="bi bi-arrow-down-up text-muted small"></i></th>
+                                <th class="sortable" data-col="ALogP">ALogP</th>
+                                <th>SMILES</th>
+                            </tr>
+                        </thead>
+                        <tbody id="drug-table-body">
+                            <tr><td colspan="9" class="text-center text-muted py-4">
+                                <div class="spinner-border spinner-border-sm me-2"></div>Loading drug library…
+                            </td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="p-2 bg-light border-top d-flex align-items-center gap-2">
+                    <small class="text-muted" id="drug-pagination-info">Showing — drugs</small>
+                    <div class="ms-auto d-flex gap-1" id="drug-pagination"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ─────────────────────── TAB 4: INFERENCE ─────────────────────── -->
+    <div class="tab-pane fade" id="tab-inference" role="tabpanel">
+        <div class="row g-4">
+
+            <!-- Input Panel -->
+            <div class="col-lg-4">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-white fw-bold border-0 pt-3 pb-1">
+                        <i class="bi bi-person-vcard-fill me-2 text-primary"></i>Patient Genomic Profile
+                    </div>
+                    <div class="card-body">
+                        <form id="prediction-form">
+                            <div class="mb-3">
+                                <label for="patientId" class="form-label text-muted small fw-bold">Patient Identifier</label>
+                                <input type="text" class="form-control" id="patientId"
+                                       placeholder="e.g. PT-2026-BEB-01" value="PT-2026-BEB-01">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label text-muted small fw-bold">Quick Gene Templates</label>
+                                <div class="d-flex flex-wrap gap-1">
+                                    <button type="button" class="btn btn-sm btn-outline-secondary gene-template"
+                                            data-genes="EGFR">EGFR</button>
+                                    <button type="button" class="btn btn-sm btn-outline-secondary gene-template"
+                                            data-genes="ALK">ALK</button>
+                                    <button type="button" class="btn btn-sm btn-outline-secondary gene-template"
+                                            data-genes="KRAS">KRAS</button>
+                                    <button type="button" class="btn btn-sm btn-outline-secondary gene-template"
+                                            data-genes="TP53">TP53</button>
+                                    <button type="button" class="btn btn-sm btn-outline-secondary gene-template"
+                                            data-genes="MET">MET</button>
+                                    <button type="button" class="btn btn-sm btn-outline-primary gene-template"
+                                            data-genes="EGFR, TP53">EGFR+TP53</button>
+                                </div>
+                            </div>
+                            <div class="mb-4">
+                                <label for="genes" class="form-label text-muted small fw-bold">Mutated Genes (Comma Separated)</label>
+                                <textarea class="form-control" id="genes" rows="3"
+                                          placeholder="e.g. EGFR, TP53, KRAS">EGFR, TP53</textarea>
+                                <div class="form-text">Enter somatic mutations detected in the patient.</div>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100 py-2 fw-bold" id="run-btn">
+                                <i class="bi bi-cpu-fill me-2"></i>Run KG-Backed Inference
+                            </button>
+                        </form>
+                        <div class="mt-3 p-2 bg-light rounded border small text-muted">
+                            <i class="bi bi-info-circle me-1"></i>
+                            Predictions are backed by the real <strong>BGLC KG</strong> (GENIE + Open Targets + ChEMBL).
+                            No synthetic data used.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Output Panel -->
+            <div class="col-lg-8">
+                <!-- Loading -->
+                <div id="loading" class="d-none text-center py-5">
+                    <div class="spinner-border text-primary mb-3" style="width:3rem;height:3rem;" role="status"></div>
+                    <p class="text-muted">Querying Knowledge Graph edges…</p>
+                    <small class="text-muted">Matching against TARGETS + INDICATED_FOR relations</small>
+                </div>
+
+                <!-- Placeholder -->
+                <div id="placeholder" class="card border-0 shadow-sm h-100 text-center py-5 text-muted">
+                    <div class="placeholder-icon"><i class="bi bi-diagram-3"></i></div>
+                    <h5 class="fw-bold text-secondary mt-3">Awaiting Patient Data</h5>
+                    <p class="px-4">Select genes from the templates or type your own mutations, then click
+                        <strong>Run KG-Backed Inference</strong> to retrieve real drug candidates from the
+                        knowledge graph.</p>
+                </div>
+
+                <!-- Results -->
+                <div id="results-container" class="d-none">
+                    <!-- Header -->
+                    <div class="d-flex align-items-center mb-3 gap-2">
+                        <h6 class="mb-0 fw-bold" id="result-header"></h6>
+                        <span class="badge bg-success" id="kg-backed-badge">KG-Backed</span>
+                    </div>
+
+                    <!-- Predictions Table -->
+                    <div class="card border-0 shadow-sm mb-3">
+                        <div class="card-header bg-white fw-bold border-0 pt-3 pb-1">
+                            <i class="bi bi-table me-2 text-primary"></i>Top Repurposing Candidates
+                        </div>
+                        <div class="card-body p-0">
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle mb-0">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>#</th>
+                                            <th>Drug</th>
+                                            <th>ChEMBL</th>
+                                            <th>Target Gene</th>
+                                            <th>Action Type</th>
+                                            <th>Clinical Stage</th>
+                                            <th>Score</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="drugs-table-body"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- XAI Paths -->
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-header bg-white fw-bold border-0 pt-3 pb-1">
+                            <i class="bi bi-signpost-split-fill me-2 text-warning"></i>Mechanistic XAI Pathways
+                            <small class="text-muted fw-normal ms-2">Biological justification extracted from the KG</small>
+                        </div>
+                        <div class="card-body" id="xai-container"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div><!-- /.tab-content -->
+
+<!-- ═══════════════════════════════ FOOTER ═══════════════════════════════ -->
+<footer class="border-top bg-white mt-4 py-3 text-center text-muted small">
+    BGLC-KG · Explainable Knowledge Graph Framework for NSCLC Drug Repurposing ·
+    Data: AACR GENIE, Open Targets, ChEMBL, STRING, Reactome, GDSC2 ·
+    <span class="text-success"><i class="bi bi-shield-check"></i> Real Data Only</span>
+</footer>
+
+<!-- ═══════════════════════════ SCRIPTS ══════════════════════════════════ -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vis-network@9.1.9/dist/vis-network.min.js"></script>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

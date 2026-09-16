@@ -1,0 +1,238 @@
+/* ============================================================
+   BGLC-KG Platform – Custom Stylesheet
+   ============================================================ */
+
+/* ── Typography & Base ── */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+                 "Helvetica Neue", Arial, sans-serif;
+    background: #f0f2f5;
+    font-size: 0.93rem;
+}
+
+/* ── Navbar ── */
+.bg-primary { background-color: #1a2e4a !important; }
+.navbar { min-height: 52px; }
+.brand-icon { font-size: 1.3rem; }
+.navbar-brand { font-size: 1.15rem; letter-spacing: 0.03em; }
+
+/* ── Tabs ── */
+.nav-tabs .nav-link {
+    color: #555;
+    border: none;
+    border-bottom: 3px solid transparent;
+    padding: 10px 18px;
+    font-weight: 500;
+    transition: color 0.15s, border-color 0.15s;
+}
+.nav-tabs .nav-link:hover { color: #1a2e4a; border-bottom-color: #adb5bd; }
+.nav-tabs .nav-link.active {
+    color: #1a2e4a;
+    border-bottom: 3px solid #3498db;
+    background: transparent;
+    font-weight: 700;
+}
+
+/* ── Stat Cards ── */
+.stat-card {
+    border-radius: 12px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.stat-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,.1) !important; }
+.stat-icon  { font-size: 2rem; margin-bottom: 6px; line-height: 1; }
+.stat-icon i { font-size: inherit; display: block; }
+.stat-value { font-size: 1.7rem; font-weight: 800; color: #1a2e4a; line-height: 1.1; }
+.stat-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: #6c757d; margin-top: 4px; }
+.text-purple { color: #8e44ad !important; }
+
+/* Inference tab placeholder icon */
+.placeholder-icon { font-size: 3rem; color: #adb5bd; margin-bottom: 0; }
+.placeholder-icon i { font-size: inherit; }
+
+/* ── Progress bars for node/edge counts ── */
+.count-bar-wrap { margin-bottom: 10px; }
+.count-bar-label {
+    display: flex; justify-content: space-between;
+    font-size: 0.82rem; margin-bottom: 3px;
+}
+.count-bar-label .badge { font-size: 0.75rem; font-weight: 600; }
+
+/* ── Data Source Cards ── */
+.source-card {
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: background 0.2s;
+}
+.source-card:hover { background: #e9ecef; }
+.source-icon { font-size: 1.4rem; width: 2rem; text-align: center; color: #495057; }
+.source-name { font-weight: 600; font-size: 0.88rem; }
+.source-count { font-size: 0.78rem; color: #6c757d; }
+.source-records { font-weight: 700; color: #2980b9; font-size: 0.85rem; margin-left: auto; }
+
+/* ── EDA Figure Gallery ── */
+.figure-card {
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #e0e0e0;
+    background: #fff;
+    cursor: zoom-in;
+    transition: box-shadow 0.2s, transform 0.2s;
+}
+.figure-card:hover { box-shadow: 0 8px 24px rgba(0,0,0,.15); transform: scale(1.02); }
+.figure-card img { width: 100%; height: 200px; object-fit: cover; display: block; }
+.figure-card .fig-title {
+    padding: 8px 10px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #444;
+    background: #f8f9fa;
+    border-top: 1px solid #e0e0e0;
+    text-align: center;
+}
+
+/* ── KG Graph Container ── */
+#kg-graph-container {
+    position: relative;
+    background: #0d1117;
+    border-radius: 0 0 8px 8px;
+}
+#kg-graph {
+    width: 100%;
+    height: 72vh;
+    display: none;
+}
+#kg-graph-loading {
+    color: #aaa;
+    padding: 60px 20px;
+    background: #0d1117;
+    border-radius: 0 0 8px 8px;
+}
+#kg-graph-loading p { color: #aaa; }
+#kg-graph-loading strong { color: #7ec8e3; }
+
+/* ── Graph Legend dots ── */
+.legend-dot {
+    display: inline-block;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    vertical-align: middle;
+}
+
+/* ── Node Detail Card ── */
+#node-detail-body .detail-row { margin-bottom: 6px; }
+#node-detail-body .detail-key { font-weight: 600; color: #555; font-size: 0.82rem; }
+#node-detail-body .detail-val { color: #1a2e4a; font-size: 0.88rem; font-family: monospace; }
+
+/* ── Drug Library Table ── */
+#drug-table thead th { font-size: 0.82rem; white-space: nowrap; }
+#drug-table tbody td { font-size: 0.82rem; }
+#drug-table tbody td.smiles-cell {
+    max-width: 180px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 0.75rem;
+    font-family: monospace;
+    color: #6c757d;
+    cursor: help;
+}
+th.sortable { cursor: pointer; user-select: none; }
+th.sortable:hover { background: #e9ecef; }
+.phase-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+.phase-4 { background: #d4edda; color: #155724; }
+.phase-3 { background: #cce5ff; color: #004085; }
+.phase-2 { background: #fff3cd; color: #856404; }
+.phase-1 { background: #f8d7da; color: #721c24; }
+.phase-0 { background: #e9ecef; color: #6c757d; }
+
+/* ── Pagination ── */
+.page-btn {
+    padding: 3px 9px;
+    font-size: 0.78rem;
+    border: 1px solid #dee2e6;
+    background: #fff;
+    border-radius: 4px;
+    cursor: pointer;
+}
+.page-btn.active { background: #3498db; color: #fff; border-color: #3498db; }
+.page-btn:hover:not(.active) { background: #e9ecef; }
+
+/* ── Patient Inference ── */
+.gene-template {
+    font-size: 0.78rem;
+    padding: 2px 10px;
+}
+.btn-primary {
+    background-color: #3498db;
+    border-color: #3498db;
+}
+.btn-primary:hover {
+    background-color: #2980b9;
+    border-color: #2980b9;
+}
+
+/* ── XAI Paths ── */
+.xai-path-box {
+    background: #f0f6ff;
+    border-left: 4px solid #3498db;
+    padding: 12px 16px;
+    margin-bottom: 12px;
+    border-radius: 6px;
+    font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+    font-size: 0.83rem;
+    color: #1a2e4a;
+    white-space: pre-wrap;
+    word-break: break-all;
+}
+.xai-path-box .path-label {
+    font-family: -apple-system, sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #6c757d;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 6px;
+    display: block;
+}
+
+/* ── Score Bar ── */
+.score-bar-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 100px;
+}
+.score-bar {
+    flex: 1;
+    height: 6px;
+    background: #e9ecef;
+    border-radius: 3px;
+    overflow: hidden;
+}
+.score-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #3498db, #27ae60);
+    border-radius: 3px;
+    transition: width 0.5s ease;
+}
+
+/* ── Card general ── */
+.card { border-radius: 10px; }
+.card-header { border-radius: 10px 10px 0 0 !important; }
+
+/* ── Responsive ── */
+@media (max-width: 576px) {
+    .stat-value { font-size: 1.3rem; }
+    #kg-graph { height: 55vh; }
+    .tab-btn { font-size: 0.78rem; padding: 8px 10px; }
+}
