@@ -24,7 +24,7 @@ This repository implements a localized, heterogeneous biomedical knowledge graph
               |                                    |                                    |
               +------------------------------------+------------------------------------+
                                                    |
-                                       [ STEP 1: dataset.ipynb ]
+                                       [ STEP 1: BGLC_KG_Dataset_Pipeline.ipynb ]
                                   Real-data KG Construction & EDA
                                   (8_kg_nodes.csv, 8_kg_edges.csv)
                                                    |
@@ -45,7 +45,7 @@ This repository implements a localized, heterogeneous biomedical knowledge graph
 
 ## Dataset Architecture
 
-This section documents every data source actually integrated in the current pipeline (`src/data_processing/dataset.ipynb`). Records and statistics are taken directly from the pipeline's own audit output (`data/raw/bglc_dataset_complete_backup/final_audit.json` and `provenance.json`), run on **2026-09-16 UTC**.
+This section documents every data source actually integrated in the current pipeline (`src/data_processing/BGLC_KG_Dataset_Pipeline.ipynb`). Records and statistics are taken directly from the pipeline's own audit output (`data/raw/bglc_dataset_complete_backup/final_audit.json` and `provenance.json`), run on **2026-09-16 UTC**.
 
 > **Policy:** Only sources that are queried and whose records appear in the final knowledge graph files (`8_kg_nodes.csv`, `8_kg_edges.csv`) are listed here. No prospective or planned integrations are included.
 
@@ -169,8 +169,8 @@ The pipeline produces a custom secondary dataset from the six primary sources ab
 
 | File | Contents | Records |
 | :--- | :--- | :--- |
-| `8_kg_nodes.csv` | All KG nodes with Node ID, Node Type, Label, Source | **4,786 nodes** |
-| `8_kg_edges.csv` | All KG edges with Source ID, Target ID, Relation, Source | **7,703 edges** |
+| `8_kg_nodes.csv` | All KG nodes with Node ID, Node Type, Label, Source | **5,354 nodes** |
+| `8_kg_edges.csv` | All KG edges with Source ID, Target ID, Relation, Source | **9,934 edges** |
 | `8_kg_summary.json` | Node and edge type breakdown | — |
 | `8_verified_drug_target_pairs.csv` | Drug–target pairs verified via Open Targets mechanisms | 96 pairs |
 
@@ -185,7 +185,7 @@ The pipeline produces a custom secondary dataset from the six primary sources ab
 | Pathway | 167 | Reactome |
 | Target | 5 | Open Targets (EGFR, ALK, TP53, KRAS, MET) |
 | Disease | 1 | Open Targets (MONDO_0005233) |
-| **Total** | **4,786** | |
+| **Total** | **5,354** | |
 
 **Edge type breakdown:**
 
@@ -198,7 +198,7 @@ The pipeline produces a custom secondary dataset from the six primary sources ab
 | `PART_OF_PATHWAY` | 184 | Target gene participates in a Reactome pathway |
 | `TARGETS` | 96 | Drug has verified mechanism on a seed target gene |
 | `INTERACTS_WITH` | 8 | Protein–protein interaction from STRING |
-| **Total** | **7,703** | |
+| **Total** | **9,934** | |
 
 **Integrity audit results (from `final_audit.json`, run 2026-09-16):**
 
@@ -235,7 +235,7 @@ Python 3.9+ is required. Key dependencies: `torch`, `torch-geometric`, `pandas`,
 
 ### Step 1 — Dataset Construction
 
-Run `src/data_processing/dataset.ipynb` on Kaggle (recommended) or locally.
+Run `src/data_processing/BGLC_KG_Dataset_Pipeline.ipynb` on Kaggle (recommended) or locally.
 
 **Requires:** A valid AACR GENIE API token stored as a Kaggle Secret under the key `GENIE_AUTH_TOKEN`. Access to GENIE requires registration at [genie.cbioportal.org](https://genie.cbioportal.org).
 
@@ -274,7 +274,7 @@ Open `http://127.0.0.1:5000` in a browser. The dashboard loads data directly fro
 .
 ├── src/
 │   ├── data_processing/
-│   │   └── dataset.ipynb                  # Step 1: KG construction pipeline
+│   │   └── BGLC_KG_Dataset_Pipeline.ipynb                  # Step 1: KG construction pipeline
 │   ├── models/
 │   │   └── BGLC_KG_Model_Training.ipynb   # Step 2: HeteroGraphSAGE training
 │   ├── inference/
