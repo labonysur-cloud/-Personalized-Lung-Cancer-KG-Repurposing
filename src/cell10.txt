@@ -1,0 +1,451 @@
+=== Code Cell 9 ===
+# ==============================================================================
+# CELL 10: Full Q1 Metric Evaluation
+# AUROC, AUPRC, Hits@K, MRR on train/val/test
+# ROC and PR curves saved at 300 DPI
+# ==============================================================================
+
+print("Evaluating BGLC-GNN on all splits...")
+
+# Evaluate on train (use full data for encoding; train pos/neg for scoring)
+train_metrics, z_dict_train, tr_pos_sc, tr_neg_sc = evaluate_model(
+    model, train_data, "train")
+val_metrics,   z_dict_val,   va_pos_sc, va_neg_sc  = evaluate_model(
+    model, train_data, "val")
+test_metrics,  z_dict_test,  te_pos_sc, te_neg_sc  = evaluate_model(
+    model, train_data, "test")
+
+# Store z_dict for Cell 11 & 14
+FINAL_Z_DICT = {k: v.cpu() for k, v in z_dict_test.items()}
+
+# ── Results table ─────────────────────────────────────────────────────────────
+_metric_keys = ["auroc", "auprc", "mrr"] + [f"hits@{k}" for k in CFG["hits_k"]]
+_rows = []
+for split, m in [("train", train_metrics), ("val", val_metrics), ("test", test_metrics)]:
+    row = {"split": split}
+    row.update({k: round(m.get(k, 0.0), 4) for k in _metric_keys})
+    _rows.append(row)
+df_results = pd.DataFrame(_rows).set_index("split")
+
+print("\n" + "=" * 70)
+print("BGLC-GNN Performance (Full Model)")
+print("=" * 70)
+print(df_results.to_string())
+
+# ── ROC Curve ─────────────────────────────────────────────────────────────────
+fig, axes = plt.subplots(1, 2, figsize=(12, 5))
+
+_all_scores = np.concatenate([te_pos_sc, te_neg_sc])
+_all_labels = np.concatenate([np.ones_like(te_pos_sc), np.zeros_like(te_neg_sc)])
+
+fpr, tpr, _  = roc_curve(_all_labels, _all_scores)
+_auroc       = test_metrics["auroc"]
+
+axes[0].plot(fpr, tpr, color="royalblue", lw=2,
+             label=f"BGLC-GNN (AUC={_auroc:.4f})")
+axes[0].plot([0, 1], [0, 1], "--", color="gray", lw=1)
+axes[0].set_xlabel("False Positive Rate", fontsize=12)
+axes[0].set_ylabel("True Positive Rate", fontsize=12)
+axes[0].set_title("ROC Curve (Test Set)", fontsize=13, fontweight="bold")
+axes[0].legend(fontsize=11)
+axes[0].set_xlim([0, 1]); axes[0].set_ylim([0, 1])
+axes[0].grid(True, alpha=0.3)
+
+# ── PR Curve ──────────────────────────────────────────────────────────────────
+prec, rec, _ = precision_recall_curve(_all_labels, _all_scores)
+_auprc       = test_metrics["auprc"]
+_baseline    = _all_labels.mean()
+
+axes[1].plot(rec, prec, color="darkorange", lw=2,
+             label=f"BGLC-GNN (AP={_auprc:.4f})")
+axes[1].axhline(_baseline, color="gray", ls="--", lw=1,
+                label=f"Baseline={_baseline:.3f}")
+axes[1].set_xlabel("Recall", fontsize=12)
+axes[1].set_ylabel("Precision", fontsize=12)
+axes[1].set_title("PR Curve (Test Set)", fontsize=13, fontweight="bold")
+axes[1].legend(fontsize=11)
+axes[1].set_xlim([0, 1]); axes[1].set_ylim([0, 1])
+axes[1].grid(True, alpha=0.3)
+
+plt.tight_layout()
+_fig_path = FIGURE_DIR / "roc_pr_curves.png"
+plt.savefig(_fig_path, dpi=300, bbox_inches="tight")
+plt.show()
+print(f"Figure saved: {_fig_path}")
+
+=== Code Cell 10 ===
+# ==============================================================================
+# CELL 11: Cold-Start Evaluation
+# Evaluates drug cold-start and target cold-start scenarios
+# using the final z_dict from the full model.
+# ==============================================================================
+
+print("=" * 70)
+print("Cold-Start Evaluation")
+print("=" * 70)
+
+@torch.no_grad()
+def cold_start_eval(z_dict, pos_ei_split, neg_ei_split,
+                    cold_node_set, split_axis, label):
+    """Filter edges to only those involving cold-start nodes on split_axis.
+
+    split_axis: 0 = filter on drug (source), 1 = filter on target (dest).
+    Returns metrics dict or None if no cold-start edges.
+    """
+    if not cold_node_set:
+        print(f"  {label}: no cold-start nodes found.")
+        return None
+
+    _cold_tensor = torch.tensor(sorted(cold_node_set), dtype=torch.long)
+
+    # Filter positive edges
+    pos_mask = torch.isin(pos_ei_split[split_axis].cpu(), _cold_tensor)
+    cold_pos_ei = pos_ei_split[:, pos_mask]
+
+    # Filter negative edges
+    neg_mask = torch.isin(neg_ei_split[split_axis].cpu(), _cold_tensor)
+    cold_neg_ei = neg_ei_split[:, neg_mask]
+
+    if cold_pos_ei.shape[1] == 0:
+        print(f"  {label}: 0 cold-start positive edges in test split.")
+        return None
+
+    z_src = z_dict[CFG["target_edge"][0]].to(DEVICE)
+    z_dst = z_dict[CFG["target_edge"][2]].to(DEVICE)
+
+    pos_logits = model.decoder(
+        z_src[cold_pos_ei[0].to(DEVICE)],
+        z_dst[cold_pos_ei[1].to(DEVICE)]
+    )
+    neg_logits = model.decoder(
+        z_src[cold_neg_ei[0].to(DEVICE)] if cold_neg_ei.shape[1] > 0
+        else torch.zeros(1, z_src.shape[1], device=DEVICE),
+        z_dst[cold_neg_ei[1].to(DEVICE)] if cold_neg_ei.shape[1] > 0
+        else torch.zeros(1, z_dst.shape[1], device=DEVICE)
+    )
+
+    pos_sc = torch.sigmoid(pos_logits).cpu().numpy()
+    neg_sc = torch.sigmoid(neg_logits).cpu().numpy()
+
+    m = compute_metrics(pos_sc, neg_sc)
+    print(f"  {label}: n_pos={cold_pos_ei.shape[1]}, n_neg={cold_neg_ei.shape[1]}")
+    for mk, mv in m.items():
+        print(f"    {mk:12s}: {mv:.4f}")
+    return m
+
+
+# Drug cold-start
+drug_cold_metrics = cold_start_eval(
+    FINAL_Z_DICT, pos_test_ei, neg_test_ei,
+    cold_drug_set, split_axis=0, label="Drug Cold-Start"
+)
+
+# Target cold-start
+target_cold_metrics = cold_start_eval(
+    FINAL_Z_DICT, pos_test_ei, neg_test_ei,
+    cold_target_set, split_axis=1, label="Target Cold-Start"
+)
+
+# ── Summary table ─────────────────────────────────────────────────────────────
+_cold_rows = []
+if drug_cold_metrics:
+    _cold_rows.append({"scenario": "Drug Cold-Start",   **drug_cold_metrics})
+if target_cold_metrics:
+    _cold_rows.append({"scenario": "Target Cold-Start", **target_cold_metrics})
+_cold_rows.append({"scenario": "Full Test",  **test_metrics})
+
+df_cold = pd.DataFrame(_cold_rows).set_index("scenario")
+print("\nCold-Start Summary:")
+print(df_cold[["auroc", "auprc", "mrr", "hits@10"]].round(4).to_string())
+
+=== Code Cell 11 ===
+# ==============================================================================
+# CELL 12: Ablation Studies
+# Ablation A: No ESM-2 (zeros for target features)
+# Ablation B: No Variant subgraph (remove has_mutation + in_gene edges)
+# Each ablation uses a FRESH model instance (no weight sharing with full model).
+# ==============================================================================
+
+ablation_results = {"Full Model": {k: round(v, 4) for k, v in test_metrics.items()}}
+
+print("=" * 70)
+print("Ablation A: No ESM-2 (target features -> zeros)")
+print("=" * 70)
+
+# ── Ablation A: replace target features with zeros ────────────────────────────
+data_no_esm = deepcopy(train_data)
+data_no_esm["target"].x = torch.zeros(
+    len(type_to_nodes["target"]), CFG["esm2_dim"], dtype=torch.float32
+)
+
+model_a = BGLC_GNN(
+    in_dims    = in_dims,
+    cfg        = CFG,
+    edge_types = _edge_types_in_graph,
+    node_types = NODE_TYPES,
+).to(DEVICE)
+
+# Lazy init for ablation A
+with torch.no_grad():
+    model_a(
+        data_no_esm,
+        pos_train_ei[:, :16],
+        neg_train_ei[:, :16],
+    )
+
+
+history_a = train_model(
+    model_a, data_no_esm, pos_train_ei, lambda: random_negative_sample(pos_train_ei.shape[1], len(type_to_nodes[CFG["target_edge"][0]]), len(type_to_nodes[CFG["target_edge"][2]]), all_pos_set, CFG["neg_ratio"], int(time.time())).to(DEVICE),
+    cfg_override={"epochs": CFG["epochs"], "patience": CFG["patience"]},
+    label="Ablation-A (No ESM-2)"
+)
+
+
+# Evaluate ablation A on test (use data_no_esm for encoding)
+@torch.no_grad()
+def ablation_eval(mdl, graph, pos_ei, neg_ei):
+    mdl.eval()
+    z_dict = mdl.encode(graph)
+    z_src  = z_dict[CFG["target_edge"][0]]
+    z_dst  = z_dict[CFG["target_edge"][2]]
+    pos_logits = mdl.decoder(z_src[pos_ei[0]], z_dst[pos_ei[1]])
+    neg_logits = mdl.decoder(z_src[neg_ei[0]], z_dst[neg_ei[1]])
+    pos_sc = torch.sigmoid(pos_logits).cpu().numpy()
+    neg_sc = torch.sigmoid(neg_logits).cpu().numpy()
+    return compute_metrics(pos_sc, neg_sc)
+
+ablation_a_metrics = ablation_eval(
+    model_a, data_no_esm, pos_test_ei, neg_test_ei
+)
+ablation_results["Ablation A (No ESM-2)"] = {
+    k: round(v, 4) for k, v in ablation_a_metrics.items()
+}
+print(f"  Test AUROC: {ablation_a_metrics['auroc']:.4f} | "
+      f"AUPRC: {ablation_a_metrics['auprc']:.4f}")
+
+# ── Ablation B: Remove variant subgraph ───────────────────────────────────────
+print()
+print("=" * 70)
+print("Ablation B: No Variant subgraph (remove has_mutation + in_gene edges)")
+print("=" * 70)
+
+data_no_variant = deepcopy(train_data)  # train_data already restored
+# Remove has_mutation and in_gene edge types
+for _et in [("sample", "has_mutation", "variant"),
+            ("variant", "in_gene",     "target")]:
+    if hasattr(data_no_variant[_et[0], _et[1], _et[2]], 'edge_index'):
+        del data_no_variant[_et[0], _et[1], _et[2]].edge_index
+
+_edge_types_no_variant = [
+    et for et in _edge_types_in_graph
+    if et not in [("sample", "has_mutation", "variant"),
+                  ("variant", "in_gene",     "target")]
+]
+
+model_b = BGLC_GNN(
+    in_dims    = in_dims,
+    cfg        = CFG,
+    edge_types = _edge_types_no_variant,
+    node_types = NODE_TYPES,
+).to(DEVICE)
+
+with torch.no_grad():
+    model_b(
+        data_no_variant,
+        pos_train_ei[:, :16],
+        neg_train_ei[:, :16],
+    )
+
+history_b = train_model(
+    model_b, data_no_variant, pos_train_ei, lambda: random_negative_sample(pos_train_ei.shape[1], len(type_to_nodes[CFG["target_edge"][0]]), len(type_to_nodes[CFG["target_edge"][2]]), all_pos_set, CFG["neg_ratio"], int(time.time())).to(DEVICE),
+    cfg_override={"epochs": CFG["epochs"], "patience": CFG["patience"]},
+    label="Ablation-B (No Variant)"
+)
+
+ablation_b_metrics = ablation_eval(
+    model_b, data_no_variant, pos_test_ei, neg_test_ei
+)
+ablation_results["Ablation B (No Variant)"] = {
+    k: round(v, 4) for k, v in ablation_b_metrics.items()
+}
+print(f"  Test AUROC: {ablation_b_metrics['auroc']:.4f} | "
+      f"AUPRC: {ablation_b_metrics['auprc']:.4f}")
+
+print("\nAblation studies complete.")
+
+=== Code Cell 12 ===
+# ==============================================================================
+# CELL 13: Results Visualization
+# Training curves, ablation bar chart, final benchmark table
+# ==============================================================================
+
+# ── Ablation comparison table ─────────────────────────────────────────────────
+df_ablation = pd.DataFrame(ablation_results).T
+df_ablation.index.name = "Configuration"
+print("=" * 70)
+print("Ablation Study Results (Test Set)")
+print("=" * 70)
+print(df_ablation[["auroc", "auprc", "mrr", "hits@10"]].round(4).to_string())
+
+# ── Figure layout ─────────────────────────────────────────────────────────────
+fig, axes = plt.subplots(1, 3, figsize=(18, 5))
+
+# Plot 1: Training Loss
+_epochs_range = range(1, len(history["train_loss"]) + 1)
+axes[0].plot(_epochs_range, history["train_loss"], color="royalblue", lw=1.5)
+axes[0].set_xlabel("Epoch",      fontsize=11)
+axes[0].set_ylabel("Focal Loss", fontsize=11)
+axes[0].set_title("Training Loss Curve", fontsize=12, fontweight="bold")
+axes[0].grid(True, alpha=0.3)
+
+# Plot 2: Validation AUROC
+axes[1].plot(_epochs_range, history["val_auroc"],
+             color="darkorange", lw=1.5, label="Val AUROC")
+axes[1].axhline(test_metrics["auroc"], color="green", ls="--", lw=1.2,
+                label=f"Test AUROC={test_metrics['auroc']:.4f}")
+axes[1].set_xlabel("Epoch",   fontsize=11)
+axes[1].set_ylabel("AUROC",   fontsize=11)
+axes[1].set_title("Validation AUROC", fontsize=12, fontweight="bold")
+axes[1].legend(fontsize=10)
+axes[1].set_ylim([0, 1])
+axes[1].grid(True, alpha=0.3)
+
+# Plot 3: Ablation bar chart
+_configs  = list(ablation_results.keys())
+_aurocs   = [ablation_results[c]["auroc"] for c in _configs]
+_auprcs   = [ablation_results[c]["auprc"] for c in _configs]
+_x        = range(len(_configs))
+_width    = 0.35
+
+_bars1 = axes[2].bar([xi - _width/2 for xi in _x], _aurocs, _width,
+                     label="AUROC", color="royalblue",   alpha=0.85)
+_bars2 = axes[2].bar([xi + _width/2 for xi in _x], _auprcs, _width,
+                     label="AUPRC", color="darkorange", alpha=0.85)
+
+# Value labels
+for bar in list(_bars1) + list(_bars2):
+    h = bar.get_height()
+    axes[2].annotate(f"{h:.3f}",
+                     xy=(bar.get_x() + bar.get_width() / 2, h),
+                     xytext=(0, 3), textcoords="offset points",
+                     ha="center", va="bottom", fontsize=8)
+
+axes[2].set_xticks(list(_x))
+axes[2].set_xticklabels(_configs, rotation=15, ha="right", fontsize=9)
+axes[2].set_ylabel("Score",  fontsize=11)
+axes[2].set_ylim([0, 1.1])
+axes[2].set_title("Ablation Study", fontsize=12, fontweight="bold")
+axes[2].legend(fontsize=10)
+axes[2].grid(True, axis="y", alpha=0.3)
+
+plt.tight_layout()
+_fig_path2 = FIGURE_DIR / "training_ablation_curves.png"
+plt.savefig(_fig_path2, dpi=300, bbox_inches="tight")
+plt.show()
+print(f"Figure saved: {_fig_path2}")
+
+# ── Final benchmark table ─────────────────────────────────────────────────────
+print("\n" + "=" * 70)
+print("FINAL BENCHMARK TABLE (Full Model, Test Set)")
+print("=" * 70)
+_bench = pd.DataFrame([{
+    "Model"     : "BGLC-GNN",
+    "AUROC"     : round(test_metrics["auroc"],   4),
+    "AUPRC"     : round(test_metrics["auprc"],   4),
+}])
+print(_bench.to_string(index=False))
+
+=== Code Cell 13 ===
+# ==============================================================================
+# CELL 14: Export Artifacts for Notebook 3
+# Saves model, embeddings, graph metadata, provenance JSON
+# ==============================================================================
+
+from datetime import datetime, timezone
+
+RUN_UTC = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+# ── 1. Model checkpoint with full metadata ─────────────────────────────────────
+_model_path = OUTPUT_DIR / "bglc_gnn_model.pt"
+torch.save({
+    "model_state"     : model.state_dict(),
+    "cfg"             : CFG,
+    "in_dims"         : in_dims,
+    "node_types"      : NODE_TYPES,
+    "edge_types"      : _edge_types_in_graph,
+    "seed"            : SEED,
+    "train_metrics"   : train_metrics,
+    "val_metrics"     : val_metrics,
+    "test_metrics"    : test_metrics,
+    "ablation_results": ablation_results,
+    "history"         : history,
+    "run_utc"         : RUN_UTC,
+}, _model_path)
+print(f"[1] Model + metadata  -> {_model_path}  ({_model_path.stat().st_size/1e6:.2f} MB)")
+
+# ── 2. Node embeddings ─────────────────────────────────────────────────────────
+_embed_path = OUTPUT_DIR / "node_embeddings.pt"
+# Re-encode with full graph to get all node embeddings
+with torch.no_grad():
+    _z_all = model.encode(data)
+_z_cpu = {k: v.cpu() for k, v in _z_all.items()}
+torch.save(_z_cpu, _embed_path)
+_embed_mb = sum(v.nbytes for v in _z_cpu.values()) / 1e6
+print(f"[2] Node embeddings   -> {_embed_path}  ({_embed_mb:.2f} MB)")
+for ntype, emb in _z_cpu.items():
+    print(f"    {ntype:12s}: {emb.shape}")
+
+# ── 3. Graph metadata ─────────────────────────────────────────────────────────
+_meta_path = OUTPUT_DIR / "graph_metadata.pkl"
+_meta_to_save = {
+    "node_types"      : GRAPH_META["node_types"],
+    "relation_map"    : GRAPH_META["relation_map"],
+    "global_to_local" : GRAPH_META["global_to_local"],
+    "local_to_global" : GRAPH_META["local_to_global"],
+    "node_id_to_label": GRAPH_META["node_id_to_label"],
+    "node_id_to_type" : GRAPH_META["node_id_to_type"],
+    "type_to_nodes"   : GRAPH_META["type_to_nodes"],
+    "cfg"             : CFG,
+    "in_dims"         : in_dims,
+    "run_utc"         : RUN_UTC,
+}
+with open(_meta_path, "wb") as _f:
+    pickle.dump(_meta_to_save, _f, protocol=pickle.HIGHEST_PROTOCOL)
+print(f"[3] Graph metadata    -> {_meta_path}  ({_meta_path.stat().st_size/1e3:.1f} KB)")
+
+# ── 4. Provenance JSON ────────────────────────────────────────────────────────
+_prov_path = OUTPUT_DIR / "nb2_provenance.json"
+_prov = {
+    "notebook"       : "bglc-gnn-training.ipynb",
+    "pipeline_stage" : 2,
+    "run_utc"        : RUN_UTC,
+    "seed"           : SEED,
+    "device"         : str(DEVICE),
+    "torch_version"  : torch.__version__,
+    "dataset_dir"    : str(DATASET_DIR),
+    "output_dir"     : str(OUTPUT_DIR),
+    "cfg"            : {k: (list(v) if isinstance(v, (list, tuple)) else v)
+                        for k, v in CFG.items()},
+    "n_nodes"        : {t: len(type_to_nodes[t]) for t in NODE_TYPES},
+    "train_metrics"  : train_metrics,
+    "val_metrics"    : val_metrics,
+    "test_metrics"   : test_metrics,
+    "ablation_results": ablation_results,
+    "artifacts"      : {
+        "model"        : str(_model_path),
+        "embeddings"   : str(_embed_path),
+        "graph_meta"   : str(_meta_path),
+        "provenance"   : str(_prov_path),
+    },
+}
+with open(_prov_path, "w") as _f:
+    json.dump(_prov, _f, indent=2, default=str)
+print(f"[4] Provenance JSON   -> {_prov_path}")
+
+# ── Summary ───────────────────────────────────────────────────────────────────
+print("\n" + "=" * 70)
+print("Notebook 2 artifact export complete.")
+print(f"All files saved under: {OUTPUT_DIR}")
+print("=" * 70)
+print("\nReady for Notebook 3: BGLC_KG_Personalized_Inference.ipynb")
+
