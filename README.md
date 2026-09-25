@@ -24,7 +24,7 @@ This repository implements a localized, heterogeneous biomedical knowledge graph
               |                                    |                                    |
               +------------------------------------+------------------------------------+
                                                    |
-                                       [ STEP 1: BGLC_KG_Dataset_Pipeline.ipynb ]
+                                       [ STEP 1: dataset-pipeline.ipynb ]
                                   Real-data KG Construction & EDA
                                   (8_kg_nodes.csv, 8_kg_edges.csv)
                                                    |
@@ -45,7 +45,7 @@ This repository implements a localized, heterogeneous biomedical knowledge graph
 
 ## Dataset Architecture
 
-This section documents every data source actually integrated in the current pipeline (`src/data_processing/BGLC_KG_Dataset_Pipeline.ipynb`). Records and statistics are taken directly from the pipeline's own audit output (`data/raw/bglc_dataset_complete_backup/final_audit.json` and `provenance.json`), run on **2026-09-16 UTC**.
+This section documents every data source actually integrated in the current pipeline (`src/data_processing/dataset-pipeline.ipynb`). Records and statistics are taken directly from the pipeline's own audit output (`data/raw/bglc_dataset_complete_backup/final_audit.json` and `provenance.json`), run on **2026-09-16 UTC**.
 
 > **Policy:** Only sources that are queried and whose records appear in the final knowledge graph files (`8_kg_nodes.csv`, `8_kg_edges.csv`) are listed here. No prospective or planned integrations are included.
 
@@ -215,11 +215,14 @@ The pipeline produces a custom secondary dataset from the six primary sources ab
 
 The following limitations are documented transparently and are recorded verbatim in `data/raw/bglc_dataset_complete_backup/provenance.json`:
 
-1. **GENIE ancestry:** GENIE records in this pipeline are not assigned Bangladeshi, Bengali, BEB, or Asian ancestry. The pipeline uses GENIE solely as a clinically sequenced NSCLC mutation source. A genuinely Bangladesh-specific population layer requires a separately matched cohort and has not yet been integrated.
+1. **Ancestry & Proxy Cohort:** The external validation cohort is sourced from the MSK-LUAD 2023 "Asian-ancestry" subset. It is used as a proxy due to the scarcity of publicly available, large-scale Bangladeshi genomic data. A genuinely Bangladesh-specific population layer requires a separately matched local cohort.
 2. **GDSC2 drug gaps:** Alectinib and Sotorasib returned zero records in the GDSC2 `24Jul22` release and were not substituted with approximations.
 3. **PRISM not integrated:** PRISM compound-to-drug-name mapping was not completed due to unverified BRD identifier annotations. No PRISM data appears in the KG.
-4. **Model performance:** This repository does not currently report AUROC, AUPRC, F1, or any predictive-model performance metrics. Those belong to the model training stage (Step 2), which is separate from the dataset construction pipeline documented here.
+4. **Model performance vs. Baselines:** The GNN achieves an AUROC of ~0.85 on the held-out test set. However, classical baselines like XGBoost outperform the GNN on raw node features (AUROC ~0.93), indicating that message-passing provides limited marginal gain on this sparse graph.
 5. **STRING edge count:** Only 8 PPI edges are present because the query is intentionally restricted to pairwise interactions among the 5 seed genes. No broader interactome expansion was performed.
+6. **Target-Embedding Collapse:** Diagnostics reveal the GNN decoder may produce near-identical drug rankings across different target genes, suggesting predictions are strongly driven by drug-side Morgan fingerprint features rather than nuanced target embeddings.
+7. **XAI Saliency Proxy:** Due to computational constraints preventing full-graph backpropagation on 22k edges, gradient saliency is computed via a first-order input-projection approximation. It does not perfectly reflect the full message-passing model.
+8. **Untrained Identity Embeddings:** The model relies on random (untrained) identity embeddings for five node types (`sample`, `variant`, `pathway`, `disease`, `cell_line`), limiting the incorporation of real biological features for these entities.
 
 ---
 
@@ -235,7 +238,7 @@ Python 3.9+ is required. Key dependencies: `torch`, `torch-geometric`, `pandas`,
 
 ### Step 1 — Dataset Construction
 
-Run `src/data_processing/BGLC_KG_Dataset_Pipeline.ipynb` on Kaggle (recommended) or locally.
+Run `src/data_processing/dataset-pipeline.ipynb` on Kaggle (recommended) or locally.
 
 **Requires:** A valid AACR GENIE API token stored as a Kaggle Secret under the key `GENIE_AUTH_TOKEN`. Access to GENIE requires registration at [genie.cbioportal.org](https://genie.cbioportal.org).
 
@@ -245,17 +248,17 @@ Run `src/data_processing/BGLC_KG_Dataset_Pipeline.ipynb` on Kaggle (recommended)
 
 ### Step 2 — Model Training
 
-Run `src/models/BGLC_KG_Model_Training.ipynb`.
+Run `src/models/training-model.ipynb`.
 
 **Requires:** The graph files from Step 1.
 
 ### Step 3 — Patient Inference
 
-Run `src/inference/BGLC_KG_Personalized_Inference.ipynb`.
+Run `src/inference/bglc-kg-notebook-3.ipynb`.
 
 ### Step 4 — XAI Explanation
 
-Run `src/xai/BGLC_KG_XAI_Explainer.ipynb`.
+Run `src/xai/notebook4-xai-model.ipynb`.
 
 ### Step 5 — Web Application
 
@@ -274,13 +277,13 @@ Open `http://127.0.0.1:5000` in a browser. The dashboard loads data directly fro
 .
 ├── src/
 │   ├── data_processing/
-│   │   └── BGLC_KG_Dataset_Pipeline.ipynb                  # Step 1: KG construction pipeline
+│   │   └── dataset-pipeline.ipynb                  # Step 1: KG construction pipeline
 │   ├── models/
-│   │   └── BGLC_KG_Model_Training.ipynb   # Step 2: HeteroGraphSAGE training
+│   │   └── training-model.ipynb   # Step 2: HeteroGraphSAGE training
 │   ├── inference/
-│   │   └── BGLC_KG_Personalized_Inference.ipynb  # Step 3: Patient inference
+│   │   └── bglc-kg-notebook-3.ipynb  # Step 3: Patient inference
 │   └── xai/
-│       └── BGLC_KG_XAI_Explainer.ipynb    # Step 4: XAI path extraction
+│       └── notebook4-xai-model.ipynb    # Step 4: XAI path extraction
 ├── webapp/
 │   ├── app.py                             # Flask backend (5 API routes)
 │   ├── templates/index.html               # 4-tab dashboard UI
