@@ -1,0 +1,169 @@
+# ==============================================================================
+# ==============================================================================
+# CELL 12 (CORRECTED): Ablation Studies
+# Ablation A: No ESM-2 (zeros for target features)
+# Ablation B: No Variant subgraph (remove has_mutation + in_gene edges,
+#             INCLUDING their reverse counterparts)
+# Ablation C (NEW): No Morgan fingerprints (zeros for drug features) --
+#             only a meaningful test now that Cell 8 actually feeds drug
+#             features into the encoder. Wasn't testable before that fix.
+# Each ablation uses a FRESH model instance (no weight sharing with full model).
+#
+# FIX: model_a / model_b now instantiated with feat_dims=FEAT_DIMS to match
+# the corrected BGLC_GNN constructor from Cell 8.
+# ==============================================================================
+
+ablation_results = {"Full Model": {k: round(v, 4) for k, v in test_metrics.items()}}
+
+print("=" * 70)
+print("Ablation A: No ESM-2 (target features -> zeros)")
+print("=" * 70)
+
+# ── Ablation A: replace target features with zeros ────────────────────────────
+data_no_esm = deepcopy(train_data)
+data_no_esm["target"].x = torch.zeros(
+    len(type_to_nodes["target"]), CFG["esm2_dim"], dtype=torch.float32
+)
+
+model_a = BGLC_GNN(
+    num_nodes_dict = num_nodes_dict,
+    feat_dims  = FEAT_DIMS,
+    cfg        = CFG,
+    edge_types = _edge_types_in_graph,
+    node_types = NODE_TYPES,
+).to(DEVICE)
+
+with torch.no_grad():
+    model_a(
+        data_no_esm,
+        pos_train_ei[:, :16],
+        neg_train_ei[:, :16],
+    )
+
+history_a = train_model(
+    model_a, data_no_esm, pos_train_ei, lambda epoch: random_negative_sample(pos_train_ei.shape[1], len(type_to_nodes[CFG["target_edge"][0]]), len(type_to_nodes[CFG["target_edge"][2]]), all_pos_set, CFG["neg_ratio"], SEED + epoch).to(DEVICE),
+    cfg_override={"epochs": CFG["epochs"], "patience": CFG["patience"]},
+    label="Ablation-A (No ESM-2)"
+)
+
+@torch.no_grad()
+def ablation_eval(mdl, graph, pos_ei, neg_ei):
+    mdl.eval()
+    z_dict = mdl.encode(graph)
+    z_src  = z_dict[CFG["target_edge"][0]]
+    z_dst  = z_dict[CFG["target_edge"][2]]
+    pos_logits = mdl.decoder(z_src[pos_ei[0]], z_dst[pos_ei[1]])
+    neg_logits = mdl.decoder(z_src[neg_ei[0]], z_dst[neg_ei[1]])
+    pos_sc = torch.sigmoid(pos_logits).cpu().numpy()
+    neg_sc = torch.sigmoid(neg_logits).cpu().numpy()
+    return compute_metrics(pos_sc, neg_sc)
+
+ablation_a_metrics = ablation_eval(
+    model_a, data_no_esm, pos_test_ei, neg_test_ei
+)
+ablation_results["Ablation A (No ESM-2)"] = {
+    k: round(v, 4) for k, v in ablation_a_metrics.items()
+}
+print(f"  Test AUROC: {ablation_a_metrics['auroc']:.4f} | "
+      f"AUPRC: {ablation_a_metrics['auprc']:.4f}")
+
+# ── Ablation B: Remove variant subgraph ───────────────────────────────────────
+print()
+print("=" * 70)
+print("Ablation B: No Variant subgraph (remove has_mutation + in_gene edges)")
+print("=" * 70)
+
+data_no_variant = deepcopy(train_data)
+
+_variant_edge_types = [
+    ("sample",  "has_mutation",     "variant"),
+    ("variant", "in_gene",          "target"),
+    ("variant", "rev_has_mutation", "sample"),
+    ("target",  "rev_in_gene",      "variant"),
+]
+for _et in _variant_edge_types:
+    if _et in data_no_variant.edge_types:
+        del data_no_variant[_et].edge_index
+
+_edge_types_no_variant = [
+    et for et in _edge_types_in_graph
+    if et not in _variant_edge_types
+]
+
+model_b = BGLC_GNN(
+    num_nodes_dict = num_nodes_dict,
+    feat_dims  = FEAT_DIMS,
+    cfg        = CFG,
+    edge_types = _edge_types_no_variant,
+    node_types = NODE_TYPES,
+).to(DEVICE)
+
+with torch.no_grad():
+    model_b(
+        data_no_variant,
+        pos_train_ei[:, :16],
+        neg_train_ei[:, :16],
+    )
+
+history_b = train_model(
+    model_b, data_no_variant, pos_train_ei, lambda epoch: random_negative_sample(pos_train_ei.shape[1], len(type_to_nodes[CFG["target_edge"][0]]), len(type_to_nodes[CFG["target_edge"][2]]), all_pos_set, CFG["neg_ratio"], SEED + epoch).to(DEVICE),
+    cfg_override={"epochs": CFG["epochs"], "patience": CFG["patience"]},
+    label="Ablation-B (No Variant)"
+)
+
+ablation_b_metrics = ablation_eval(
+    model_b, data_no_variant, pos_test_ei, neg_test_ei
+)
+ablation_results["Ablation B (No Variant)"] = {
+    k: round(v, 4) for k, v in ablation_b_metrics.items()
+}
+print(f"  Test AUROC: {ablation_b_metrics['auroc']:.4f} | "
+      f"AUPRC: {ablation_b_metrics['auprc']:.4f}")
+
+# ── Ablation C (NEW): Remove Morgan fingerprints ──────────────────────────────
+print()
+print("=" * 70)
+print("Ablation C: No Morgan fingerprints (drug features -> zeros)")
+print("=" * 70)
+
+data_no_morgan = deepcopy(train_data)
+data_no_morgan["drug"].x = torch.zeros(
+    len(type_to_nodes["drug"]), CFG["morgan_bits"], dtype=torch.float32
+)
+
+model_c = BGLC_GNN(
+    num_nodes_dict = num_nodes_dict,
+    feat_dims  = FEAT_DIMS,
+    cfg        = CFG,
+    edge_types = _edge_types_in_graph,
+    node_types = NODE_TYPES,
+).to(DEVICE)
+
+with torch.no_grad():
+    model_c(
+        data_no_morgan,
+        pos_train_ei[:, :16],
+        neg_train_ei[:, :16],
+    )
+
+history_c = train_model(
+    model_c, data_no_morgan, pos_train_ei, lambda epoch: random_negative_sample(pos_train_ei.shape[1], len(type_to_nodes[CFG["target_edge"][0]]), len(type_to_nodes[CFG["target_edge"][2]]), all_pos_set, CFG["neg_ratio"], SEED + epoch).to(DEVICE),
+    cfg_override={"epochs": CFG["epochs"], "patience": CFG["patience"]},
+    label="Ablation-C (No Morgan FP)"
+)
+
+ablation_c_metrics = ablation_eval(
+    model_c, data_no_morgan, pos_test_ei, neg_test_ei
+)
+ablation_results["Ablation C (No Morgan FP)"] = {
+    k: round(v, 4) for k, v in ablation_c_metrics.items()
+}
+print(f"  Test AUROC: {ablation_c_metrics['auroc']:.4f} | "
+      f"AUPRC: {ablation_c_metrics['auprc']:.4f}")
+
+print("\nAblation studies complete.")
+# NOTE: Cell 13 (Results Visualization) needs no changes -- it already loops
+# over ablation_results.keys(), so Ablation C's bar will appear automatically.
+
+
+# ==============================================================================
