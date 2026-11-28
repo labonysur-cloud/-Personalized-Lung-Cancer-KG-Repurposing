@@ -60,6 +60,10 @@ data/processed/*
 !data/processed/.gitkeep
 *.zip
 
+# -- Dev/scratch files (not for submission) ------------------------------------
+scripts/scratch/
+scripts/utils/
+
 # -- Large files (>50 MB) excluded from GitHub ----------------------------------
 raw data/BGLC Validation Files/OmicsSomaticMutations.csv
 raw data/BGLC Validation Files/Repurposing_Public_23Q2_Extended_Primary_Data_Matrix.csv

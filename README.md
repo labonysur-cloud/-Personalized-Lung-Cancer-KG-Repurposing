@@ -2,38 +2,36 @@
 
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![PyTorch Geometric](https://img.shields.io/badge/PyG-HeteroData-orange.svg)](https://pyg.org/)
-[![Flask](https://img.shields.io/badge/Flask-Webapp-black.svg)](https://palletsprojects.com/p/flask/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Flask](https://img.shields.io/badge/Flask-Webapp-black.svg)](https://palletsprojects.com/p/flask/)
 
-An end-to-end precision oncology and computational drug repurposing platform tailored for **Non-Small Cell Lung Cancer (NSCLC)**, with specialized optimization and external validation on **Asian and Bangladeshi patient genomic profiles**.
+An end-to-end computational drug repurposing platform for **Non-Small Cell Lung Cancer (NSCLC)** using a heterogeneous Knowledge Graph (KG) and a multimodal Graph Neural Network (GNN). The pipeline integrates publicly available genomic, pharmacological, protein interaction, and pathway databases to generate and explain personalized drug repurposing hypotheses — with a focus on AACR GENIE patient profiles.
 
----
-
-## 🔬 Scientific Highlights & Benchmark Results
-
-- **Heterogeneous Knowledge Graph**: Integrates **6,736 nodes** and **22,095 edges** across 6 biological databases (*AACR GENIE, Open Targets, ChEMBL, STRING, Reactome, Sanger GDSC2, Broad PRISM*). Zero synthetic or imputed data.
-- **Multimodal GNN (`BGLC_GNN`)**: Combines **ESM-2** protein language representations (480-dim) and **Morgan circular fingerprints** (1024-bit) with bidirectional heterogeneous convolutions (`HeteroConv` + `SAGEConv`) and a bilinear ranking decoder.
-- **Leakage-Free Validation**: Strict forward and reverse edge masking prevents information leakage during message passing.
-- **External Cohort Validation**: Evaluated against 283 (sample, actionable gene) pairs from the external MSK-LUAD 2023 Asian cohort (*Lengel et al., Cancer Cell 2023*):
-  - **Precision@1 = 0.6714** (a **+291x lift** over random baseline $0.0023$)
-  - **Precision@3 = 0.6714** (a **+96x lift** over random baseline $0.0070$)
-  - **Precision@5 = 0.6714** (a **+58x lift** over random baseline $0.0116$)
-- **Personalized Inference**: For patient profile `PATIENT_BGLC_001` (*EGFR* L858R/T790M + *TP53* R273H), the blended scoring engine ranks **Osimertinib #1** with **MRR = 1.0**, **HitRate@1 = 1.0**, and **Precision@10 = 1.0**.
-- **Mechanistic Explainability (XAI)**: Breadth-first multi-hop path extraction ($\le 4$ hops) with semantic path scoring and input-gradient saliency across chemical substructures and protein residues.
+> ⚠️ **Research prototype only.** All outputs are computational hypotheses, not clinical recommendations. See [Limitations](#limitations--ethical-notes).
 
 ---
 
-## 📊 Summary of Model Performance
+## 📬 Scientific Highlights & Verified Results
 
-| Pipeline Stage | Metric | Score | Baseline / Reference | Lift / Significance |
-| :--- | :--- | :---: | :---: | :---: |
-| **GNN Link Prediction** | Test AUROC | **0.8011** | Random: 0.5000 | +0.3011 |
-| **GNN Link Prediction** | Test AUPRC | **0.5128** | Random: 0.0500 | +0.4628 |
-| **External Validation (Asian Cohort)** | Precision@1 | **0.6714** | Random: 0.0023 | **+291x Lift** |
-| **External Validation (Asian Cohort)** | Precision@3 | **0.6714** | Random: 0.0070 | **+96x Lift** |
-| **Patient BGLC-001 Inference** | MRR | **1.0000** | Top rank: Osimertinib | Exact Hit@1 |
-| **Patient BGLC-001 Inference** | Precision@10 | **1.0000** | Top 10 are all true antineoplastics | 100% Precision |
-| **Ablation Study (No ESM-2)** | Test AUROC | 0.7705 | Full: 0.8011 | ESM-2 contributes +3.06% |
+The numbers below come directly from pipeline output files in this repository.
+
+| Stage | Metric | Value |
+|:---|:---|:---:|
+| **KG (Notebook 1)** | Total nodes | **8,175** |
+| **KG (Notebook 1)** | Total edges | **39,535** |
+| **KG (Notebook 1)** | Drug nodes | 1,066 |
+| **KG (Notebook 1)** | Target (gene) nodes | 17 (seed panel) |
+| **KG (Notebook 1)** | Known Drug-Target mechanism pairs | 172 |
+| **GNN CV (Notebook 2-2)** | OOF AUROC — BGLC_GNN | **0.8919** |
+| **GNN CV (Notebook 2-2)** | OOF AP — BGLC_GNN | **0.8027** |
+| **GNN CV (Notebook 2-2)** | OOF AUROC — Random Forest | 0.8821 |
+| **GNN CV (Notebook 2-2)** | OOF AUROC — XGBoost | 0.8917 |
+| **Final Refit (Notebook 2-3)** | Seeds trained | 3 (seeds 42, 43, 44) |
+| **Final Refit (Notebook 2-3)** | Epochs | 31 (median CV best) |
+| **Inference (Notebook 3)** | Patients processed | 1,689 |
+| **Inference (Notebook 3)** | Global drug-target pairs scored | 18,122 |
+| **Inference (Notebook 3)** | Novel (unreported) pairs scored | 17,950 |
+| **XAI (Notebook 4)** | Explainability method | Multi-hop BFS path extraction + Morgan Integrated Gradients |
 
 ---
 
@@ -41,101 +39,222 @@ An end-to-end precision oncology and computational drug repurposing platform tai
 
 ```
 Localized_KG_Drug_Repurposing/
-├── dataset-pipeline.py          # Stage 1: Data ingestion & Knowledge Graph builder
-├── training-model.py           # Stage 2: Multimodal HeteroData GNN training & ablations
-├── bglc-kg-notebook-3.py       # Stage 3: Personalized inference engine (PATIENT_BGLC_001)
-├── notebook4-xai-model.py      # Stage 4: Multi-hop XAI path extractor & gradient saliency
-├── requirements.txt            # Python dependencies
-├── README.md                   # Project documentation
-├── data/
-│   ├── raw/
-│   │   ├── bglc_dataset_complete_backup/ # Extracted KG tables (nodes, edges, ChEMBL, etc.)
+│
+├── README.md                          # This file
+├── requirements.txt                   # Python dependencies
+├── .gitignore
+│
+├── raw data/                          # Source datasets (publicly available)
+│   ├── BGLC Validation Files/
 │   │   ├── GDSC2_fitted_dose_response_24Jul22.csv
-│   │   ├── Repurposing_Public_23Q2_Extended_Primary_Compound_List.csv
-│   │   └── Repurposing_Public_23Q2_Extended_Primary_Data_Matrix.csv
-│   └── processed/
-│       ├── external_validation_asian_maf.csv     # MSK-LUAD 2023 Asian held-out cohort
-│       ├── external_validation_provenance.json   # Cohort provenance metadata
-│       ├── inference/                            # Precomputed GNN predictions
-│       └── xai/                                  # Precomputed multi-hop explanation paths
+│   │   ├── Model.csv
+│   │   └── Repurposing_Public_23Q2_Extended_Primary_Compound_List.csv
+│   │   # OmicsSomaticMutations.csv (612 MB) & Primary_Data_Matrix.csv (70 MB)
+│   │   # are excluded from GitHub due to size — available from DepMap/PRISM portals
+│   └── GENIE BPC NSCLC v2.0/
+│       └── [8 AACR GENIE BPC NSCLC cohort files]
+│
+├── report tamplate/                   # Phase-I FYDP report and proposal documents
+│   ├── FYDP_Phase_I_Progress_Report.docx
+│   ├── Lung Cancer Case Report Form - Google Forms.pdf
+│   ├── Phase-I Progress Report Tamplate..docx.pdf
+│   └── Proposal Approval Form.pdf
+│
 ├── src/
-│   ├── data_processing/dataset-pipeline.ipynb & dataset_pipeline_outputs.zip
-│   ├── models/training-model.ipynb & training_model_outputs.zip
-│   ├── inference/bglc-kg-notebook-3.ipynb & notebook3_all_outputs.zip
-│   └── xai/notebook4-xai-model.ipynb & notebook4_all_outputs.zip
-├── webapp/
-│   ├── app.py                  # Flask backend & REST API endpoints
-│   ├── templates/index.html    # Modern clinical dashboard UI
-│   ├── static/style.css        # Clinical theme styling
-│   ├── static/script.js        # Interactive vis.js graph & inference controls
-│   └── static/figures/         # 16 publication figures (300 DPI)
-└── scripts/
-    ├── utils/                  # Extraction & validation utilities
-    └── scratch/                # Working notes and archives
+│   ├── data_processing/
+│   │   ├── notebook1-data-pipeline.ipynb          ← Notebook 1: KG construction
+│   │   └── dataset_pipeline_outputs/
+│   │       └── BGLC_Research_Dataset_Outputs/     ← All pipeline output CSVs/JSONs/figures
+│   │
+│   ├── models/
+│   │   ├── notebook2-0-before-model.ipynb         ← Notebook 2-0: Pre-training EDA
+│   │   ├── notebook2-bglc-model-training.ipynb    ← Notebook 2:   Full GNN training
+│   │   ├── notebook-2-1-model-evaluation.ipynb    ← Notebook 2-1: Drug cold-start eval
+│   │   ├── notebook-2-2-after-model-evaluation.ipynb ← Notebook 2-2: Robust CV
+│   │   ├── notebook-2-3-independent-external-validation.ipynb ← Notebook 2-3: Final validation & freeze
+│   │   └── training_model_outputs/
+│   │       ├── Notebook2-BGLC-Model-Training-outputs/
+│   │       ├── Notebook2_1-BGLC-Drug-ColdStart-Evaluation-outputs/
+│   │       ├── Notebook2_2-BGLC-Robust-CV-outputs/
+│   │       └── Notebook2_3-BGLC-Final-Validation-outputs/
+│   │           ├── model_bundle/                  ← Frozen model weights, config, features
+│   │           │   ├── bglc_model.py
+│   │           │   ├── model_config.json
+│   │           │   ├── node_mappings.json
+│   │           │   ├── final_model_manifest.json
+│   │           │   ├── NOTEBOOK3_HANDOFF.md
+│   │           │   └── features/
+│   │           │       ├── esm2_target_features.npy
+│   │           │       └── morgan_drug_features.npy
+│   │           ├── reports/
+│   │           │   └── FINAL_VALIDATION_REPORT.md
+│   │           └── tables/                        ← Validation audit CSVs
+│   │
+│   ├── inference/
+│   │   ├── notebook-3-bglc-patient-aware-drug-hypothesis-pr.ipynb ← Notebook 3: Personalized inference
+│   │   └── notebook3_all_outputs/
+│   │       └── Notebook3-BGLC-outputs/
+│   │           ├── notebook3_manifest.json
+│   │           ├── notebook3_audit.json
+│   │           ├── reports/NOTEBOOK3_REPORT.md
+│   │           └── tables/                        ← Drug rankings, evidence CSVs
+│   │
+│   └── xai/
+│       ├── notebook-4-model-consistent-explainability.ipynb ← Notebook 4: XAI
+│       └── notebook4_all_outputs/
+│           └── Notebook4-BGLC-XAI-outputs/
+│               ├── figures/                       ← 5 XAI figures (PNG)
+│               ├── molecule_attributions/         ← Per-molecule integrated gradient PNGs
+│               ├── tables/                        ← Explanation CSVs
+│               └── reports/                       ← Per-patient XAI markdown/JSON
+│
+└── webapp/
+    ├── app.py                                     ← Flask backend
+    ├── templates/index.html                       ← Clinical dashboard UI
+    ├── static/style.css
+    ├── static/script.js
+    └── static/figures/                            ← 16 publication-quality figures (PNG)
 ```
 
 ---
 
-## 🚀 Quickstart & Installation
+## 🔬 Pipeline Overview
 
-### 1. Clone the Repository & Setup Environment
+```
+Stage 1 — Knowledge Graph Construction  (Notebook 1)
+  Sources: AACR GENIE BPC NSCLC v2.0 · Open Targets · ChEMBL · STRING PPI
+           Reactome · Sanger GDSC2 · Broad PRISM DepMap
+  Output:  8,175 nodes  ·  39,535 edges  ·  9 node types  ·  9 relation types
+                              ↓
+Stage 2 — GNN Model Training             (Notebooks 2-0 → 2-3)
+  Model:   BGLCRelationalGraphSAGE
+           - Drug features:   1024-bit Morgan circular fingerprints
+           - Target features: 480-dim ESM-2 protein language model embeddings
+           - Architecture:    HeteroConv + SAGEConv, bilinear BPR decoder
+  Split:   Drug-grouped 5-fold OOF cross-validation (cold-start drug, warm-start target)
+  OOF CV:  AUROC 0.8919  ·  Average Precision 0.8027  (n=685 sampled pairs)
+  Refit:   3 ensemble seeds × 31 epochs → frozen model bundle
+                              ↓
+Stage 3 — Personalized Patient Inference (Notebook 3)
+  Input:   Frozen model bundle + 1,689 GENIE NSCLC patients
+  Process: Patient → Sample → Variant → Target paths from KG
+           Global GNN drug-target scores filtered to patient-mutated targets
+  Output:  Per-patient ranked drug hypothesis lists (novel unreported pairs only)
+           18,122 global pairs scored  ·  17,950 unreported  ·  1,689 patients
+                              ↓
+Stage 4 — Explainability (XAI)           (Notebook 4)
+  Methods: Multi-hop BFS path extraction (≤4 hops) through KG
+           Morgan fingerprint Integrated Gradients (atom-level saliency)
+  Output:  Per-candidate evidence paths + molecular attribution heatmaps
+                              ↓
+Stage 5 — Interactive Web Dashboard      (webapp/)
+  Flask backend serving KG, drug library, inference results, and XAI figures
+```
+
+---
+
+## 🚀 Quickstart
+
+### Prerequisites
 ```bash
-git clone https://github.com/your-username/Localized_KG_Drug_Repurposing.git
+git clone https://github.com/labonysur-cloud/-Personalized-Lung-Cancer-KG-Repurposing.git
 cd Localized_KG_Drug_Repurposing
 
-# Create virtual environment
 python -m venv venv
-source venv/bin/activate  # On Windows: .\venv\Scripts\activate
+# Windows:
+venv\Scripts\activate
+# Linux/macOS:
+source venv/bin/activate
 
-# Install dependencies
 pip install -r requirements.txt
 ```
 
-### 2. Launch the Web Application
+### Run the Web Application
 ```bash
 cd webapp
 python app.py
 ```
-Open your browser at `http://127.0.0.1:5000` to interact with:
-- **Interactive Knowledge Graph Canvas**: Explore 6,736 biological entities and 22,095 relations rendered with force-directed physics (`vis.js`).
-- **Patient Inference Studio**: Select patient presets (e.g., `PATIENT_BGLC_001`) or enter custom somatic mutation sets to receive ranked drug candidates with affinity gauges.
-- **Mechanistic Evidence Paths**: Inspect multi-hop biological explanations connecting mutations through signaling cascades to drug targets.
-- **Drug Library Explorer**: Browse 1,066 approved & investigational antineoplastic compounds with SMILES, molecular weight, and target indications.
-- **Publication Figure Gallery**: View high-resolution 300 DPI analytical charts.
+Open `http://127.0.0.1:5000` in your browser.
+
+> **Note:** The webapp reads pipeline output CSVs from `src/data_processing/dataset_pipeline_outputs/`. Ensure notebook 1 outputs are present before running.
+
+### Run Notebooks
+Open any notebook under `src/` using Jupyter Lab or Jupyter Notebook. Run them in order:
+
+1. `src/data_processing/notebook1-data-pipeline.ipynb`
+2. `src/models/notebook2-0-before-model.ipynb`
+3. `src/models/notebook2-bglc-model-training.ipynb`
+4. `src/models/notebook-2-1-model-evaluation.ipynb`
+5. `src/models/notebook-2-2-after-model-evaluation.ipynb`
+6. `src/models/notebook-2-3-independent-external-validation.ipynb`
+7. `src/inference/notebook-3-bglc-patient-aware-drug-hypothesis-pr.ipynb`
+8. `src/xai/notebook-4-model-consistent-explainability.ipynb`
 
 ---
 
-## 📜 Pipeline Workflow
+## 🧰 Dependencies
 
-```
-[AACR GENIE] [Open Targets] [ChEMBL] [STRING PPI] [Reactome] [GDSC2 / PRISM]
-                               │
-                               ▼
-        Notebook 1: Knowledge Graph Integration (dataset-pipeline.py)
-              (6,736 Nodes, 22,095 Edges, Verified Real Data)
-                               │
-                               ▼
-        Notebook 2: Multimodal GNN Link Prediction (training-model.py)
-           (ESM-2 Embeddings + Morgan Fingerprints + Bilinear BPR)
-                               │
-                               ▼
-        Notebook 3: Personalized Patient Inference (bglc-kg-notebook-3.py)
-            (Patient Profiling, S_final = 0.7 S_global + 0.3 S_affinity)
-                               │
-                               ▼
-        Notebook 4: Explainable AI Engine (notebook4-xai-model.py)
-             (BFS Multi-Hop Path Search + Saliency Heatmaps)
-                               │
-                               ▼
-        Full-Stack Clinical Dashboard (webapp/app.py)
-```
+| Package | Purpose |
+|---------|---------|
+| `torch ≥ 2.0.0` | Deep learning framework |
+| `torch-geometric ≥ 2.4.0` | Heterogeneous GNN (HeteroConv, SAGEConv) |
+| `numpy`, `pandas`, `scipy` | Scientific computing |
+| `scikit-learn`, `xgboost` | Baseline classifiers |
+| `rdkit ≥ 2023.3.1` | Cheminformatics, Morgan fingerprints |
+| `networkx` | Graph utilities |
+| `flask ≥ 3.0.0` | Web dashboard backend |
+| `matplotlib`, `seaborn` | Visualization |
+| `requests`, `tqdm` | HTTP + progress |
 
 ---
 
-## 📑 Citation & Data Ethics
+## 📊 Key Output Files
 
-This project uses exclusively public, anonymized, and peer-reviewed open datasets:
-- **cBioPortal & AACR Project GENIE**: Genomic data licensed for research use.
-- **ChEMBL & Open Targets Platform**: Open data licensed under CC-BY-SA 3.0 / CC0.
-- **Reactome & STRING**: Open academic bioinformatics knowledgebases.
-- **MSK-LUAD 2023 Cohort**: Lengel et al., *Cancer Cell* 2023. Genomic mapping of metastatic organotropism in lung adenocarcinoma.
+| File | Description |
+|------|-------------|
+| `src/data_processing/dataset_pipeline_outputs/BGLC_Research_Dataset_Outputs/8_kg_summary.json` | Full KG statistics |
+| `src/data_processing/.../8_kg_nodes.csv` | All KG nodes with types |
+| `src/data_processing/.../8_kg_edges.csv` | All KG edges with relation types |
+| `src/models/training_model_outputs/Notebook2_2-BGLC-Robust-CV-outputs/` | 5-fold CV metrics, figures |
+| `src/models/training_model_outputs/Notebook2_3-BGLC-Final-Validation-outputs/model_bundle/` | Frozen model weights + config |
+| `src/models/.../reports/FINAL_VALIDATION_REPORT.md` | Validation audit report |
+| `src/inference/notebook3_all_outputs/.../tables/patient_drug_hypothesis_rankings_top20.csv` | Patient drug rankings |
+| `src/inference/notebook3_all_outputs/.../reports/NOTEBOOK3_REPORT.md` | Inference execution summary |
+| `src/xai/notebook4_all_outputs/.../tables/morgan_integrated_gradients.csv` | Atom-level saliency scores |
+| `src/xai/notebook4_all_outputs/.../figures/` | XAI figures (5 PNG) |
+
+---
+
+## ⚠️ Limitations & Ethical Notes
+
+- **Not for clinical use.** All outputs are computational hypotheses; none are treatment recommendations or clinical predictions.
+- **Patient data privacy.** Outputs derived from AACR GENIE patient profiles are pseudonymized but still sensitive. Patient-level files in `notebook3_all_outputs/` should be treated as restricted data per GENIE access terms.
+- **GENIE cohort.** AACR GENIE BPC NSCLC v2.0 is a multi-institutional North American/international cohort; it is **not** a primary Bangladeshi patient cohort.
+- **Missing data.** Missing gene-panel observations in GENIE are not wild-type calls. Drugs with missing SMILES are excluded from primary rankings.
+- **Model scope.** The GNN predicts Open Targets source-reported drug-target mechanism association. It does **not** predict clinical response, drug efficacy, or patient outcomes.
+- **No secrets.** No API keys, credentials, or private tokens are stored in this repository.
+
+---
+
+## 📚 Data Sources
+
+| Database | Usage | License |
+|----------|-------|---------|
+| [AACR Project GENIE BPC NSCLC v2.0](https://www.aacr.org/professionals/research/aacr-project-genie/) | Patient somatic mutation profiles | Research access |
+| [Open Targets Platform](https://www.opentargets.org/) | Drug-target mechanism associations | CC-BY-SA 3.0 |
+| [ChEMBL](https://www.ebi.ac.uk/chembl/) | Drug properties, SMILES | CC-BY-SA 3.0 |
+| [STRING v12](https://string-db.org/) | Protein-protein interaction network | CC-BY 4.0 |
+| [Reactome](https://reactome.org/) | Biological pathway annotations | CC0 |
+| [Sanger GDSC2](https://www.cancerrxgene.org/) | Preclinical drug response (IC50) | Academic use |
+| [Broad PRISM DepMap](https://depmap.org/portal/) | Preclinical drug response (viability) | Academic use |
+
+---
+
+## 📝 Citation
+
+If you use this codebase or results in your work, please cite this repository and the underlying data sources listed above.
+
+```
+BGLC-KG: Localized Knowledge Graph & Explainable GNN Platform for Lung Cancer Drug Repurposing
+GitHub: https://github.com/labonysur-cloud/-Personalized-Lung-Cancer-KG-Repurposing
+```
