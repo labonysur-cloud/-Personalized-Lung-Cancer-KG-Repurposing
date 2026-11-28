@@ -1,0 +1,147 @@
+[
+  {
+    "relative_path": "1_genie_nsclc_target_mutations.csv",
+    "size_bytes": 1257023,
+    "sha256": "1266a7e53880f25a90a55d790f1e15a37f73ca57ac02f62f460b4483e77b7c88"
+  },
+  {
+    "relative_path": "2_open_targets_drug_target_mechanisms.csv",
+    "size_bytes": 22034,
+    "sha256": "e47dcdf4a83716a37a40824c79410c69f349f53792f9a42d30714e8edbe99c6a"
+  },
+  {
+    "relative_path": "2_open_targets_mechanism_warnings.csv",
+    "size_bytes": 39232,
+    "sha256": "fbd5ee22d4ac100597210c1e8245eb5f87a21cb3b09e5b084e4d18031c0fabf5"
+  },
+  {
+    "relative_path": "2_open_targets_nsclc_drug_indications.csv",
+    "size_bytes": 3634849,
+    "sha256": "2a0078d3c7ea299160cfff7d550d6636ef78a14d0b512645c46e67a0bc500274"
+  },
+  {
+    "relative_path": "3_chembl_drug_properties.csv",
+    "size_bytes": 248568,
+    "sha256": "141599fb217ff736f675f7394e626810e9fe44f525bf9d5d645a96e6c99fd3ed"
+  },
+  {
+    "relative_path": "3_chembl_query_errors.csv",
+    "size_bytes": 12,
+    "sha256": "2b28a946f88d7975f18bc9fc6c949cfe3f824e24531b4c06190fde222d9d3e04"
+  },
+  {
+    "relative_path": "3_nsclc_seed_drug_target_integrated.csv",
+    "size_bytes": 71157,
+    "sha256": "2fcd8f2ca4ea0e4c6570d8d2004306d2f65d8bf849f81648a17c59a308643239"
+  },
+  {
+    "relative_path": "4_string_identifier_mapping.csv",
+    "size_bytes": 460,
+    "sha256": "caa984e7e02239055fefd20c382b61324c40c9f1acc8d77df4bdef1104217c99"
+  },
+  {
+    "relative_path": "4_string_ppi_edges.csv",
+    "size_bytes": 5450,
+    "sha256": "8cb58c4a691b411ab451818addded4aeaed2d6a6678cac7fb196b9ba7c555166"
+  },
+  {
+    "relative_path": "5_reactome_pathways.csv",
+    "size_bytes": 31390,
+    "sha256": "19977d38502e97ddee3d049bf9c544170e6ef22b036657885805375b658c90e0"
+  },
+  {
+    "relative_path": "5_reactome_pathways_excluded_leakage.csv",
+    "size_bytes": 8511,
+    "sha256": "c29d1cd774ac0ab862ec52c7ee8a82456808228aefa2f9d83c3c741f1ca739e1"
+  },
+  {
+    "relative_path": "5_reactome_pathways_kept_for_kg.csv",
+    "size_bytes": 22941,
+    "sha256": "0f9b11eb1304b58db4a7c1fc8b86e4eb0218d04049430980f497bb25e10b8662"
+  },
+  {
+    "relative_path": "5_reactome_query_errors.csv",
+    "size_bytes": 298,
+    "sha256": "3d990e3bc4b63a951816ae4c0e66cd09b01e48f333bb3fca06fb826eb6310b9a"
+  },
+  {
+    "relative_path": "6_gdsc2_target_drugs_raw_measurements.csv",
+    "size_bytes": 2017962,
+    "sha256": "0e0ad254805373c5b13dde2706552175892d17ba52d7ccf05d28700a8cd76e74"
+  },
+  {
+    "relative_path": "6_gdsc2_unmapped_drug_names.csv",
+    "size_bytes": 17,
+    "sha256": "5d12f6bfa5132afabe8420a494b56a5b36d7a52b22c59aaa19ad6ced1b3625f5"
+  },
+  {
+    "relative_path": "6_target_drug_coverage.csv",
+    "size_bytes": 723,
+    "sha256": "785ec8a667a8793a6ffebbf360602bb6d0fd4796ce92e539ce55735fe3ea6f0d"
+  },
+  {
+    "relative_path": "7_depmap_cell_line_target_mutations.csv",
+    "size_bytes": 62945,
+    "sha256": "33a8d9602720be777ee5593bea10cceb7e836f84b8e0a510bb3962185fd11fbd"
+  },
+  {
+    "relative_path": "7_preclinical_response_assays_long.csv",
+    "size_bytes": 2501091,
+    "sha256": "7bb1338710e7f70db152496c609c321a5c35de16a5ebe7727681119815810c81"
+  },
+  {
+    "relative_path": "7_prism_target_drugs_long_measurements.csv",
+    "size_bytes": 1627370,
+    "sha256": "d9a9dbad8d740c0760c0da75a661bec0dc989fe8e4151222510e2c3fb7bb511d"
+  },
+  {
+    "relative_path": "8_kg_drug_metadata.csv",
+    "size_bytes": 262844,
+    "sha256": "6ccf91c1bd13eeb4de128bef2de6f9736fbe91db3df1afc37304e07adc5ec136"
+  },
+  {
+    "relative_path": "8_kg_edges.csv",
+    "size_bytes": 4914648,
+    "sha256": "4f30198e417b8be19bf2e2d7a595d5a8a15d2c1dd8d22373554223d874eb35a4"
+  },
+  {
+    "relative_path": "8_kg_nodes.csv",
+    "size_bytes": 760937,
+    "sha256": "9cfa4665ed9875f136778d1be71fa0156cf562927f838c16c86692ceeb45cd29"
+  },
+  {
+    "relative_path": "8_kg_summary.json",
+    "size_bytes": 806,
+    "sha256": "6d12f81f46ed06d1b7242a8607be5d4fb215289f6ee7dd1602121ba2b707c738"
+  },
+  {
+    "relative_path": "9_validation_audit.json",
+    "size_bytes": 2409,
+    "sha256": "16556498817981b6a445f16d782a4fd2dd2beb081e90a9420d12cf4d5ba9463a"
+  },
+  {
+    "relative_path": "figures/genie_mutation_records_by_gene.png",
+    "size_bytes": 67411,
+    "sha256": "bbe446361d5fae1542ece0bdafb554e9ebc6a424aef3f4c50da59639715399e1"
+  },
+  {
+    "relative_path": "figures/kg_node_type_counts.png",
+    "size_bytes": 57425,
+    "sha256": "ce524d8e435ba685916bbb71663ad917763c1d5d8a9f1d3d1443791cf3688a19"
+  },
+  {
+    "relative_path": "figures/kg_relation_counts.png",
+    "size_bytes": 90451,
+    "sha256": "8005bf62b088bac0216c603a459065a418e305f9950731e114c62bf4a8b0f2fb"
+  },
+  {
+    "relative_path": "figures/preclinical_assay_measurement_counts.png",
+    "size_bytes": 68355,
+    "sha256": "fd8f9db7b398140c2f2fc5669100b8a562fff8a6fa1b683e059e56fa4413c257"
+  },
+  {
+    "relative_path": "provenance.json",
+    "size_bytes": 6092,
+    "sha256": "55f65a50cbee021735996d290ce1c800d39cddd091f8e73fe6cc0ee2e555a161"
+  }
+]

@@ -1,0 +1,3 @@
+Gene,Error
+ROS1,"HTTP 404: https://reactome.org/ContentService/data/mapping/UniProt/P08922/pathways
+{""code"":404,""reason"":""NOT_FOUND"",""url"":""http://reactome.org/ContentService/data/mapping/UniProt/P08922/pathways"",""messages"":[""No pathways found for UniProt:P08922""],""targets"":null}"

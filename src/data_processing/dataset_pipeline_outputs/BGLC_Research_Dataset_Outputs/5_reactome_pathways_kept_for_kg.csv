@@ -1,0 +1,271 @@
+Source,Target_Gene,UniProt_ID,Pathway_ID,Pathway_Name,Species
+Reactome,KRAS,P01116,R-HSA-112412,SOS-mediated signalling,Homo sapiens
+Reactome,KRAS,P01116,R-HSA-1169092,Activation of RAS in B cells,Homo sapiens
+Reactome,KRAS,P01116,R-HSA-1250196,SHC1 events in ERBB2 signaling,Homo sapiens
+Reactome,KRAS,P01116,R-HSA-1250347,SHC1 events in ERBB4 signaling,Homo sapiens
+Reactome,KRAS,P01116,R-HSA-1433557,Signaling by SCF-KIT,Homo sapiens
+Reactome,KRAS,P01116,R-HSA-167044,Signalling to RAS,Homo sapiens
+Reactome,KRAS,P01116,R-HSA-171007,p38MAPK events,Homo sapiens
+Reactome,KRAS,P01116,R-HSA-179812,GRB2 events in EGFR signaling,Homo sapiens
+Reactome,KRAS,P01116,R-HSA-180336,SHC1 events in EGFR signaling,Homo sapiens
+Reactome,KRAS,P01116,R-HSA-186763,Downstream signal transduction,Homo sapiens
+Reactome,KRAS,P01116,R-HSA-1963640,GRB2 events in ERBB2 signaling,Homo sapiens
+Reactome,KRAS,P01116,R-HSA-210993,Tie2 Signaling,Homo sapiens
+Reactome,KRAS,P01116,R-HSA-2179392,EGFR Transactivation by Gastrin,Homo sapiens
+Reactome,KRAS,P01116,R-HSA-2424491,DAP12 signaling,Homo sapiens
+Reactome,KRAS,P01116,R-HSA-2428933,SHC-related events triggered by IGF1R,Homo sapiens
+Reactome,KRAS,P01116,R-HSA-2871796,FCERI mediated MAPK activation,Homo sapiens
+Reactome,KRAS,P01116,R-HSA-375165,NCAM signaling for neurite out-growth,Homo sapiens
+Reactome,KRAS,P01116,R-HSA-4086398,Ca2+ pathway,Homo sapiens
+Reactome,KRAS,P01116,R-HSA-442982,Ras activation upon Ca2+ influx through NMDA receptor,Homo sapiens
+Reactome,KRAS,P01116,R-HSA-5218921,VEGFR2 mediated cell proliferation,Homo sapiens
+Reactome,KRAS,P01116,R-HSA-5621575,CD209 (DC-SIGN) signaling,Homo sapiens
+Reactome,KRAS,P01116,R-HSA-5654688,SHC-mediated cascade:FGFR1,Homo sapiens
+Reactome,KRAS,P01116,R-HSA-5654693,FRS-mediated FGFR1 signaling,Homo sapiens
+Reactome,KRAS,P01116,R-HSA-5654699,SHC-mediated cascade:FGFR2,Homo sapiens
+Reactome,KRAS,P01116,R-HSA-5654700,FRS-mediated FGFR2 signaling,Homo sapiens
+Reactome,KRAS,P01116,R-HSA-5654704,SHC-mediated cascade:FGFR3,Homo sapiens
+Reactome,KRAS,P01116,R-HSA-5654706,FRS-mediated FGFR3 signaling,Homo sapiens
+Reactome,KRAS,P01116,R-HSA-5654712,FRS-mediated FGFR4 signaling,Homo sapiens
+Reactome,KRAS,P01116,R-HSA-5654719,SHC-mediated cascade:FGFR4,Homo sapiens
+Reactome,KRAS,P01116,R-HSA-5658442,Regulation of RAS by GAPs,Homo sapiens
+Reactome,KRAS,P01116,R-HSA-5673000,RAF activation,Homo sapiens
+Reactome,KRAS,P01116,R-HSA-5673001,RAF/MAP kinase cascade,Homo sapiens
+Reactome,KRAS,P01116,R-HSA-5674135,MAP2K and MAPK activation,Homo sapiens
+Reactome,KRAS,P01116,R-HSA-5675221,Negative regulation of MAPK pathway,Homo sapiens
+Reactome,KRAS,P01116,R-HSA-74751,Insulin receptor signalling cascade,Homo sapiens
+Reactome,KRAS,P01116,R-HSA-8849471,"PTK6 Regulates RHO GTPases, RAS GTPase and MAP kinases",Homo sapiens
+Reactome,KRAS,P01116,R-HSA-8851805,MET activates RAS signaling,Homo sapiens
+Reactome,KRAS,P01116,R-HSA-8951936,RUNX3 regulates p14-ARF,Homo sapiens
+Reactome,KRAS,P01116,R-HSA-9026519,Activated NTRK2 signals through RAS,Homo sapiens
+Reactome,KRAS,P01116,R-HSA-9027284,Erythropoietin activates RAS,Homo sapiens
+Reactome,KRAS,P01116,R-HSA-9028731,Activated NTRK2 signals through FRS2 and FRS3,Homo sapiens
+Reactome,KRAS,P01116,R-HSA-9034864,Activated NTRK3 signals through RAS,Homo sapiens
+Reactome,KRAS,P01116,R-HSA-9607240,FLT3 Signaling,Homo sapiens
+Reactome,KRAS,P01116,R-HSA-9634635,Estrogen-stimulated signaling through PRKCZ,Homo sapiens
+Reactome,KRAS,P01116,R-HSA-9648002,RAS processing,Homo sapiens
+Reactome,KRAS,P01116,R-HSA-9674555,Signaling by CSF3 (G-CSF),Homo sapiens
+Reactome,KRAS,P01116,R-HSA-9680350,Signaling by CSF1 (M-CSF) in myeloid cells,Homo sapiens
+Reactome,EGFR,P00533,R-HSA-1227986,Signaling by ERBB2,Homo sapiens
+Reactome,EGFR,P00533,R-HSA-1236394,Signaling by ERBB4,Homo sapiens
+Reactome,EGFR,P00533,R-HSA-1250196,SHC1 events in ERBB2 signaling,Homo sapiens
+Reactome,EGFR,P00533,R-HSA-1251932,PLCG1 events in ERBB2 signaling,Homo sapiens
+Reactome,EGFR,P00533,R-HSA-1257604,PIP3 activates AKT signaling,Homo sapiens
+Reactome,EGFR,P00533,R-HSA-177929,Signaling by EGFR,Homo sapiens
+Reactome,EGFR,P00533,R-HSA-179812,GRB2 events in EGFR signaling,Homo sapiens
+Reactome,EGFR,P00533,R-HSA-180292,GAB1 signalosome,Homo sapiens
+Reactome,EGFR,P00533,R-HSA-180336,SHC1 events in EGFR signaling,Homo sapiens
+Reactome,EGFR,P00533,R-HSA-182971,EGFR downregulation,Homo sapiens
+Reactome,EGFR,P00533,R-HSA-1963640,GRB2 events in ERBB2 signaling,Homo sapiens
+Reactome,EGFR,P00533,R-HSA-1963642,PI3K events in ERBB2 signaling,Homo sapiens
+Reactome,EGFR,P00533,R-HSA-212718,EGFR interacts with phospholipase C-gamma,Homo sapiens
+Reactome,EGFR,P00533,R-HSA-2179392,EGFR Transactivation by Gastrin,Homo sapiens
+Reactome,EGFR,P00533,R-HSA-445144,Signal transduction by L1,Homo sapiens
+Reactome,EGFR,P00533,R-HSA-5673001,RAF/MAP kinase cascade,Homo sapiens
+Reactome,EGFR,P00533,R-HSA-6785631,ERBB2 Regulates Cell Motility,Homo sapiens
+Reactome,EGFR,P00533,R-HSA-6811558,"PI5P, PP2A and IER3 Regulate PI3K/AKT Signaling",Homo sapiens
+Reactome,EGFR,P00533,R-HSA-8847993,ERBB2 Activates PTK6 Signaling,Homo sapiens
+Reactome,EGFR,P00533,R-HSA-8856825,Cargo recognition for clathrin-mediated endocytosis,Homo sapiens
+Reactome,EGFR,P00533,R-HSA-8856828,Clathrin-mediated endocytosis,Homo sapiens
+Reactome,EGFR,P00533,R-HSA-8857538,PTK6 promotes HIF1A stabilization,Homo sapiens
+Reactome,EGFR,P00533,R-HSA-8863795,Downregulation of ERBB2 signaling,Homo sapiens
+Reactome,EGFR,P00533,R-HSA-8866910,TFAP2 (AP-2) family regulates transcription of growth factors and their receptors,Homo sapiens
+Reactome,EGFR,P00533,R-HSA-9009391,Extra-nuclear estrogen signaling,Homo sapiens
+Reactome,EGFR,P00533,R-HSA-9013507,NOTCH3 Activation and Transmission of Signal to the Nucleus,Homo sapiens
+Reactome,EGFR,P00533,R-HSA-9609690,HCMV Early Events,Homo sapiens
+Reactome,EGFR,P00533,R-HSA-9634638,Estrogen-dependent nuclear events downstream of ESR-membrane signaling,Homo sapiens
+Reactome,EGFR,P00533,R-HSA-9820960,Respiratory syncytial virus (RSV) attachment and entry,Homo sapiens
+Reactome,EGFR,P00533,R-HSA-9927432,Developmental Lineage of Mammary Gland Myoepithelial Cells,Homo sapiens
+Reactome,ALK,Q9UM73,R-HSA-201556,Signaling by ALK,Homo sapiens
+Reactome,ALK,Q9UM73,R-HSA-9851151,MDK and PTN in ALK signaling,Homo sapiens
+Reactome,MET,P08581,R-HSA-1257604,PIP3 activates AKT signaling,Homo sapiens
+Reactome,MET,P08581,R-HSA-416550,Sema4D mediated inhibition of cell attachment and migration,Homo sapiens
+Reactome,MET,P08581,R-HSA-5673001,RAF/MAP kinase cascade,Homo sapiens
+Reactome,MET,P08581,R-HSA-6806942,MET Receptor Activation,Homo sapiens
+Reactome,MET,P08581,R-HSA-6807004,Negative regulation of MET activity,Homo sapiens
+Reactome,MET,P08581,R-HSA-6811558,"PI5P, PP2A and IER3 Regulate PI3K/AKT Signaling",Homo sapiens
+Reactome,MET,P08581,R-HSA-8851805,MET activates RAS signaling,Homo sapiens
+Reactome,MET,P08581,R-HSA-8851907,MET activates PI3K/AKT signaling,Homo sapiens
+Reactome,MET,P08581,R-HSA-8865999,MET activates PTPN11,Homo sapiens
+Reactome,MET,P08581,R-HSA-8874081,MET activates PTK2 signaling,Homo sapiens
+Reactome,MET,P08581,R-HSA-8875360,InlB-mediated entry of Listeria monocytogenes into host cell,Homo sapiens
+Reactome,MET,P08581,R-HSA-8875513,MET interacts with TNS proteins,Homo sapiens
+Reactome,MET,P08581,R-HSA-8875555,MET activates RAP1 and RAC1,Homo sapiens
+Reactome,MET,P08581,R-HSA-8875656,MET receptor recycling,Homo sapiens
+Reactome,MET,P08581,R-HSA-8875791,MET activates STAT3,Homo sapiens
+Reactome,MET,P08581,R-HSA-9022699,MECP2 regulates neuronal receptors and channels,Homo sapiens
+Reactome,MET,P08581,R-HSA-9825892,Regulation of MITF-M-dependent genes involved in cell cycle and proliferation,Homo sapiens
+Reactome,TP53,P04637,R-HSA-111448,Activation of NOXA and translocation to mitochondria,Homo sapiens
+Reactome,TP53,P04637,R-HSA-139915,Activation of PUMA and translocation to mitochondria,Homo sapiens
+Reactome,TP53,P04637,R-HSA-1912408,Pre-NOTCH Transcription and Translation,Homo sapiens
+Reactome,TP53,P04637,R-HSA-2559580,Oxidative Stress Induced Senescence,Homo sapiens
+Reactome,TP53,P04637,R-HSA-2559584,Formation of Senescence-Associated Heterochromatin Foci (SAHF),Homo sapiens
+Reactome,TP53,P04637,R-HSA-2559585,Oncogene Induced Senescence,Homo sapiens
+Reactome,TP53,P04637,R-HSA-2559586,DNA Damage/Telomere Stress Induced Senescence,Homo sapiens
+Reactome,TP53,P04637,R-HSA-3232118,SUMOylation of transcription factors,Homo sapiens
+Reactome,TP53,P04637,R-HSA-349425,Autodegradation of the E3 ubiquitin ligase COP1,Homo sapiens
+Reactome,TP53,P04637,R-HSA-390471,Association of TriC/CCT with target proteins during biosynthesis,Homo sapiens
+Reactome,TP53,P04637,R-HSA-5620971,Pyroptosis,Homo sapiens
+Reactome,TP53,P04637,R-HSA-5628897,TP53 Regulates Metabolic Genes,Homo sapiens
+Reactome,TP53,P04637,R-HSA-5689880,Ub-specific processing proteases,Homo sapiens
+Reactome,TP53,P04637,R-HSA-5689896,Ovarian tumor domain proteases,Homo sapiens
+Reactome,TP53,P04637,R-HSA-5693565,Recruitment and ATM-mediated phosphorylation of repair and signaling proteins at DNA double strand breaks,Homo sapiens
+Reactome,TP53,P04637,R-HSA-6785807,Interleukin-4 and Interleukin-13 signaling,Homo sapiens
+Reactome,TP53,P04637,R-HSA-6796648,TP53 Regulates Transcription of DNA Repair Genes,Homo sapiens
+Reactome,TP53,P04637,R-HSA-6803204,TP53 Regulates Transcription of Genes Involved in Cytochrome C Release,Homo sapiens
+Reactome,TP53,P04637,R-HSA-6803205,TP53 regulates transcription of several additional cell death genes whose specific roles in p53-dependent apoptosis remain uncertain,Homo sapiens
+Reactome,TP53,P04637,R-HSA-6803207,TP53 Regulates Transcription of Caspase Activators and Caspases,Homo sapiens
+Reactome,TP53,P04637,R-HSA-6803211,TP53 Regulates Transcription of Death Receptors and Ligands,Homo sapiens
+Reactome,TP53,P04637,R-HSA-6804114,TP53 Regulates Transcription of Genes Involved in G2 Cell Cycle Arrest,Homo sapiens
+Reactome,TP53,P04637,R-HSA-6804115,TP53 regulates transcription of additional cell cycle genes whose exact role in the p53 pathway remain uncertain,Homo sapiens
+Reactome,TP53,P04637,R-HSA-6804116,TP53 Regulates Transcription of Genes Involved in G1 Cell Cycle Arrest,Homo sapiens
+Reactome,TP53,P04637,R-HSA-6804754,Regulation of TP53 Expression,Homo sapiens
+Reactome,TP53,P04637,R-HSA-6804756,Regulation of TP53 Activity through Phosphorylation,Homo sapiens
+Reactome,TP53,P04637,R-HSA-6804757,Regulation of TP53 Degradation,Homo sapiens
+Reactome,TP53,P04637,R-HSA-6804758,Regulation of TP53 Activity through Acetylation,Homo sapiens
+Reactome,TP53,P04637,R-HSA-6804759,Regulation of TP53 Activity through Association with Co-factors,Homo sapiens
+Reactome,TP53,P04637,R-HSA-6804760,Regulation of TP53 Activity through Methylation,Homo sapiens
+Reactome,TP53,P04637,R-HSA-6811555,PI5P Regulates TP53 Acetylation,Homo sapiens
+Reactome,TP53,P04637,R-HSA-69473,G2/M DNA damage checkpoint,Homo sapiens
+Reactome,TP53,P04637,R-HSA-69481,G2/M Checkpoints,Homo sapiens
+Reactome,TP53,P04637,R-HSA-69541,Stabilization of p53,Homo sapiens
+Reactome,TP53,P04637,R-HSA-69895,Transcriptional  activation of  cell cycle inhibitor p21 ,Homo sapiens
+Reactome,TP53,P04637,R-HSA-8852276,The role of GTSE1 in G2/M progression after G2 checkpoint,Homo sapiens
+Reactome,TP53,P04637,R-HSA-8853884,Transcriptional Regulation by VENTX,Homo sapiens
+Reactome,TP53,P04637,R-HSA-8941855,RUNX3 regulates CDKN1A transcription,Homo sapiens
+Reactome,TP53,P04637,R-HSA-8943724,Regulation of PTEN gene transcription,Homo sapiens
+Reactome,TP53,P04637,R-HSA-9758274,Regulation of NF-kappa B signaling,Homo sapiens
+Reactome,TP53,P04637,R-HSA-9819196,Zygotic genome activation (ZGA),Homo sapiens
+Reactome,TP53,P04637,R-HSA-983231,Factors involved in megakaryocyte development and platelet production,Homo sapiens
+Reactome,TP53,P04637,R-HSA-9833482,PKR-mediated signaling,Homo sapiens
+Reactome,TP53,P04637,R-HSA-9988426,Negative transcriptional regulation of urea cycle enzymes,Homo sapiens
+Reactome,NTRK1,P04629,R-HSA-167021,PLC-gamma1 signalling,Homo sapiens
+Reactome,NTRK1,P04629,R-HSA-167044,Signalling to RAS,Homo sapiens
+Reactome,NTRK1,P04629,R-HSA-170968,Frs2-mediated activation,Homo sapiens
+Reactome,NTRK1,P04629,R-HSA-170984,ARMS-mediated activation,Homo sapiens
+Reactome,NTRK1,P04629,R-HSA-177504,Retrograde neurotrophin signalling,Homo sapiens
+Reactome,NTRK1,P04629,R-HSA-187024,NGF-independant TRKA activation,Homo sapiens
+Reactome,NTRK1,P04629,R-HSA-187042,TRKA activation by NGF,Homo sapiens
+Reactome,NTRK1,P04629,R-HSA-187706,Signalling to p38 via RIT and RIN,Homo sapiens
+Reactome,NTRK1,P04629,R-HSA-198203,PI3K/AKT activation,Homo sapiens
+Reactome,NTRK1,P04629,R-HSA-198745,Signalling to STAT3,Homo sapiens
+Reactome,ERBB2,P04626,R-HSA-1227986,Signaling by ERBB2,Homo sapiens
+Reactome,ERBB2,P04626,R-HSA-1250196,SHC1 events in ERBB2 signaling,Homo sapiens
+Reactome,ERBB2,P04626,R-HSA-1251932,PLCG1 events in ERBB2 signaling,Homo sapiens
+Reactome,ERBB2,P04626,R-HSA-1257604,PIP3 activates AKT signaling,Homo sapiens
+Reactome,ERBB2,P04626,R-HSA-1306955,GRB7 events in ERBB2 signaling,Homo sapiens
+Reactome,ERBB2,P04626,R-HSA-1358803,Downregulation of ERBB2:ERBB3 signaling,Homo sapiens
+Reactome,ERBB2,P04626,R-HSA-1963640,GRB2 events in ERBB2 signaling,Homo sapiens
+Reactome,ERBB2,P04626,R-HSA-1963642,PI3K events in ERBB2 signaling,Homo sapiens
+Reactome,ERBB2,P04626,R-HSA-416572,Sema4D induced cell migration and growth-cone collapse,Homo sapiens
+Reactome,ERBB2,P04626,R-HSA-5673001,RAF/MAP kinase cascade,Homo sapiens
+Reactome,ERBB2,P04626,R-HSA-6785631,ERBB2 Regulates Cell Motility,Homo sapiens
+Reactome,ERBB2,P04626,R-HSA-6811558,"PI5P, PP2A and IER3 Regulate PI3K/AKT Signaling",Homo sapiens
+Reactome,ERBB2,P04626,R-HSA-8847993,ERBB2 Activates PTK6 Signaling,Homo sapiens
+Reactome,ERBB2,P04626,R-HSA-8863795,Downregulation of ERBB2 signaling,Homo sapiens
+Reactome,ERBB2,P04626,R-HSA-8866910,TFAP2 (AP-2) family regulates transcription of growth factors and their receptors,Homo sapiens
+Reactome,ERBB2,P04626,R-HSA-9927418,Developmental Lineage of Mammary Gland Luminal Epithelial Cells,Homo sapiens
+Reactome,ERBB2,P04626,R-HSA-9927432,Developmental Lineage of Mammary Gland Myoepithelial Cells,Homo sapiens
+Reactome,ERBB2,P04626,R-HSA-9938206,Developmental Lineage of Mammary Stem Cells,Homo sapiens
+Reactome,BRAF,P15056,R-HSA-1295596,Spry regulation of FGF signaling,Homo sapiens
+Reactome,BRAF,P15056,R-HSA-170968,Frs2-mediated activation,Homo sapiens
+Reactome,BRAF,P15056,R-HSA-170984,ARMS-mediated activation,Homo sapiens
+Reactome,BRAF,P15056,R-HSA-187706,Signalling to p38 via RIT and RIN,Homo sapiens
+Reactome,BRAF,P15056,R-HSA-5673000,RAF activation,Homo sapiens
+Reactome,BRAF,P15056,R-HSA-5674135,MAP2K and MAPK activation,Homo sapiens
+Reactome,BRAF,P15056,R-HSA-5674499,Negative feedback regulation of MAPK pathway,Homo sapiens
+Reactome,BRAF,P15056,R-HSA-5675221,Negative regulation of MAPK pathway,Homo sapiens
+Reactome,RET,P07949,R-HSA-5673001,RAF/MAP kinase cascade,Homo sapiens
+Reactome,RET,P07949,R-HSA-8853659,RET signaling,Homo sapiens
+Reactome,RET,P07949,R-HSA-9768919,NPAS4 regulates expression of target genes,Homo sapiens
+Reactome,RET,P07949,R-HSA-9830364,Formation of the nephric duct,Homo sapiens
+Reactome,RET,P07949,R-HSA-9830674,Formation of the ureteric bud,Homo sapiens
+Reactome,NTRK3,Q16288,R-HSA-1257604,PIP3 activates AKT signaling,Homo sapiens
+Reactome,NTRK3,Q16288,R-HSA-388844,Receptor-type tyrosine-protein phosphatases,Homo sapiens
+Reactome,NTRK3,Q16288,R-HSA-6811558,"PI5P, PP2A and IER3 Regulate PI3K/AKT Signaling",Homo sapiens
+Reactome,NTRK3,Q16288,R-HSA-9034013,NTF3 activates NTRK3 signaling,Homo sapiens
+Reactome,NTRK3,Q16288,R-HSA-9034015,Signaling by NTRK3 (TRKC),Homo sapiens
+Reactome,NTRK3,Q16288,R-HSA-9034793,Activated NTRK3 signals through PLCG1,Homo sapiens
+Reactome,NTRK3,Q16288,R-HSA-9034864,Activated NTRK3 signals through RAS,Homo sapiens
+Reactome,NTRK3,Q16288,R-HSA-9603381,Activated NTRK3 signals through PI3K,Homo sapiens
+Reactome,NTRK3,Q16288,R-HSA-9603505,NTRK3 as a dependence receptor,Homo sapiens
+Reactome,NTRK2,Q16620,R-HSA-1257604,PIP3 activates AKT signaling,Homo sapiens
+Reactome,NTRK2,Q16620,R-HSA-187024,NGF-independant TRKA activation,Homo sapiens
+Reactome,NTRK2,Q16620,R-HSA-6811558,"PI5P, PP2A and IER3 Regulate PI3K/AKT Signaling",Homo sapiens
+Reactome,NTRK2,Q16620,R-HSA-9024909,BDNF activates NTRK2 (TRKB) signaling,Homo sapiens
+Reactome,NTRK2,Q16620,R-HSA-9025046,NTF3 activates NTRK2 (TRKB) signaling,Homo sapiens
+Reactome,NTRK2,Q16620,R-HSA-9026357,NTF4 activates NTRK2 (TRKB) signaling,Homo sapiens
+Reactome,NTRK2,Q16620,R-HSA-9026519,Activated NTRK2 signals through RAS,Homo sapiens
+Reactome,NTRK2,Q16620,R-HSA-9026527,Activated NTRK2 signals through PLCG1,Homo sapiens
+Reactome,NTRK2,Q16620,R-HSA-9028335,Activated NTRK2 signals through PI3K,Homo sapiens
+Reactome,NTRK2,Q16620,R-HSA-9028731,Activated NTRK2 signals through FRS2 and FRS3,Homo sapiens
+Reactome,NTRK2,Q16620,R-HSA-9032500,Activated NTRK2 signals through FYN,Homo sapiens
+Reactome,NTRK2,Q16620,R-HSA-9032759,NTRK2 activates RAC1,Homo sapiens
+Reactome,NTRK2,Q16620,R-HSA-9032845,Activated NTRK2 signals through CDK5,Homo sapiens
+Reactome,STK11,Q15831,R-HSA-163680,AMPK inhibits chREBP transcriptional activation activity,Homo sapiens
+Reactome,STK11,Q15831,R-HSA-380972,Energy dependent regulation of mTOR by LKB1-AMPK,Homo sapiens
+Reactome,STK11,Q15831,R-HSA-6804756,Regulation of TP53 Activity through Phosphorylation,Homo sapiens
+Reactome,STK11,Q15831,R-HSA-9614657,FOXO-mediated transcription of cell death genes,Homo sapiens
+Reactome,KEAP1,Q14145,R-HSA-5689880,Ub-specific processing proteases,Homo sapiens
+Reactome,KEAP1,Q14145,R-HSA-8951664,Neddylation,Homo sapiens
+Reactome,KEAP1,Q14145,R-HSA-9755511,KEAP1-NFE2L2 pathway,Homo sapiens
+Reactome,KEAP1,Q14145,R-HSA-9759194,Nuclear events mediated by NFE2L2,Homo sapiens
+Reactome,KEAP1,Q14145,R-HSA-983168,Antigen processing: Ubiquitination & Proteasome degradation,Homo sapiens
+Reactome,PIK3CA,P42336,R-HSA-109704,PI3K Cascade,Homo sapiens
+Reactome,PIK3CA,P42336,R-HSA-112399,IRS-mediated signalling,Homo sapiens
+Reactome,PIK3CA,P42336,R-HSA-114604,GPVI-mediated activation cascade,Homo sapiens
+Reactome,PIK3CA,P42336,R-HSA-1250342,PI3K events in ERBB4 signaling,Homo sapiens
+Reactome,PIK3CA,P42336,R-HSA-1257604,PIP3 activates AKT signaling,Homo sapiens
+Reactome,PIK3CA,P42336,R-HSA-1433557,Signaling by SCF-KIT,Homo sapiens
+Reactome,PIK3CA,P42336,R-HSA-1660499,Synthesis of PIPs at the plasma membrane,Homo sapiens
+Reactome,PIK3CA,P42336,R-HSA-180292,GAB1 signalosome,Homo sapiens
+Reactome,PIK3CA,P42336,R-HSA-186763,Downstream signal transduction,Homo sapiens
+Reactome,PIK3CA,P42336,R-HSA-1963642,PI3K events in ERBB2 signaling,Homo sapiens
+Reactome,PIK3CA,P42336,R-HSA-198203,PI3K/AKT activation,Homo sapiens
+Reactome,PIK3CA,P42336,R-HSA-201556,Signaling by ALK,Homo sapiens
+Reactome,PIK3CA,P42336,R-HSA-202424,Downstream TCR signaling,Homo sapiens
+Reactome,PIK3CA,P42336,R-HSA-2029485,Role of phospholipids in phagocytosis,Homo sapiens
+Reactome,PIK3CA,P42336,R-HSA-210993,Tie2 Signaling,Homo sapiens
+Reactome,PIK3CA,P42336,R-HSA-2424491,DAP12 signaling,Homo sapiens
+Reactome,PIK3CA,P42336,R-HSA-2730905,Role of LAT2/NTAL/LAB on calcium mobilization,Homo sapiens
+Reactome,PIK3CA,P42336,R-HSA-373753,Nephrin family interactions,Homo sapiens
+Reactome,PIK3CA,P42336,R-HSA-389357,CD28 dependent PI3K/Akt signaling,Homo sapiens
+Reactome,PIK3CA,P42336,R-HSA-416476,G alpha (q) signalling events,Homo sapiens
+Reactome,PIK3CA,P42336,R-HSA-4420097,VEGFA-VEGFR2 Pathway,Homo sapiens
+Reactome,PIK3CA,P42336,R-HSA-512988,"Interleukin-3, Interleukin-5 and GM-CSF signaling",Homo sapiens
+Reactome,PIK3CA,P42336,R-HSA-5654689,PI-3K cascade:FGFR1,Homo sapiens
+Reactome,PIK3CA,P42336,R-HSA-5654695,PI-3K cascade:FGFR2,Homo sapiens
+Reactome,PIK3CA,P42336,R-HSA-5654710,PI-3K cascade:FGFR3,Homo sapiens
+Reactome,PIK3CA,P42336,R-HSA-5654720,PI-3K cascade:FGFR4,Homo sapiens
+Reactome,PIK3CA,P42336,R-HSA-5673001,RAF/MAP kinase cascade,Homo sapiens
+Reactome,PIK3CA,P42336,R-HSA-6811558,"PI5P, PP2A and IER3 Regulate PI3K/AKT Signaling",Homo sapiens
+Reactome,PIK3CA,P42336,R-HSA-8851907,MET activates PI3K/AKT signaling,Homo sapiens
+Reactome,PIK3CA,P42336,R-HSA-8853659,RET signaling,Homo sapiens
+Reactome,PIK3CA,P42336,R-HSA-9009391,Extra-nuclear estrogen signaling,Homo sapiens
+Reactome,PIK3CA,P42336,R-HSA-9013149,RAC1 GTPase cycle,Homo sapiens
+Reactome,PIK3CA,P42336,R-HSA-9013404,RAC2 GTPase cycle,Homo sapiens
+Reactome,PIK3CA,P42336,R-HSA-9027276,Erythropoietin activates Phosphoinositide-3-kinase (PI3K),Homo sapiens
+Reactome,PIK3CA,P42336,R-HSA-9028335,Activated NTRK2 signals through PI3K,Homo sapiens
+Reactome,PIK3CA,P42336,R-HSA-912526,Interleukin receptor SHC signaling,Homo sapiens
+Reactome,PIK3CA,P42336,R-HSA-912631,Regulation of signaling by CBL,Homo sapiens
+Reactome,PIK3CA,P42336,R-HSA-9603381,Activated NTRK3 signals through PI3K,Homo sapiens
+Reactome,PIK3CA,P42336,R-HSA-9607240,FLT3 Signaling,Homo sapiens
+Reactome,PIK3CA,P42336,R-HSA-9680350,Signaling by CSF1 (M-CSF) in myeloid cells,Homo sapiens
+Reactome,PIK3CA,P42336,R-HSA-9842663,Signaling by LTK,Homo sapiens
+Reactome,PIK3CA,P42336,R-HSA-9856530,High laminar flow shear stress activates signaling by PIEZO1 and PECAM1:CDH5:KDR in endothelial cells,Homo sapiens
+Reactome,PIK3CA,P42336,R-HSA-9927354,Co-stimulation by ICOS,Homo sapiens
+Reactome,NF1,P21359,R-HSA-5658442,Regulation of RAS by GAPs,Homo sapiens
+Reactome,RB1,P06400,R-HSA-113501,Inhibition of replication initiation of damaged DNA by RB1/E2F1,Homo sapiens
+Reactome,RB1,P06400,R-HSA-174178,APC/C:Cdh1 mediated degradation of Cdc20 and other APC/C:Cdh1 targeted proteins in late mitosis/early G1,Homo sapiens
+Reactome,RB1,P06400,R-HSA-2299718,Condensation of Prophase Chromosomes,Homo sapiens
+Reactome,RB1,P06400,R-HSA-2559584,Formation of Senescence-Associated Heterochromatin Foci (SAHF),Homo sapiens
+Reactome,RB1,P06400,R-HSA-2559585,Oncogene Induced Senescence,Homo sapiens
+Reactome,RB1,P06400,R-HSA-69200,Phosphorylation of proteins involved in G1/S transition by active Cyclin E:Cdk2 complexes,Homo sapiens
+Reactome,RB1,P06400,R-HSA-69202,Cyclin E associated events during G1/S transition ,Homo sapiens
+Reactome,RB1,P06400,R-HSA-69231,Cyclin D associated events in G1,Homo sapiens
+Reactome,RB1,P06400,R-HSA-69656,Cyclin A:Cdk2-associated events at S phase entry,Homo sapiens
+Reactome,RB1,P06400,R-HSA-8940973,RUNX2 regulates osteoblast differentiation,Homo sapiens
+Reactome,RB1,P06400,R-HSA-9682706,Replication of the SARS-CoV-1 genome,Homo sapiens
+Reactome,RB1,P06400,R-HSA-9694686,Replication of the SARS-CoV-2 genome,Homo sapiens
+Reactome,RB1,P06400,R-HSA-9764790,Positive Regulation of CDH1 Gene Transcription,Homo sapiens
+Reactome,RB1,P06400,R-HSA-9841922,MLL4 and MLL3 complexes regulate expression of PPARG target genes in adipogenesis and hepatic steatosis,Homo sapiens

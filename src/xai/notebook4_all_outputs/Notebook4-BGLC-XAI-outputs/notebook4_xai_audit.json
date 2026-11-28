@@ -1,0 +1,22 @@
+{
+  "run_utc": "2026-11-28T22:15:41.537513+00:00",
+  "status": "PASS",
+  "patient_ref": "PT-B4AA60D0C0E3",
+  "patient_ref_is_pseudonym": true,
+  "notebook3_audit_status": "PASS",
+  "notebook3_run_utc": "2026-11-28T21:48:38.707252+00:00",
+  "frozen_model_run_utc": "2026-11-28T21:26:13.482890+00:00",
+  "checkpoints_strictly_loaded": true,
+  "checkpoint_evaluation_mode": true,
+  "global_pair_score_recalculation_max_abs_difference": 3.278255463201596e-07,
+  "global_pair_seed_sd_recalculation_max_abs_difference": 5.066394806463315e-07,
+  "selected_candidate_count": 10,
+  "selected_observed_target_count": 3,
+  "selected_known_mechanism_overlap_count": 12,
+  "morgan_ig_pair_count": 2,
+  "morgan_ig_max_abs_completeness_residual": 0.00011831412848550826,
+  "all_candidate_best_pairs_unreported": true,
+  "raw_patient_sample_variant_ids_exported": false,
+  "external_validation": "NOT_PERFORMED_IN_NOTEBOOK4",
+  "scientific_scope": "Research evidence explanation and model-input sensitivity only; not clinical response explanation or treatment recommendation."
+}

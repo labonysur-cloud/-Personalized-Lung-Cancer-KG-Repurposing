@@ -1,0 +1,14 @@
+requirement,status,evidence_or_next_step
+Updated Notebook 1 dataset loaded and summary reconciled,PASS,/kaggle/input/datasets/labonysurinthecloud/bglc-kg-v2-updated-notebook-1-outputs
+Endpoint types validated,PASS,table_relation_endpoint_audit.csv
+Target relation split fixed across model seeds,PASS,table_fixed_split_counts.csv
+Forward/reverse validation/test edge masking,PASS,Runtime assertion in split cell
+Capacity-aware source-matched sampled-unobserved negatives,PASS,Runtime assertions and table_negative_sampling_by_drug.csv
+ESM-2 and Morgan features used by encoder,IMPLEMENTED,Feature projections are in BGLCRelationalGraphSAGE.encode
+Five-seed fixed-holdout training,COMPLETED,table_full_model_metrics_by_seed.csv
+Ablations,COMPLETED,table_ablation_metrics_by_seed.csv
+Independent external validation,NOT_DONE,Requires a separately justified validation design and compatible endpoint labels.
+Primary Bangladeshi patient validation,NOT_DONE,Do not claim until approved data are collected and validated.
+Patient-specific treatment ranking,NOT_IMPLEMENTED,This notebook deliberately does not produce clinical recommendations.
+Path-based explainability,NOT_IMPLEMENTED,Requires a separate explanation method and evaluation.
+Q1 publication readiness,NOT_ESTABLISHED,"This notebook provides one technical benchmark component, not a full Q1-ready study."

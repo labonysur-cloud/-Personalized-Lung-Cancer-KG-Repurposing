@@ -1,0 +1,4 @@
+Patient_Ref,Target_Gene,Observed_Unique_Variant_Nodes,Samples_With_Observed_Variant,Variant_Sample_Observations,Evidence_Source,Evidence_Path
+PT-B4AA60D0C0E3,STK11,1,1,1,AACR GENIE graph path,Patient -> Sample -> Variant -> Target
+PT-B4AA60D0C0E3,KRAS,1,1,1,AACR GENIE graph path,Patient -> Sample -> Variant -> Target
+PT-B4AA60D0C0E3,BRAF,1,1,1,AACR GENIE graph path,Patient -> Sample -> Variant -> Target

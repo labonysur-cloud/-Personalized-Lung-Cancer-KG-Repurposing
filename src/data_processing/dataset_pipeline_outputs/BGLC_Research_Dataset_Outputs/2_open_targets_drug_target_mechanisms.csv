@@ -1,0 +1,189 @@
+Source,Drug_ChEMBL_ID,Drug_Name,Target_Ensembl_ID,Target_Gene_Symbol,Action_Type,Mechanism_of_Action
+Open Targets,CHEMBL1079742,ERLOTINIB HYDROCHLORIDE,ENSG00000146648,EGFR,INHIBITOR,Epidermal growth factor receptor erbB1 inhibitor
+Open Targets,CHEMBL1173655,AFATINIB,ENSG00000146648,EGFR,INHIBITOR,Epidermal growth factor receptor erbB1 inhibitor
+Open Targets,CHEMBL1173655,AFATINIB,ENSG00000141736,ERBB2,INHIBITOR,Receptor protein-tyrosine kinase erbB-2 inhibitor
+Open Targets,CHEMBL1200485,SORAFENIB TOSYLATE,ENSG00000157764,BRAF,INHIBITOR,Serine/threonine-protein kinase B-raf inhibitor
+Open Targets,CHEMBL1200485,SORAFENIB TOSYLATE,ENSG00000165731,RET,INHIBITOR,Tyrosine-protein kinase receptor RET inhibitor
+Open Targets,CHEMBL1201577,CETUXIMAB,ENSG00000146648,EGFR,INHIBITOR,Epidermal growth factor receptor erbB1 inhibitor
+Open Targets,CHEMBL1201585,TRASTUZUMAB,ENSG00000141736,ERBB2,INHIBITOR,Receptor protein-tyrosine kinase erbB-2 inhibitor
+Open Targets,CHEMBL1201827,PANITUMUMAB,ENSG00000146648,EGFR,INHIBITOR,Epidermal growth factor receptor erbB1 inhibitor
+Open Targets,CHEMBL1229517,VEMURAFENIB,ENSG00000157764,BRAF,INHIBITOR,Serine/threonine-protein kinase B-raf inhibitor
+Open Targets,CHEMBL1230609,FORETINIB,ENSG00000105976,MET,INHIBITOR,Hepatocyte growth factor receptor inhibitor
+Open Targets,CHEMBL1258517,PKI-179,ENSG00000121879,PIK3CA,INHIBITOR,PI3-kinase p110-alpha subunit inhibitor
+Open Targets,CHEMBL1336,SORAFENIB,ENSG00000157764,BRAF,INHIBITOR,Serine/threonine-protein kinase B-raf inhibitor
+Open Targets,CHEMBL1336,SORAFENIB,ENSG00000165731,RET,INHIBITOR,Tyrosine-protein kinase receptor RET inhibitor
+Open Targets,CHEMBL1567,SUNITINIB MALATE,ENSG00000165731,RET,INHIBITOR,Tyrosine-protein kinase receptor RET inhibitor
+Open Targets,CHEMBL1614707,MUBRITINIB,ENSG00000141736,ERBB2,INHIBITOR,Receptor protein-tyrosine kinase erbB-2 inhibitor
+Open Targets,CHEMBL1738797,ALECTINIB,ENSG00000171094,ALK,INHIBITOR,ALK tyrosine kinase receptor inhibitor
+Open Targets,CHEMBL1738797,ALECTINIB,ENSG00000165731,RET,INHIBITOR,Tyrosine-protein kinase receptor RET inhibitor
+Open Targets,CHEMBL1738797,ALECTINIB,ENSG00000171094,ALK,INHIBITOR,EML4-ALK inhibitor
+Open Targets,CHEMBL1743047,NECITUMUMAB,ENSG00000146648,EGFR,INHIBITOR,Epidermal growth factor receptor erbB1 inhibitor
+Open Targets,CHEMBL1743051,ONARTUZUMAB,ENSG00000105976,MET,ANTAGONIST,Hepatocyte growth factor receptor antagonist
+Open Targets,CHEMBL1743082,TRASTUZUMAB EMTANSINE,ENSG00000141736,ERBB2,BINDING AGENT,Receptor protein-tyrosine kinase erbB-2 binding agent
+Open Targets,CHEMBL180022,NERATINIB,ENSG00000146648,EGFR,INHIBITOR,Epidermal growth factor receptor erbB1 inhibitor
+Open Targets,CHEMBL180022,NERATINIB,ENSG00000141736,ERBB2,INHIBITOR,Receptor protein-tyrosine kinase erbB-2 inhibitor
+Open Targets,CHEMBL1879463,DACTOLISIB,ENSG00000121879,PIK3CA,INHIBITOR,PI3-kinase class I inhibitor
+Open Targets,CHEMBL1946170,REGORAFENIB,ENSG00000157764,BRAF,INHIBITOR,Serine/threonine-protein kinase B-raf inhibitor
+Open Targets,CHEMBL1946170,REGORAFENIB,ENSG00000165731,RET,INHIBITOR,Tyrosine-protein kinase receptor RET inhibitor
+Open Targets,CHEMBL1946170,REGORAFENIB,ENSG00000198400,NTRK1,INHIBITOR,Nerve growth factor receptor Trk-A inhibitor
+Open Targets,CHEMBL1983268,ENTRECTINIB,ENSG00000198400,NTRK1,INHIBITOR,Neurotrophic tyrosine kinase receptor inhibitor
+Open Targets,CHEMBL1983268,ENTRECTINIB,ENSG00000148053,NTRK2,INHIBITOR,Neurotrophic tyrosine kinase receptor inhibitor
+Open Targets,CHEMBL1983268,ENTRECTINIB,ENSG00000140538,NTRK3,INHIBITOR,Neurotrophic tyrosine kinase receptor inhibitor
+Open Targets,CHEMBL1983268,ENTRECTINIB,ENSG00000047936,ROS1,INHIBITOR,Proto-oncogene tyrosine-protein kinase ROS inhibitor
+Open Targets,CHEMBL1983268,ENTRECTINIB,ENSG00000171094,ALK,INHIBITOR,ALK tyrosine kinase receptor inhibitor
+Open Targets,CHEMBL2007641,PERTUZUMAB,ENSG00000141736,ERBB2,INHIBITOR,Receptor protein-tyrosine kinase erbB-2 inhibitor
+Open Targets,CHEMBL2017974,BUPARLISIB,ENSG00000121879,PIK3CA,INHIBITOR,PI3-kinase class I inhibitor
+Open Targets,CHEMBL2028663,DABRAFENIB,ENSG00000157764,BRAF,INHIBITOR,Serine/threonine-protein kinase B-raf inhibitor
+Open Targets,CHEMBL2029988,CEP-32496,ENSG00000157764,BRAF,INHIBITOR,Serine/threonine-protein kinase B-raf inhibitor
+Open Targets,CHEMBL2029988,CEP-32496,ENSG00000146648,EGFR,INHIBITOR,Epidermal growth factor receptor erbB1 inhibitor
+Open Targets,CHEMBL2029988,CEP-32496,ENSG00000165731,RET,INHIBITOR,Tyrosine-protein kinase receptor RET inhibitor
+Open Targets,CHEMBL2087361,ICOTINIB,ENSG00000146648,EGFR,INHIBITOR,Epidermal growth factor receptor erbB1 inhibitor
+Open Targets,CHEMBL2103851,AMUVATINIB,ENSG00000105976,MET,INHIBITOR,Hepatocyte growth factor receptor inhibitor
+Open Targets,CHEMBL2103868,CABOZANTINIB S-MALATE,ENSG00000105976,MET,INHIBITOR,Hepatocyte growth factor receptor inhibitor
+Open Targets,CHEMBL2103882,TIVANTINIB,ENSG00000105976,MET,INHIBITOR,Hepatocyte growth factor receptor inhibitor
+Open Targets,CHEMBL2105717,CABOZANTINIB,ENSG00000105976,MET,INHIBITOR,Hepatocyte growth factor receptor inhibitor
+Open Targets,CHEMBL2105719,DACOMITINIB,ENSG00000146648,EGFR,INHIBITOR,Epidermal growth factor receptor erbB1 inhibitor
+Open Targets,CHEMBL2105719,DACOMITINIB,ENSG00000141736,ERBB2,INHIBITOR,Receptor protein-tyrosine kinase erbB-2 inhibitor
+Open Targets,CHEMBL2105712,AFATINIB DIMALEATE,ENSG00000146648,EGFR,INHIBITOR,Epidermal growth factor receptor erbB1 inhibitor
+Open Targets,CHEMBL2105712,AFATINIB DIMALEATE,ENSG00000141736,ERBB2,INHIBITOR,Receptor protein-tyrosine kinase erbB-2 inhibitor
+Open Targets,CHEMBL2107861,ZALUTUMUMAB,ENSG00000146648,EGFR,ANTAGONIST,Epidermal growth factor receptor erbB1 antagonist
+Open Targets,CHEMBL2108038,MATUZUMAB,ENSG00000146648,EGFR,INHIBITOR,Epidermal growth factor receptor erbB1 inhibitor
+Open Targets,CHEMBL2108359,NIMOTUZUMAB,ENSG00000146648,EGFR,INHIBITOR,Epidermal growth factor receptor erbB1 inhibitor
+Open Targets,CHEMBL2109388,FUTUXIMAB,ENSG00000146648,EGFR,ANTAGONIST,Epidermal growth factor receptor erbB1 antagonist
+Open Targets,CHEMBL2109389,IMGATUZUMAB,ENSG00000146648,EGFR,ANTAGONIST,Epidermal growth factor receptor erbB1 antagonist
+Open Targets,CHEMBL2109389,IMGATUZUMAB,ENSG00000146648,EGFR,INHIBITOR,Epidermal growth factor receptor erbB1 inhibitor
+Open Targets,CHEMBL2110732,DACOMITINIB ANHYDROUS,ENSG00000146648,EGFR,INHIBITOR,Epidermal growth factor receptor erbB1 inhibitor
+Open Targets,CHEMBL2110732,DACOMITINIB ANHYDROUS,ENSG00000141736,ERBB2,INHIBITOR,Receptor protein-tyrosine kinase erbB-2 inhibitor
+Open Targets,CHEMBL23293,SALIRASIB,ENSG00000133703,KRAS,INHIBITOR,RAS inhibitor
+Open Targets,CHEMBL2387080,TASELISIB,ENSG00000121879,PIK3CA,INHIBITOR,PI3-kinase class I inhibitor
+Open Targets,CHEMBL2396661,ALPELISIB,ENSG00000121879,PIK3CA,INHIBITOR,PI3-kinase p110-alpha subunit inhibitor
+Open Targets,CHEMBL2403108,CERITINIB,ENSG00000171094,ALK,INHIBITOR,ALK tyrosine kinase receptor inhibitor
+Open Targets,CHEMBL2403108,CERITINIB,ENSG00000171094,ALK,INHIBITOR,EML4-ALK inhibitor
+Open Targets,CHEMBL2403108,CERITINIB,ENSG00000171094,ALK,INHIBITOR,NPM/ALK (Nucleophosmin/ALK tyrosine kinase receptor) inhibitor
+Open Targets,CHEMBL2408045,SAPITINIB,ENSG00000141736,ERBB2,INHIBITOR,Receptor protein-tyrosine kinase erbB-2 inhibitor
+Open Targets,CHEMBL2408045,SAPITINIB,ENSG00000146648,EGFR,INHIBITOR,Epidermal growth factor receptor erbB1 inhibitor
+Open Targets,CHEMBL24828,VANDETANIB,ENSG00000165731,RET,INHIBITOR,Tyrosine-protein kinase receptor RET inhibitor
+Open Targets,CHEMBL24828,VANDETANIB,ENSG00000141736,ERBB2,INHIBITOR,Epidermal growth factor receptor inhibitor
+Open Targets,CHEMBL24828,VANDETANIB,ENSG00000146648,EGFR,INHIBITOR,Epidermal growth factor receptor inhibitor
+Open Targets,CHEMBL3125702,NAVTEMADLIN,ENSG00000141510,TP53,INHIBITOR,Tumour suppressor p53/oncoprotein Mdm2 inhibitor
+Open Targets,CHEMBL3137345,DULIGOTUZUMAB,ENSG00000146648,EGFR,INHIBITOR,Epidermal growth factor receptor erbB1 inhibitor
+Open Targets,CHEMBL3186011,EPRENETAPOPT,ENSG00000141510,TP53,STABILISER,Cellular tumor antigen p53 stabiliser
+Open Targets,CHEMBL31965,CANERTINIB,ENSG00000146648,EGFR,INHIBITOR,Epidermal growth factor receptor erbB1 inhibitor
+Open Targets,CHEMBL31965,CANERTINIB,ENSG00000141736,ERBB2,INHIBITOR,Receptor protein-tyrosine kinase erbB-2 inhibitor
+Open Targets,CHEMBL3188267,CAPMATINIB,ENSG00000105976,MET,INHIBITOR,Hepatocyte growth factor receptor inhibitor
+Open Targets,CHEMBL3218576,COPANLISIB,ENSG00000121879,PIK3CA,INHIBITOR,PI3-kinase p110-alpha subunit inhibitor
+Open Targets,CHEMBL3286830,LORLATINIB,ENSG00000171094,ALK,INHIBITOR,ALK tyrosine kinase receptor inhibitor
+Open Targets,CHEMBL3286830,LORLATINIB,ENSG00000171094,ALK,INHIBITOR,EML4-ALK inhibitor
+Open Targets,CHEMBL3301578,EMIBETUZUMAB,ENSG00000105976,MET,INHIBITOR,Hepatocyte growth factor receptor inhibitor
+Open Targets,CHEMBL3301612,ENCORAFENIB,ENSG00000157764,BRAF,INHIBITOR,Serine/threonine-protein kinase B-raf inhibitor
+Open Targets,CHEMBL3334567,SAVOLITINIB,ENSG00000105976,MET,INHIBITOR,Hepatocyte growth factor receptor inhibitor
+Open Targets,CHEMBL3353410,OSIMERTINIB,ENSG00000146648,EGFR,INHIBITOR,Epidermal growth factor receptor erbB1 inhibitor
+Open Targets,CHEMBL3360203,PILARALISIB,ENSG00000121879,PIK3CA,INHIBITOR,PI3-kinase class I inhibitor
+Open Targets,CHEMBL3402762,TEPOTINIB,ENSG00000105976,MET,INHIBITOR,Hepatocyte growth factor receptor inhibitor
+Open Targets,CHEMBL3544983,TESEVATINIB,ENSG00000146648,EGFR,INHIBITOR,Epidermal growth factor receptor erbB1 inhibitor
+Open Targets,CHEMBL3544983,TESEVATINIB,ENSG00000141736,ERBB2,INHIBITOR,Receptor protein-tyrosine kinase erbB-2 inhibitor
+Open Targets,CHEMBL3545063,OSIMERTINIB MESYLATE,ENSG00000146648,EGFR,INHIBITOR,Epidermal growth factor receptor erbB1 inhibitor
+Open Targets,CHEMBL3545154,POZIOTINIB,ENSG00000141736,ERBB2,INHIBITOR,Epidermal growth factor receptor inhibitor
+Open Targets,CHEMBL3545154,POZIOTINIB,ENSG00000146648,EGFR,INHIBITOR,Epidermal growth factor receptor inhibitor
+Open Targets,CHEMBL3545235,SIMOTINIB,ENSG00000146648,EGFR,INHIBITOR,Epidermal growth factor receptor erbB1 inhibitor
+Open Targets,CHEMBL3545236,BPI-9016,ENSG00000105976,MET,INHIBITOR,Hepatocyte growth factor receptor inhibitor
+Open Targets,CHEMBL3545307,MERESTINIB,ENSG00000105976,MET,INHIBITOR,Hepatocyte growth factor receptor inhibitor
+Open Targets,CHEMBL3545308,ROCILETINIB,ENSG00000146648,EGFR,INHIBITOR,Epidermal growth factor receptor erbB1 inhibitor
+Open Targets,CHEMBL3545311,BRIGATINIB,ENSG00000171094,ALK,INHIBITOR,ALK tyrosine kinase receptor inhibitor
+Open Targets,CHEMBL3545311,BRIGATINIB,ENSG00000146648,EGFR,INHIBITOR,Epidermal growth factor receptor erbB1 inhibitor
+Open Targets,CHEMBL3545360,ASP-3026,ENSG00000171094,ALK,INHIBITOR,ALK tyrosine kinase receptor inhibitor
+Open Targets,CHEMBL3545396,BMS-690514,ENSG00000141736,ERBB2,INHIBITOR,Receptor protein-tyrosine kinase erbB-2 inhibitor
+Open Targets,CHEMBL3545396,BMS-690514,ENSG00000146648,EGFR,INHIBITOR,Epidermal growth factor receptor erbB1 inhibitor
+Open Targets,CHEMBL3623290,AZD-3759,ENSG00000146648,EGFR,INHIBITOR,Epidermal growth factor receptor erbB1 inhibitor
+Open Targets,CHEMBL3647420,PYROTINIB,ENSG00000146648,EGFR,INHIBITOR,Epidermal growth factor receptor erbB1 inhibitor
+Open Targets,CHEMBL3647420,PYROTINIB,ENSG00000141736,ERBB2,INHIBITOR,Receptor protein-tyrosine kinase erbB-2 inhibitor
+Open Targets,CHEMBL3663929,NAQUOTINIB,ENSG00000146648,EGFR,INHIBITOR,Epidermal growth factor receptor erbB1 inhibitor
+Open Targets,CHEMBL3707320,ALECTINIB HYDROCHLORIDE,ENSG00000171094,ALK,INHIBITOR,ALK tyrosine kinase receptor inhibitor
+Open Targets,CHEMBL3707320,ALECTINIB HYDROCHLORIDE,ENSG00000165731,RET,INHIBITOR,Tyrosine-protein kinase receptor RET inhibitor
+Open Targets,CHEMBL3707320,ALECTINIB HYDROCHLORIDE,ENSG00000171094,ALK,INHIBITOR,EML4-ALK inhibitor
+Open Targets,CHEMBL3786098,PF-06459988,ENSG00000146648,EGFR,INHIBITOR,Epidermal growth factor receptor erbB1 inhibitor
+Open Targets,CHEMBL3787344,NAZARTINIB,ENSG00000146648,EGFR,INHIBITOR,Epidermal growth factor receptor erbB1 inhibitor
+Open Targets,CHEMBL3787344,NAZARTINIB,ENSG00000146648,EGFR,INHIBITOR,Epidermal growth factor receptor inhibitor
+Open Targets,CHEMBL3786343,OLMUTINIB,ENSG00000146648,EGFR,INHIBITOR,Epidermal growth factor receptor erbB1 inhibitor
+Open Targets,CHEMBL3889654,LAROTRECTINIB,ENSG00000198400,NTRK1,INHIBITOR,Neurotrophic tyrosine kinase receptor inhibitor
+Open Targets,CHEMBL3889654,LAROTRECTINIB,ENSG00000148053,NTRK2,INHIBITOR,Neurotrophic tyrosine kinase receptor inhibitor
+Open Targets,CHEMBL3889654,LAROTRECTINIB,ENSG00000140538,NTRK3,INHIBITOR,Neurotrophic tyrosine kinase receptor inhibitor
+Open Targets,CHEMBL3899477,CONTELTINIB,ENSG00000171094,ALK,INHIBITOR,ALK tyrosine kinase receptor inhibitor
+Open Targets,CHEMBL3935857,SERABELISIB,ENSG00000121879,PIK3CA,INHIBITOR,PI3-kinase p110-alpha subunit inhibitor
+Open Targets,CHEMBL3984441,NINGETINIB,ENSG00000105976,MET,INHIBITOR,Hepatocyte growth factor receptor inhibitor
+Open Targets,CHEMBL3989868,TUCATINIB,ENSG00000141736,ERBB2,INHIBITOR,Receptor protein-tyrosine kinase erbB-2 inhibitor
+Open Targets,CHEMBL3989914,GLESATINIB,ENSG00000105976,MET,INHIBITOR,Hepatocyte growth factor receptor inhibitor
+Open Targets,CHEMBL3989937,CAPMATINIB HYDROCHLORIDE,ENSG00000105976,MET,INHIBITOR,Hepatocyte growth factor receptor inhibitor
+Open Targets,CHEMBL3989970,MAVELERTINIB,ENSG00000146648,EGFR,INHIBITOR,Epidermal growth factor receptor erbB1 inhibitor
+Open Targets,CHEMBL3990032,TELISOTUZUMAB VEDOTIN,ENSG00000105976,MET,BINDING AGENT,Hepatocyte growth factor receptor binding agent
+Open Targets,CHEMBL4091801,ALRIZOMADLIN,ENSG00000141510,TP53,INHIBITOR,Tumour suppressor p53/oncoprotein Mdm2 inhibitor
+Open Targets,CHEMBL4113131,ENSARTINIB,ENSG00000171094,ALK,INHIBITOR,ALK tyrosine kinase receptor inhibitor
+Open Targets,CHEMBL411907,SONOLISIB,ENSG00000121879,PIK3CA,INHIBITOR,PI3-kinase class I inhibitor
+Open Targets,CHEMBL4209157,LIFIRAFENIB,ENSG00000157764,BRAF,INHIBITOR,Serine/threonine-protein kinase B-raf inhibitor
+Open Targets,CHEMBL4297181,SAMOTOLISIB,ENSG00000121879,PIK3CA,INHIBITOR,PI3-kinase class I inhibitor
+Open Targets,CHEMBL4297258,FIRMONERTINIB,ENSG00000146648,EGFR,INHIBITOR,Epidermal growth factor receptor erbB1 inhibitor
+Open Targets,CHEMBL4297661,TARLOXOTINIB,ENSG00000141736,ERBB2,INHIBITOR,Epidermal growth factor receptor inhibitor
+Open Targets,CHEMBL4297661,TARLOXOTINIB,ENSG00000146648,EGFR,INHIBITOR,Epidermal growth factor receptor inhibitor
+Open Targets,CHEMBL4297774,AMIVANTAMAB,ENSG00000146648,EGFR,INHIBITOR,Epidermal growth factor receptor erbB1 inhibitor
+Open Targets,CHEMBL4297774,AMIVANTAMAB,ENSG00000105976,MET,INHIBITOR,Hepatocyte growth factor receptor inhibitor
+Open Targets,CHEMBL4297842,TOMUZOTUXIMAB,ENSG00000146648,EGFR,INHIBITOR,Epidermal growth factor receptor erbB1 inhibitor
+Open Targets,CHEMBL4297844,TRASTUZUMAB DERUXTECAN,ENSG00000141736,ERBB2,BINDING AGENT,Receptor protein-tyrosine kinase erbB-2 binding agent
+Open Targets,CHEMBL4297865,ABIVERTINIB,ENSG00000146648,EGFR,INHIBITOR,Epidermal growth factor receptor erbB1 inhibitor
+Open Targets,CHEMBL4297866,ABIVERTINIB MALEATE,ENSG00000146648,EGFR,INHIBITOR,Epidermal growth factor receptor erbB1 inhibitor
+Open Targets,CHEMBL4298025,ZENOCUTUZUMAB,ENSG00000141736,ERBB2,INHIBITOR,ErbB-2/ErbB-3 heterodimer inhibitor
+Open Targets,CHEMBL4298088,CETUXIMAB SAROTALOCAN,ENSG00000146648,EGFR,BINDING AGENT,Epidermal growth factor receptor erbB1 binding agent
+Open Targets,CHEMBL4298138,REPOTRECTINIB,ENSG00000198400,NTRK1,INHIBITOR,Nerve growth factor receptor Trk-A inhibitor
+Open Targets,CHEMBL4298138,REPOTRECTINIB,ENSG00000148053,NTRK2,INHIBITOR,Neurotrophic tyrosine kinase receptor type 2 inhibitor
+Open Targets,CHEMBL4298138,REPOTRECTINIB,ENSG00000047936,ROS1,INHIBITOR,Proto-oncogene tyrosine-protein kinase ROS inhibitor
+Open Targets,CHEMBL4298138,REPOTRECTINIB,ENSG00000140538,NTRK3,INHIBITOR,NT-3 growth factor receptor inhibitor
+Open Targets,CHEMBL4298138,REPOTRECTINIB,ENSG00000047936,ROS1,INHIBITOR,CD74-ROS1 inhibitor
+Open Targets,CHEMBL4298138,REPOTRECTINIB,ENSG00000047936,ROS1,INHIBITOR,ROS1-SDC4 inhibitor
+Open Targets,CHEMBL4461070,SAR-125844,ENSG00000105976,MET,INHIBITOR,Hepatocyte growth factor receptor inhibitor
+Open Targets,CHEMBL4535757,SOTORASIB,ENSG00000133703,KRAS,INHIBITOR,GTPase KRas inhibitor
+Open Targets,CHEMBL4559134,SELPERCATINIB,ENSG00000165731,RET,INHIBITOR,Tyrosine-protein kinase receptor RET inhibitor
+Open Targets,CHEMBL4559134,SELPERCATINIB,ENSG00000165731,RET,INHIBITOR,Kinesin-1 heavy chain/ Tyrosine-protein kinase receptor RET inhibitor
+Open Targets,CHEMBL4559134,SELPERCATINIB,ENSG00000165731,RET,INHIBITOR,Coiled-coil domain-containing protein 6/Tyrosine-protein kinase receptor RET inhibitor
+Open Targets,CHEMBL4558324,LAZERTINIB,ENSG00000146648,EGFR,INHIBITOR,Epidermal growth factor receptor erbB1 inhibitor
+Open Targets,CHEMBL4582651,PRALSETINIB,ENSG00000165731,RET,INHIBITOR,Tyrosine-protein kinase receptor RET inhibitor
+Open Targets,CHEMBL4582651,PRALSETINIB,ENSG00000165731,RET,INHIBITOR,Coiled-coil domain-containing protein 6/Tyrosine-protein kinase receptor RET inhibitor
+Open Targets,CHEMBL4582651,PRALSETINIB,ENSG00000165731,RET,INHIBITOR,Kinesin-1 heavy chain/ Tyrosine-protein kinase receptor RET inhibitor
+Open Targets,CHEMBL4583691,NAPORAFENIB,ENSG00000157764,BRAF,INHIBITOR,B-raf/RAF proto-oncogene serine/threonine-protein kinase inhibitor
+Open Targets,CHEMBL4594292,TEPOTINIB HYDROCHLORIDE,ENSG00000105976,MET,INHIBITOR,Hepatocyte growth factor receptor inhibitor
+Open Targets,CHEMBL4594350,ADAGRASIB,ENSG00000133703,KRAS,INHIBITOR,GTPase KRas inhibitor
+Open Targets,CHEMBL4594472,BAFISONTAMAB,ENSG00000105976,MET,INHIBITOR,Hepatocyte growth factor receptor inhibitor
+Open Targets,CHEMBL4594472,BAFISONTAMAB,ENSG00000146648,EGFR,INHIBITOR,Epidermal growth factor receptor erbB1 inhibitor
+Open Targets,CHEMBL4594549,PIMURUTAMAB,ENSG00000146648,EGFR,INHIBITOR,Epidermal growth factor receptor erbB1 inhibitor
+Open Targets,CHEMBL4650279,TUXOBERTINIB,ENSG00000141736,ERBB2,NEGATIVE ALLOSTERIC MODULATOR,Receptor protein-tyrosine kinase erbB-2 negative allosteric modulator
+Open Targets,CHEMBL4650279,TUXOBERTINIB,ENSG00000146648,EGFR,NEGATIVE ALLOSTERIC MODULATOR,Epidermal growth factor receptor erbB1 negative allosteric modulator
+Open Targets,CHEMBL4650281,CLN-081,ENSG00000146648,EGFR,INHIBITOR,Epidermal growth factor receptor erbB1 inhibitor
+Open Targets,CHEMBL4650298,PLB1003,ENSG00000171094,ALK,INHIBITOR,ALK tyrosine kinase receptor inhibitor
+Open Targets,CHEMBL4650298,PLB1003,ENSG00000171094,ALK,INHIBITOR,EML4-ALK inhibitor
+Open Targets,CHEMBL4650319,MOBOCERTINIB,ENSG00000146648,EGFR,INHIBITOR,Epidermal growth factor receptor erbB1 inhibitor
+Open Targets,CHEMBL4650989,TALETRECTINIB,ENSG00000047936,ROS1,INHIBITOR,Proto-oncogene tyrosine-protein kinase ROS inhibitor
+Open Targets,CHEMBL4650989,TALETRECTINIB,ENSG00000198400,NTRK1,INHIBITOR,Neurotrophic tyrosine kinase receptor inhibitor
+Open Targets,CHEMBL4650989,TALETRECTINIB,ENSG00000148053,NTRK2,INHIBITOR,Neurotrophic tyrosine kinase receptor inhibitor
+Open Targets,CHEMBL4650989,TALETRECTINIB,ENSG00000140538,NTRK3,INHIBITOR,Neurotrophic tyrosine kinase receptor inhibitor
+Open Targets,CHEMBL4761468,AUMOLERTINIB,ENSG00000146648,EGFR,INHIBITOR,Epidermal growth factor receptor erbB1 inhibitor
+Open Targets,CHEMBL4802239,MOBOCERTINIB SUCCINATE,ENSG00000146648,EGFR,INHIBITOR,Epidermal growth factor receptor erbB1 inhibitor
+Open Targets,CHEMBL5095273,DISITAMAB VEDOTIN,ENSG00000141736,ERBB2,BINDING AGENT,Receptor tyrosine-protein kinase erbB-2 binding agent
+Open Targets,CHEMBL521851,PICTILISIB,ENSG00000121879,PIK3CA,INHIBITOR,PI3-kinase class I inhibitor
+Open Targets,CHEMBL5314411,EPITINIB,ENSG00000146648,EGFR,INHIBITOR,Epidermal growth factor receptor erbB1 inhibitor
+Open Targets,CHEMBL535,SUNITINIB,ENSG00000165731,RET,INHIBITOR,Tyrosine-protein kinase receptor RET inhibitor
+Open Targets,CHEMBL545315,CANERTINIB DIHYDROCHLORIDE,ENSG00000146648,EGFR,INHIBITOR,Epidermal growth factor receptor erbB1 inhibitor
+Open Targets,CHEMBL545315,CANERTINIB DIHYDROCHLORIDE,ENSG00000141736,ERBB2,INHIBITOR,Receptor protein-tyrosine kinase erbB-2 inhibitor
+Open Targets,CHEMBL553,ERLOTINIB,ENSG00000146648,EGFR,INHIBITOR,Epidermal growth factor receptor erbB1 inhibitor
+Open Targets,CHEMBL554,LAPATINIB,ENSG00000141736,ERBB2,INHIBITOR,Receptor protein-tyrosine kinase erbB-2 inhibitor
+Open Targets,CHEMBL554,LAPATINIB,ENSG00000146648,EGFR,INHIBITOR,Epidermal growth factor receptor erbB1 inhibitor
+Open Targets,CHEMBL564829,MILCICLIB,ENSG00000198400,NTRK1,INHIBITOR,Nerve growth factor receptor Trk-A inhibitor
+Open Targets,CHEMBL572881,MOTESANIB,ENSG00000165731,RET,INHIBITOR,Tyrosine-protein kinase receptor RET inhibitor
+Open Targets,CHEMBL592445,GEDATOLISIB,ENSG00000121879,PIK3CA,INHIBITOR,PI3-kinase class I inhibitor
+Open Targets,CHEMBL601719,CRIZOTINIB,ENSG00000105976,MET,INHIBITOR,Hepatocyte growth factor receptor inhibitor
+Open Targets,CHEMBL601719,CRIZOTINIB,ENSG00000171094,ALK,INHIBITOR,ALK tyrosine kinase receptor inhibitor
+Open Targets,CHEMBL601719,CRIZOTINIB,ENSG00000171094,ALK,INHIBITOR,EML4-ALK inhibitor
+Open Targets,CHEMBL601719,CRIZOTINIB,ENSG00000171094,ALK,INHIBITOR,NPM/ALK (Nucleophosmin/ALK tyrosine kinase receptor) inhibitor
+Open Targets,CHEMBL601719,CRIZOTINIB,ENSG00000047936,ROS1,INHIBITOR,Proto-oncogene tyrosine-protein kinase ROS inhibitor
+Open Targets,CHEMBL598797,CUDC-101,ENSG00000146648,EGFR,INHIBITOR,Epidermal growth factor receptor erbB1 inhibitor
+Open Targets,CHEMBL598797,CUDC-101,ENSG00000141736,ERBB2,INHIBITOR,Receptor protein-tyrosine kinase erbB-2 inhibitor
+Open Targets,CHEMBL6068478,LAZERTINIB MESYLATE,ENSG00000146648,EGFR,INHIBITOR,Epidermal growth factor receptor erbB1 inhibitor
+Open Targets,CHEMBL607707,PELITINIB,ENSG00000146648,EGFR,INHIBITOR,Epidermal growth factor receptor erbB1 inhibitor
+Open Targets,CHEMBL939,GEFITINIB,ENSG00000146648,EGFR,INHIBITOR,Epidermal growth factor receptor erbB1 inhibitor

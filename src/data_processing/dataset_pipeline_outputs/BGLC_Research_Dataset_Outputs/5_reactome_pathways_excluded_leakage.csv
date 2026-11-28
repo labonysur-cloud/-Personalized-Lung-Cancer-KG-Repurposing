@@ -1,0 +1,93 @@
+Source,Target_Gene,UniProt_ID,Pathway_ID,Pathway_Name,Species
+Reactome,KRAS,P01116,R-HSA-1236382,Constitutive Signaling by Ligand-Responsive EGFR Cancer Variants,Homo sapiens
+Reactome,KRAS,P01116,R-HSA-5637810,Constitutive Signaling by EGFRvIII,Homo sapiens
+Reactome,KRAS,P01116,R-HSA-5655253,Signaling by FGFR2 in disease,Homo sapiens
+Reactome,KRAS,P01116,R-HSA-5655291,Signaling by FGFR4 in disease,Homo sapiens
+Reactome,KRAS,P01116,R-HSA-5655302,Signaling by FGFR1 in disease,Homo sapiens
+Reactome,KRAS,P01116,R-HSA-5655332,Signaling by FGFR3 in disease,Homo sapiens
+Reactome,KRAS,P01116,R-HSA-6802946,Signaling by moderate kinase activity BRAF mutants,Homo sapiens
+Reactome,KRAS,P01116,R-HSA-6802948,Signaling by high-kinase activity BRAF mutants,Homo sapiens
+Reactome,KRAS,P01116,R-HSA-6802952,Signaling by BRAF and RAF1 fusions,Homo sapiens
+Reactome,KRAS,P01116,R-HSA-6802953,RAS signaling downstream of NF1 loss-of-function variants,Homo sapiens
+Reactome,KRAS,P01116,R-HSA-6802955,Paradoxical activation of RAF signaling by kinase inactive BRAF,Homo sapiens
+Reactome,KRAS,P01116,R-HSA-9634285,Constitutive Signaling by Overexpressed ERBB2,Homo sapiens
+Reactome,KRAS,P01116,R-HSA-9649948,Signaling downstream of RAS mutants,Homo sapiens
+Reactome,KRAS,P01116,R-HSA-9656223,Signaling by RAF1 mutants,Homo sapiens
+Reactome,KRAS,P01116,R-HSA-9664565,Signaling by ERBB2 KD Mutants,Homo sapiens
+Reactome,KRAS,P01116,R-HSA-9665348,Signaling by ERBB2 ECD mutants,Homo sapiens
+Reactome,KRAS,P01116,R-HSA-9665686,Signaling by ERBB2 TMD/JMD mutants,Homo sapiens
+Reactome,KRAS,P01116,R-HSA-9670439,"Signaling by phosphorylated juxtamembrane, extracellular and kinase domain KIT mutants",Homo sapiens
+Reactome,KRAS,P01116,R-HSA-9673767,"Signaling by PDGFRA transmembrane, juxtamembrane and kinase domain mutants",Homo sapiens
+Reactome,KRAS,P01116,R-HSA-9673770,Signaling by PDGFRA extracellular domain mutants,Homo sapiens
+Reactome,KRAS,P01116,R-HSA-9703465,Signaling by FLT3 fusion proteins,Homo sapiens
+Reactome,KRAS,P01116,R-HSA-9703648,Signaling by FLT3 ITD and TKD mutants,Homo sapiens
+Reactome,KRAS,P01116,R-HSA-9753510,Signaling by RAS GAP mutants,Homo sapiens
+Reactome,KRAS,P01116,R-HSA-9753512,Signaling by RAS GTPase mutants,Homo sapiens
+Reactome,EGFR,P00533,R-HSA-1236382,Constitutive Signaling by Ligand-Responsive EGFR Cancer Variants,Homo sapiens
+Reactome,EGFR,P00533,R-HSA-2219530,Constitutive Signaling by Aberrant PI3K in Cancer,Homo sapiens
+Reactome,EGFR,P00533,R-HSA-5637810,Constitutive Signaling by EGFRvIII,Homo sapiens
+Reactome,EGFR,P00533,R-HSA-5638303,Inhibition of Signaling by Overexpressed EGFR,Homo sapiens
+Reactome,EGFR,P00533,R-HSA-9664565,Signaling by ERBB2 KD Mutants,Homo sapiens
+Reactome,EGFR,P00533,R-HSA-9665348,Signaling by ERBB2 ECD mutants,Homo sapiens
+Reactome,EGFR,P00533,R-HSA-9665686,Signaling by ERBB2 TMD/JMD mutants,Homo sapiens
+Reactome,ALK,Q9UM73,R-HSA-9700645,ALK mutants bind TKIs,Homo sapiens
+Reactome,ALK,Q9UM73,R-HSA-9717264,ASP-3026-resistant ALK mutants,Homo sapiens
+Reactome,ALK,Q9UM73,R-HSA-9717301,NVP-TAE684-resistant ALK mutants,Homo sapiens
+Reactome,ALK,Q9UM73,R-HSA-9717316,alectinib-resistant ALK mutants,Homo sapiens
+Reactome,ALK,Q9UM73,R-HSA-9717319,brigatinib-resistant ALK mutants,Homo sapiens
+Reactome,ALK,Q9UM73,R-HSA-9717323,ceritinib-resistant ALK mutants,Homo sapiens
+Reactome,ALK,Q9UM73,R-HSA-9717326,crizotinib-resistant ALK mutants,Homo sapiens
+Reactome,ALK,Q9UM73,R-HSA-9717329,lorlatinib-resistant ALK mutants,Homo sapiens
+Reactome,ALK,Q9UM73,R-HSA-9725370,Signaling by ALK fusions and activated point mutants,Homo sapiens
+Reactome,MET,P08581,R-HSA-2219530,Constitutive Signaling by Aberrant PI3K in Cancer,Homo sapiens
+Reactome,MET,P08581,R-HSA-9734091,Drug-mediated inhibition of MET activation,Homo sapiens
+Reactome,TP53,P04637,R-HSA-9723905,Loss of function of TP53 in cancer due to loss of tetramerization ability,Homo sapiens
+Reactome,TP53,P04637,R-HSA-9725370,Signaling by ALK fusions and activated point mutants,Homo sapiens
+Reactome,ERBB2,P04626,R-HSA-2219530,Constitutive Signaling by Aberrant PI3K in Cancer,Homo sapiens
+Reactome,ERBB2,P04626,R-HSA-9634285,Constitutive Signaling by Overexpressed ERBB2,Homo sapiens
+Reactome,ERBB2,P04626,R-HSA-9652282,Drug-mediated inhibition of ERBB2 signaling,Homo sapiens
+Reactome,ERBB2,P04626,R-HSA-9664565,Signaling by ERBB2 KD Mutants,Homo sapiens
+Reactome,ERBB2,P04626,R-HSA-9665233,Resistance of ERBB2 KD mutants to trastuzumab,Homo sapiens
+Reactome,ERBB2,P04626,R-HSA-9665244,Resistance of ERBB2 KD mutants to sapitinib,Homo sapiens
+Reactome,ERBB2,P04626,R-HSA-9665245,Resistance of ERBB2 KD mutants to tesevatinib,Homo sapiens
+Reactome,ERBB2,P04626,R-HSA-9665246,Resistance of ERBB2 KD mutants to neratinib,Homo sapiens
+Reactome,ERBB2,P04626,R-HSA-9665247,Resistance of ERBB2 KD mutants to osimertinib,Homo sapiens
+Reactome,ERBB2,P04626,R-HSA-9665249,Resistance of ERBB2 KD mutants to afatinib,Homo sapiens
+Reactome,ERBB2,P04626,R-HSA-9665250,Resistance of ERBB2 KD mutants to AEE788,Homo sapiens
+Reactome,ERBB2,P04626,R-HSA-9665251,Resistance of ERBB2 KD mutants to lapatinib,Homo sapiens
+Reactome,ERBB2,P04626,R-HSA-9665348,Signaling by ERBB2 ECD mutants,Homo sapiens
+Reactome,ERBB2,P04626,R-HSA-9665686,Signaling by ERBB2 TMD/JMD mutants,Homo sapiens
+Reactome,ERBB2,P04626,R-HSA-9665737,Drug resistance in ERBB2 TMD/JMD mutants,Homo sapiens
+Reactome,BRAF,P15056,R-HSA-6802946,Signaling by moderate kinase activity BRAF mutants,Homo sapiens
+Reactome,BRAF,P15056,R-HSA-6802948,Signaling by high-kinase activity BRAF mutants,Homo sapiens
+Reactome,BRAF,P15056,R-HSA-6802952,Signaling by BRAF and RAF1 fusions,Homo sapiens
+Reactome,BRAF,P15056,R-HSA-6802955,Paradoxical activation of RAF signaling by kinase inactive BRAF,Homo sapiens
+Reactome,BRAF,P15056,R-HSA-9649948,Signaling downstream of RAS mutants,Homo sapiens
+Reactome,BRAF,P15056,R-HSA-9656223,Signaling by RAF1 mutants,Homo sapiens
+Reactome,BRAF,P15056,R-HSA-9726840,SHOC2 M1731 mutant abolishes MRAS complex function,Homo sapiens
+Reactome,BRAF,P15056,R-HSA-9726842,Gain-of-function MRAS complexes activate RAF signaling,Homo sapiens
+Reactome,NTRK3,Q16288,R-HSA-2219530,Constitutive Signaling by Aberrant PI3K in Cancer,Homo sapiens
+Reactome,NTRK2,Q16620,R-HSA-2219530,Constitutive Signaling by Aberrant PI3K in Cancer,Homo sapiens
+Reactome,KEAP1,Q14145,R-HSA-9679191,Potential therapeutics for SARS,Homo sapiens
+Reactome,PIK3CA,P42336,R-HSA-1236382,Constitutive Signaling by Ligand-Responsive EGFR Cancer Variants,Homo sapiens
+Reactome,PIK3CA,P42336,R-HSA-1839117,Signaling by cytosolic FGFR1 fusion mutants,Homo sapiens
+Reactome,PIK3CA,P42336,R-HSA-2219530,Constitutive Signaling by Aberrant PI3K in Cancer,Homo sapiens
+Reactome,PIK3CA,P42336,R-HSA-5637810,Constitutive Signaling by EGFRvIII,Homo sapiens
+Reactome,PIK3CA,P42336,R-HSA-5655253,Signaling by FGFR2 in disease,Homo sapiens
+Reactome,PIK3CA,P42336,R-HSA-5655291,Signaling by FGFR4 in disease,Homo sapiens
+Reactome,PIK3CA,P42336,R-HSA-5655302,Signaling by FGFR1 in disease,Homo sapiens
+Reactome,PIK3CA,P42336,R-HSA-5655332,Signaling by FGFR3 in disease,Homo sapiens
+Reactome,PIK3CA,P42336,R-HSA-9664565,Signaling by ERBB2 KD Mutants,Homo sapiens
+Reactome,PIK3CA,P42336,R-HSA-9665348,Signaling by ERBB2 ECD mutants,Homo sapiens
+Reactome,PIK3CA,P42336,R-HSA-9670439,"Signaling by phosphorylated juxtamembrane, extracellular and kinase domain KIT mutants",Homo sapiens
+Reactome,PIK3CA,P42336,R-HSA-9673767,"Signaling by PDGFRA transmembrane, juxtamembrane and kinase domain mutants",Homo sapiens
+Reactome,PIK3CA,P42336,R-HSA-9673770,Signaling by PDGFRA extracellular domain mutants,Homo sapiens
+Reactome,PIK3CA,P42336,R-HSA-9703465,Signaling by FLT3 fusion proteins,Homo sapiens
+Reactome,PIK3CA,P42336,R-HSA-9703648,Signaling by FLT3 ITD and TKD mutants,Homo sapiens
+Reactome,PIK3CA,P42336,R-HSA-9725370,Signaling by ALK fusions and activated point mutants,Homo sapiens
+Reactome,PIK3CA,P42336,R-HSA-9842640,Signaling by LTK in cancer,Homo sapiens
+Reactome,NF1,P21359,R-HSA-6802953,RAS signaling downstream of NF1 loss-of-function variants,Homo sapiens
+Reactome,RB1,P06400,R-HSA-9661069,"Defective binding of RB1 mutants to E2F1,(E2F2, E2F3)",Homo sapiens
+Reactome,RB1,P06400,R-HSA-9661070,Defective translocation of RB1 mutants to the nucleus,Homo sapiens
+Reactome,RB1,P06400,R-HSA-9687136,Aberrant regulation of mitotic exit in cancer due to RB1 defects,Homo sapiens
+Reactome,RB1,P06400,R-HSA-9725371,Nuclear events stimulated by ALK signaling in cancer,Homo sapiens

@@ -1,0 +1,163 @@
+{
+  "project": "NSCLC multi-source knowledge graph",
+  "run_utc": "2026-11-28T15:17:05.939254+00:00",
+  "sources": [
+    {
+      "source": "AACR GENIE",
+      "endpoint": "https://genie.cbioportal.org/api",
+      "retrieved_at_utc": "2026-11-28T15:17:09.068389+00:00",
+      "record_count": 4064,
+      "status": "SUCCESS",
+      "note": "study=nsclc_public_genie_bpc; profile=nsclc_public_genie_bpc_mutations; ancestry not inferred"
+    },
+    {
+      "source": "Open Targets",
+      "endpoint": "https://api.platform.opentargets.org/api/v4/graphql",
+      "retrieved_at_utc": "2026-11-28T15:42:45.320568+00:00",
+      "record_count": 10856,
+      "status": "SUCCESS",
+      "note": "resolved disease MONDO_0005233; drug mechanisms stored separately"
+    },
+    {
+      "source": "ChEMBL",
+      "endpoint": "/kaggle/working/BGLC_Research_Dataset_Outputs.zip::3_chembl_drug_properties.csv",
+      "retrieved_at_utc": "2026-11-28T15:42:45.320648+00:00",
+      "record_count": 1066,
+      "status": "REUSED_FROM_EARLIER_RUN",
+      "note": "not fetched in this run (API connection reset); source sha256=e7a747dce0f32be79b478736b336d375cc4b0779c922ad0215914c67e0551262; retrieved_at_utc here is the reuse time, not the download time"
+    },
+    {
+      "source": "STRING",
+      "endpoint": "https://string-db.org/api/tsv/network",
+      "retrieved_at_utc": "2026-11-28T15:43:45.045321+00:00",
+      "record_count": 58,
+      "status": "SUCCESS",
+      "note": "species=9606; required_score=700; network_type=functional"
+    },
+    {
+      "source": "Reactome",
+      "endpoint": "https://reactome.org/ContentService/data/mapping/UniProt",
+      "retrieved_at_utc": "2026-11-28T15:43:50.919445+00:00",
+      "record_count": 362,
+      "status": "SUCCESS",
+      "note": "Homo sapiens pathways only"
+    }
+  ],
+  "resolved_entities": {
+    "genie_study_id": "nsclc_public_genie_bpc",
+    "genie_study_name": "GENIE BPC NSCLC v2.0-public",
+    "open_targets_nsclc_id": "MONDO_0005233",
+    "open_targets_nsclc_name": "non-small cell lung carcinoma",
+    "string_required_score_input_0_1000": 700
+  },
+  "gene_set": [
+    "EGFR",
+    "ALK",
+    "TP53",
+    "KRAS",
+    "MET",
+    "BRAF",
+    "ERBB2",
+    "ROS1",
+    "RET",
+    "NTRK1",
+    "NTRK2",
+    "NTRK3",
+    "PIK3CA",
+    "STK11",
+    "KEAP1",
+    "NF1",
+    "RB1"
+  ],
+  "local_input_files": [
+    {
+      "path": "/kaggle/input/datasets/labonysurinthecloud/bglc-validation-files/GDSC2_fitted_dose_response_24Jul22.csv",
+      "exists": true,
+      "sha256": "9d6dc82b9a072bb00b6139dcd6c4c11de1e047f210382fb726e92ab8dd0eae2a"
+    },
+    {
+      "path": "/kaggle/input/datasets/labonysurinthecloud/bglc-validation-files/Repurposing_Public_23Q2_Extended_Primary_Data_Matrix.csv",
+      "exists": true,
+      "sha256": "6af8c7454723bc98e0d7337d967fb95e9443da17ddbf3f681a87fa1a2acee887"
+    },
+    {
+      "path": "/kaggle/input/datasets/labonysurinthecloud/bglc-validation-files/Repurposing_Public_23Q2_Extended_Primary_Compound_List.csv",
+      "exists": true,
+      "sha256": "92ccd9b917819f3fda854bd1dfc443f580ca3a89e73a41c617744984a68d1295"
+    },
+    {
+      "path": "/kaggle/input/datasets/labonysurinthecloud/bglc-validation-files/Model.csv",
+      "exists": true,
+      "sha256": "65eb1895800e71a963a3ab56e5d08c8d006cb0d9e7aa68f7e34a3810a2a3cbc7"
+    },
+    {
+      "path": "/kaggle/input/datasets/labonysurinthecloud/bglc-validation-files/OmicsSomaticMutations.csv",
+      "exists": true,
+      "sha256": "b8f89677d4ce2b724e48e2276f9a47f5b6fdaff3cab0bf115f90ef97c1be1cfd"
+    }
+  ],
+  "audit": {
+    "audit_timestamp_utc": "2026-11-28T15:53:08.939674+00:00",
+    "status": "PASS_WITH_WARNINGS",
+    "hard_checks": {
+      "genie_only_requested_genes": true,
+      "patient_sample_one_to_one": true,
+      "vaf_within_0_1": true,
+      "chembl_ids_well_formed": true,
+      "string_scores_within_0_1": true,
+      "reactome_human_only": true,
+      "no_node_type_conflicts": true,
+      "no_dangling_edges": true,
+      "no_leaky_pathway_in_kg": true,
+      "gdsc_prism_overlap_exists": true
+    },
+    "soft_checks": {
+      "vaf_coverage_at_least_50pct": true,
+      "gdsc2_mapping_at_least_90pct": true,
+      "prism_mapping_at_least_90pct": true,
+      "no_mechanism_query_failures": true,
+      "no_chembl_batch_errors": true,
+      "no_reactome_query_errors": false,
+      "cell_line_mutations_loaded": true
+    },
+    "metrics": {
+      "vaf_coverage": 0.9825295275590551,
+      "cell_line_mapping": [
+        {
+          "gdsc_or_prism": "GDSC2",
+          "total_lines": 968,
+          "mapped_lines": 967,
+          "mapped_fraction": 0.9989669421487604
+        },
+        {
+          "gdsc_or_prism": "PRISM",
+          "total_lines": 911,
+          "mapped_lines": 908,
+          "mapped_fraction": 0.9967069154774972
+        }
+      ],
+      "shared_gdsc_prism_models": 537,
+      "drugs_without_mechanism_rows": 428,
+      "mechanism_query_failures": 0,
+      "unique_drug_target_pairs": 172,
+      "duplicate_edges_same_endpoints_relation_source": 8655
+    },
+    "validation_file_status": {
+      "gdsc2": "LOADED",
+      "prism": "LOADED",
+      "depmap_mutations": "LOADED"
+    },
+    "limitations": [
+      "GENIE is not assumed to represent Bangladeshi or Bengali ancestry.",
+      "Only mutated samples for the seed genes are included; gene-panel coverage is not checked, so a missing mutation is not wild-type.",
+      "No clinical, treatment or outcome data are included.",
+      "No variant-level drug sensitivity or resistance evidence is included.",
+      "Absence of a drug-target mechanism record is unknown, not a negative interaction.",
+      "GDSC2 and PRISM are preclinical cell-line data. PRISM value scale must be confirmed from the release README.",
+      "STRING functional associations are not necessarily physical interactions.",
+      "The Reactome leakage filter is name-based and needs manual review.",
+      "Preclinical response edges can leak labels; split or remove them according to the prediction task.",
+      "Data source release versions are not captured automatically."
+    ]
+  }
+}

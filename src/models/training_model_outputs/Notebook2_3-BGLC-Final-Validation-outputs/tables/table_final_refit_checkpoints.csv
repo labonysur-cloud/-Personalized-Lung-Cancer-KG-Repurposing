@@ -1,0 +1,4 @@
+seed,checkpoint,epochs,final_train_loss
+42,bglc_final_full_graph_seed_42.pt,31,0.14796628057956696
+43,bglc_final_full_graph_seed_43.pt,31,0.08408273011445999
+44,bglc_final_full_graph_seed_44.pt,31,0.1016426756978035

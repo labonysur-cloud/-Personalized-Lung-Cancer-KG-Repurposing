@@ -1,0 +1,111 @@
+{
+  "project": "BGLC NSCLC knowledge graph research",
+  "notebook": "Notebook2_3_BGLC_Final_Validation_and_Model_Freeze.ipynb",
+  "run_utc": "2026-11-28T21:26:13.482890+00:00",
+  "notebook1_dataset_path": "/kaggle/input/datasets/labonysurinthecloud/bglc-kg-v2-updated-notebook-1-outputs",
+  "notebook1_input_sha256": {
+    "8_kg_nodes.csv": "9cfa4665ed9875f136778d1be71fa0156cf562927f838c16c86692ceeb45cd29",
+    "8_kg_edges.csv": "4f30198e417b8be19bf2e2d7a595d5a8a15d2c1dd8d22373554223d874eb35a4",
+    "8_kg_summary.json": "6d12f81f46ed06d1b7242a8607be5d4fb215289f6ee7dd1602121ba2b707c738",
+    "3_chembl_drug_properties.csv": "141599fb217ff736f675f7394e626810e9fe44f525bf9d5d645a96e6c99fd3ed",
+    "provenance.json": "55f65a50cbee021735996d290ce1c800d39cddd091f8e73fe6cc0ee2e555a161",
+    "3_chembl_query_errors.csv": "2b28a946f88d7975f18bc9fc6c949cfe3f824e24531b4c06190fde222d9d3e04"
+  },
+  "notebook22_output_zip_sha256": "d9ca4fdc13e77994efecf9a80aa6cf2f9cc4057f04258af157d19282b8622768",
+  "notebook22_run_utc": "2026-11-28T20:45:11.177214+00:00",
+  "primary_cv_results": [
+    {
+      "protocol": "drug_grouped_cv",
+      "model": "BGLC_GNN",
+      "n_oof_groups": 129,
+      "AUROC": 0.8919035314384152,
+      "AveragePrecision": 0.8027369399548481,
+      "BrierScore_sampled_distribution": 0.1023678607736213,
+      "N_positive": 172,
+      "N_sampled_unobserved": 513,
+      "positive_prevalence_sampled": 0.2510948905109489
+    },
+    {
+      "protocol": "drug_grouped_cv",
+      "model": "Logistic_Regression",
+      "n_oof_groups": 129,
+      "AUROC": 0.8272927149916134,
+      "AveragePrecision": 0.526985532457995,
+      "BrierScore_sampled_distribution": 0.1652660756000218,
+      "N_positive": 172,
+      "N_sampled_unobserved": 513,
+      "positive_prevalence_sampled": 0.2510948905109489
+    },
+    {
+      "protocol": "drug_grouped_cv",
+      "model": "Random_Forest",
+      "n_oof_groups": 129,
+      "AUROC": 0.8820662768031189,
+      "AveragePrecision": 0.7336371269687507,
+      "BrierScore_sampled_distribution": 0.122435396239091,
+      "N_positive": 172,
+      "N_sampled_unobserved": 513,
+      "positive_prevalence_sampled": 0.2510948905109489
+    },
+    {
+      "protocol": "drug_grouped_cv",
+      "model": "XGBoost",
+      "n_oof_groups": 129,
+      "AUROC": 0.8916881998277346,
+      "AveragePrecision": 0.7351511013898777,
+      "BrierScore_sampled_distribution": 0.1245158460178144,
+      "N_positive": 172,
+      "N_sampled_unobserved": 513,
+      "positive_prevalence_sampled": 0.2510948905109489
+    },
+    {
+      "protocol": "drug_grouped_cv",
+      "model": "Training_Degree_Prior",
+      "n_oof_groups": 129,
+      "AUROC": 0.8135681581214018,
+      "AveragePrecision": 0.5982861759025856,
+      "BrierScore_sampled_distribution": 0.208263978607868,
+      "N_positive": 172,
+      "N_sampled_unobserved": 513,
+      "positive_prevalence_sampled": 0.2510948905109489
+    }
+  ],
+  "primary_cv_drug_groups": 129,
+  "primary_cv_oof_pairs": 685,
+  "bindingdb": {
+    "archive_version": "202611",
+    "official_download_page": "https://www.bindingdb.org/rwd/bind/chemsearch/marvin/Download.jsp",
+    "archive_sha256": null,
+    "source_status": "NOT_RUN_NO_ARCHIVE",
+    "analysis_status": "NOT_RUN_NO_ARCHIVE",
+    "source_type": "BindingDB article-curated TSV",
+    "article_level_independence": "NOT_VERIFIABLE_FROM_NOTEBOOK1_EXPORT",
+    "interpretation": "non-overlapping cross-source measured-affinity corroboration; not same-task clinical validation"
+  },
+  "final_model_refit": {
+    "epochs": 31,
+    "epoch_rule": "median best epoch among primary drug-grouped CV GNN folds/seeds",
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "checkpoint_count": 3,
+    "positive_pairs": 172,
+    "sampled_unobserved_pairs": 513,
+    "drug_identity_embedding": "disabled"
+  },
+  "notebook1_source_notes": {
+    "provenance_json_sha256": "55f65a50cbee021735996d290ce1c800d39cddd091f8e73fe6cc0ee2e555a161",
+    "chembl_query_errors_csv_sha256": "2b28a946f88d7975f18bc9fc6c949cfe3f824e24531b4c06190fde222d9d3e04",
+    "interpretation": "Notebook 1 run log reported ChEMBL API connection failure with cached/fallback properties; confirm the supplied provenance artifacts before describing this as a fresh retrieval."
+  },
+  "privacy": "The model bundle includes GENIE-derived patient/sample/variant graph structure and node identifiers. Keep private; do not redistribute without verifying access terms and approvals.",
+  "limits": [
+    "Sampled unobserved pairs are not confirmed biological negatives.",
+    "BindingDB Ki/Kd/IC50 are distinct measured-affinity endpoints, not Open Targets reported-mechanism labels.",
+    "Exact drug-target positive overlap with Open Targets is excluded from BindingDB corroboration.",
+    "Article-level PMID/DOI overlap cannot be completely excluded because Notebook 1 did not retain mechanism reference IDs.",
+    "No primary Bangladeshi patient validation, patient-specific treatment response, clinical efficacy/safety, or clinical utility was tested."
+  ]
+}

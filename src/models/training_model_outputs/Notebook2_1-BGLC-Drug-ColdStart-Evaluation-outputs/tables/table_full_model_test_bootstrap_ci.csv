@@ -1,0 +1,2 @@
+model,AUROC,AUROC_low,AUROC_high,AP,AP_low,AP_high,n_test_drug_groups,bootstrap_replicates,interpretation
+BGLC-GNN-Full_5seed_probability_ensemble,0.9126436781609195,0.8062934729601396,0.9970467975097604,0.8669479878405669,0.7078835378423055,0.992338103823905,20,2000,Drug-cluster bootstrap on one grouped test split; not population or clinical uncertainty.

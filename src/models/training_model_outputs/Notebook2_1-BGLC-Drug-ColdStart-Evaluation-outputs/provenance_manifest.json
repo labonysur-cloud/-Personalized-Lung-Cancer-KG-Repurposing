@@ -1,0 +1,298 @@
+{
+  "notebook": "Notebook2_1_BGLC_Drug_ColdStart_Evaluation.ipynb",
+  "run_utc": "2026-11-28T20:19:42.742482+00:00",
+  "dataset_dir": "/kaggle/input/datasets/labonysurinthecloud/bglc-kg-v2-updated-notebook-1-outputs",
+  "dataset_graph_name": "NSCLC Multi-source Knowledge Graph",
+  "dataset_summary": {
+    "graph_name": "NSCLC Multi-source Knowledge Graph",
+    "nodes": 8175,
+    "edges": 39535,
+    "node_type_counts": {
+      "Variant": 2030,
+      "Sample": 1822,
+      "Patient": 1689,
+      "Cell_Line": 1342,
+      "Drug": 1066,
+      "Pathway": 208,
+      "Target": 17,
+      "Disease": 1
+    },
+    "relation_counts": {
+      "HAS_PRECLINICAL_RESPONSE_MEASUREMENT": 27585,
+      "HAS_MUTATION": 4064,
+      "HAS_MUTATION_IN_GENE": 2468,
+      "IN_GENE": 2030,
+      "HAS_SAMPLE": 1822,
+      "CLINICAL_CANDIDATE_FOR": 1066,
+      "PART_OF_PATHWAY": 270,
+      "HAS_REPORTED_MECHANISM_ON": 172,
+      "FUNCTIONALLY_ASSOCIATED_WITH": 58
+    },
+    "unique_drug_target_pairs": 172,
+    "reactome_rows_excluded_leakage_filter": 92,
+    "assay_measurements": 27585,
+    "cell_line_mutation_status": "LOADED",
+    "run_utc": "2026-11-28T15:17:05.939254+00:00"
+  },
+  "actual_node_rows": 8175,
+  "actual_raw_edge_rows": 39535,
+  "node_counts": {
+    "Drug": 1066,
+    "Target": 17,
+    "Variant": 2030,
+    "Sample": 1822,
+    "Patient": 1689,
+    "Pathway": 208,
+    "Disease": 1,
+    "Cell_Line": 1342
+  },
+  "relation_raw_counts": {
+    "CLINICAL_CANDIDATE_FOR": 1066,
+    "FUNCTIONALLY_ASSOCIATED_WITH": 58,
+    "HAS_MUTATION": 4064,
+    "HAS_MUTATION_IN_GENE": 2468,
+    "HAS_PRECLINICAL_RESPONSE_MEASUREMENT": 27585,
+    "HAS_REPORTED_MECHANISM_ON": 172,
+    "HAS_SAMPLE": 1822,
+    "IN_GENE": 2030,
+    "PART_OF_PATHWAY": 270
+  },
+  "unique_target_relation_pairs": 172,
+  "split_counts": [
+    {
+      "split": "train",
+      "drug_groups": 90,
+      "positive_pairs": 117,
+      "sampled_unobserved_pairs": 351,
+      "negative_to_positive_ratio": 3.0,
+      "positive_prevalence": 0.25
+    },
+    {
+      "split": "validation",
+      "drug_groups": 19,
+      "positive_pairs": 25,
+      "sampled_unobserved_pairs": 75,
+      "negative_to_positive_ratio": 3.0,
+      "positive_prevalence": 0.25
+    },
+    {
+      "split": "test",
+      "drug_groups": 20,
+      "positive_pairs": 30,
+      "sampled_unobserved_pairs": 87,
+      "negative_to_positive_ratio": 2.9,
+      "positive_prevalence": 0.2564102564102564
+    }
+  ],
+  "drug_group_counts": {
+    "all_positive_associated_drugs": 129,
+    "train": 90,
+    "validation": 19,
+    "test": 20
+  },
+  "cold_start_design": {
+    "drug_identity_embedding": false,
+    "drug_representation": "Morgan fingerprint plus SMILES availability indicator",
+    "validation_test_drug_incident_edges_removed": true,
+    "target_entities": "warm-start; learned target identity embeddings retained",
+    "other_non_drug_node_types": "learned identity embeddings retained"
+  },
+  "ensemble_metrics": [
+    {
+      "model": "BGLC-GNN-Full",
+      "n_seed_predictions": 5,
+      "AUROC": 0.9126436781609195,
+      "AveragePrecision": 0.8669479878405669,
+      "BrierScore": 0.08728902345174011,
+      "N_positive": 30,
+      "N_sampled_unobserved": 87,
+      "positive_prevalence": 0.2564102564102564
+    },
+    {
+      "model": "LogisticRegression_Features",
+      "n_seed_predictions": 5,
+      "AUROC": 0.8685823754789272,
+      "AveragePrecision": 0.6270485802821184,
+      "BrierScore": 0.13820097028570447,
+      "N_positive": 30,
+      "N_sampled_unobserved": 87,
+      "positive_prevalence": 0.2564102564102564
+    },
+    {
+      "model": "RandomForest_Features",
+      "n_seed_predictions": 5,
+      "AUROC": 0.8961685823754789,
+      "AveragePrecision": 0.8009743454406826,
+      "BrierScore": 0.10980541950864606,
+      "N_positive": 30,
+      "N_sampled_unobserved": 87,
+      "positive_prevalence": 0.2564102564102564
+    },
+    {
+      "model": "XGBoost_Features",
+      "n_seed_predictions": 5,
+      "AUROC": 0.9088122605363985,
+      "AveragePrecision": 0.8332275486716986,
+      "BrierScore": 0.1040703756455732,
+      "N_positive": 30,
+      "N_sampled_unobserved": 87,
+      "positive_prevalence": 0.2564102564102564
+    },
+    {
+      "model": "Training_Degree_Prior",
+      "n_seed_predictions": 1,
+      "AUROC": 0.8530651340996168,
+      "AveragePrecision": 0.6714385108882263,
+      "BrierScore": 0.18868299286797255,
+      "N_positive": 30,
+      "N_sampled_unobserved": 87,
+      "positive_prevalence": 0.2564102564102564
+    }
+  ],
+  "paired_group_bootstrap_comparisons": [
+    {
+      "comparison": "BGLC-GNN-Full minus LogisticRegression_Features",
+      "metric": "AUROC",
+      "difference_gnn_minus_baseline": 0.044061302681992265,
+      "paired_group_bootstrap_CI_low": -0.020518077601410972,
+      "paired_group_bootstrap_CI_high": 0.09280618686868683,
+      "interpretation": "CI excluding zero indicates a difference under this sampled test-group design; not external validation."
+    },
+    {
+      "comparison": "BGLC-GNN-Full minus LogisticRegression_Features",
+      "metric": "AP",
+      "difference_gnn_minus_baseline": 0.23989940755844852,
+      "paired_group_bootstrap_CI_low": 0.037788551525334474,
+      "paired_group_bootstrap_CI_high": 0.3386571788215768,
+      "interpretation": "CI excluding zero indicates a difference under this sampled test-group design; not external validation."
+    },
+    {
+      "comparison": "BGLC-GNN-Full minus RandomForest_Features",
+      "metric": "AUROC",
+      "difference_gnn_minus_baseline": 0.016475095785440597,
+      "paired_group_bootstrap_CI_low": -0.018542306266221727,
+      "paired_group_bootstrap_CI_high": 0.04435685948996129,
+      "interpretation": "CI excluding zero indicates a difference under this sampled test-group design; not external validation."
+    },
+    {
+      "comparison": "BGLC-GNN-Full minus RandomForest_Features",
+      "metric": "AP",
+      "difference_gnn_minus_baseline": 0.06597364239988435,
+      "paired_group_bootstrap_CI_low": -0.0007251946089674332,
+      "paired_group_bootstrap_CI_high": 0.12833938570052705,
+      "interpretation": "CI excluding zero indicates a difference under this sampled test-group design; not external validation."
+    },
+    {
+      "comparison": "BGLC-GNN-Full minus XGBoost_Features",
+      "metric": "AUROC",
+      "difference_gnn_minus_baseline": 0.003831417624520994,
+      "paired_group_bootstrap_CI_low": -0.03429600235155772,
+      "paired_group_bootstrap_CI_high": 0.03093972709551646,
+      "interpretation": "CI excluding zero indicates a difference under this sampled test-group design; not external validation."
+    },
+    {
+      "comparison": "BGLC-GNN-Full minus XGBoost_Features",
+      "metric": "AP",
+      "difference_gnn_minus_baseline": 0.033720439168868355,
+      "paired_group_bootstrap_CI_low": -0.020639196440015363,
+      "paired_group_bootstrap_CI_high": 0.07904808097722145,
+      "interpretation": "CI excluding zero indicates a difference under this sampled test-group design; not external validation."
+    },
+    {
+      "comparison": "BGLC-GNN-Full minus Training_Degree_Prior",
+      "metric": "AUROC",
+      "difference_gnn_minus_baseline": 0.059578544061302696,
+      "paired_group_bootstrap_CI_low": -0.018240104166666736,
+      "paired_group_bootstrap_CI_high": 0.11389109347442694,
+      "interpretation": "CI excluding zero indicates a difference under this sampled test-group design; not external validation."
+    },
+    {
+      "comparison": "BGLC-GNN-Full minus Training_Degree_Prior",
+      "metric": "AP",
+      "difference_gnn_minus_baseline": 0.19550947695234067,
+      "paired_group_bootstrap_CI_low": 0.041114316364192834,
+      "paired_group_bootstrap_CI_high": 0.31062153018711997,
+      "interpretation": "CI excluding zero indicates a difference under this sampled test-group design; not external validation."
+    }
+  ],
+  "config": {
+    "task": "drug_grouped_cold_start_reported_mechanism_association_link_prediction",
+    "split_mode": "drug_grouped_single_holdout",
+    "drug_representation": "Morgan_feature_only_no_drug_identity_embedding",
+    "heldout_drug_graph_policy": "remove_all_incident_edges_for_validation_and_test_drugs",
+    "target_relation": "HAS_REPORTED_MECHANISM_ON",
+    "train_ratio": 0.7,
+    "validation_ratio": 0.15,
+    "test_ratio": 0.15,
+    "negative_ratio": 3,
+    "split_seed": 42,
+    "model_seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "hidden_dim": 64,
+    "num_layers": 2,
+    "dropout": 0.5,
+    "learning_rate": 0.0003,
+    "weight_decay": 0.01,
+    "gradient_clip_norm": 1.0,
+    "max_epochs": 120,
+    "early_stopping_patience": 18,
+    "early_stopping_min_delta": 0.0001,
+    "esm2_model_id": "facebook/esm2_t12_35M_UR50D",
+    "esm2_max_residues": 1022,
+    "morgan_radius": 2,
+    "morgan_n_bits": 1024,
+    "run_ablations": true,
+    "run_xgboost_if_available": true,
+    "bootstrap_replicates": 2000
+  },
+  "runtime": {
+    "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "torch": "2.11.0+cu130",
+    "numpy": "2.1.3",
+    "pandas": "2.3.3",
+    "device": "cuda"
+  },
+  "source_files": [
+    {
+      "filename": "8_kg_nodes.csv",
+      "size_bytes": 760937,
+      "sha256": "9cfa4665ed9875f136778d1be71fa0156cf562927f838c16c86692ceeb45cd29"
+    },
+    {
+      "filename": "8_kg_edges.csv",
+      "size_bytes": 4914648,
+      "sha256": "4f30198e417b8be19bf2e2d7a595d5a8a15d2c1dd8d22373554223d874eb35a4"
+    },
+    {
+      "filename": "8_kg_summary.json",
+      "size_bytes": 806,
+      "sha256": "6d12f81f46ed06d1b7242a8607be5d4fb215289f6ee7dd1602121ba2b707c738"
+    },
+    {
+      "filename": "3_chembl_drug_properties.csv",
+      "size_bytes": 248568,
+      "sha256": "141599fb217ff736f675f7394e626810e9fe44f525bf9d5d645a96e6c99fd3ed"
+    }
+  ],
+  "feature_coverage": {
+    "esm2_target_count": 17,
+    "target_count": 17,
+    "drug_valid_smiles_count": 663,
+    "drug_count": 1066
+  },
+  "evaluation_scope": "Drug-grouped cold-start / target warm-start prediction of source-reported HAS_REPORTED_MECHANISM_ON associations. Sampled unobserved pairs are not confirmed negatives.",
+  "explicit_non_claims": [
+    "No patient-specific treatment ranking was performed.",
+    "No clinical efficacy or safety was estimated.",
+    "No primary Bangladeshi patient validation was performed.",
+    "Five model seeds are repeated initialisations on one grouped holdout, not independent folds.",
+    "This is not scaffold-based evaluation or independent external validation.",
+    "No path-based explanation or clinical utility was established by this notebook."
+  ]
+}

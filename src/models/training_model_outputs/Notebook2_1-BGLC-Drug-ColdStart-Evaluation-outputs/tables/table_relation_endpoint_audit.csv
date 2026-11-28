@@ -1,0 +1,10 @@
+relation,expected_source_type,expected_target_type,rows_checked,status,examples
+HAS_SAMPLE,Patient,Sample,1822,PASS,[]
+HAS_MUTATION,Sample,Variant,4064,PASS,[]
+IN_GENE,Variant,Target,2030,PASS,[]
+FUNCTIONALLY_ASSOCIATED_WITH,Target,Target,58,PASS,[]
+PART_OF_PATHWAY,Target,Pathway,270,PASS,[]
+CLINICAL_CANDIDATE_FOR,Drug,Disease,1066,PASS,[]
+HAS_REPORTED_MECHANISM_ON,Drug,Target,172,PASS,[]
+HAS_PRECLINICAL_RESPONSE_MEASUREMENT,Drug,Cell_Line,27585,PASS,[]
+HAS_MUTATION_IN_GENE,Cell_Line,Target,2468,PASS,[]

@@ -1,0 +1,16 @@
+file,fold,seed,best_epoch,best_validation_AP
+checkpoints/drug_grouped_cv_fold_1_seed_42.pt,1,42,28,0.8600116734461608
+checkpoints/drug_grouped_cv_fold_1_seed_43.pt,1,43,31,0.8098707425191763
+checkpoints/drug_grouped_cv_fold_1_seed_44.pt,1,44,22,0.9031037396858442
+checkpoints/drug_grouped_cv_fold_2_seed_42.pt,2,42,21,0.7117073755615897
+checkpoints/drug_grouped_cv_fold_2_seed_43.pt,2,43,30,0.7431425382676826
+checkpoints/drug_grouped_cv_fold_2_seed_44.pt,2,44,58,0.7202849955546973
+checkpoints/drug_grouped_cv_fold_3_seed_42.pt,3,42,50,0.8563304190732993
+checkpoints/drug_grouped_cv_fold_3_seed_43.pt,3,43,56,0.8528197412608144
+checkpoints/drug_grouped_cv_fold_3_seed_44.pt,3,44,26,0.8031909485946331
+checkpoints/drug_grouped_cv_fold_4_seed_42.pt,4,42,50,0.7411846643995705
+checkpoints/drug_grouped_cv_fold_4_seed_43.pt,4,43,39,0.7008640656114563
+checkpoints/drug_grouped_cv_fold_4_seed_44.pt,4,44,51,0.7320165953452802
+checkpoints/drug_grouped_cv_fold_5_seed_42.pt,5,42,42,0.7590078204495648
+checkpoints/drug_grouped_cv_fold_5_seed_43.pt,5,43,27,0.7099770016877437
+checkpoints/drug_grouped_cv_fold_5_seed_44.pt,5,44,20,0.7204246067764055

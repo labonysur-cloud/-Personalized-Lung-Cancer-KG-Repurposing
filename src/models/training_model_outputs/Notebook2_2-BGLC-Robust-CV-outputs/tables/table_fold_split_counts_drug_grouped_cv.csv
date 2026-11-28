@@ -1,0 +1,6 @@
+protocol,fold,train_drug_groups,validation_drug_groups,test_drug_groups,train_positive_pairs,validation_positive_pairs,test_positive_pairs,test_sampled_unobserved_pairs,test_positive_prevalence,splitter
+drug_grouped_cv,1,84,19,26,115,26,31,93,0.25,StratifiedGroupKFold
+drug_grouped_cv,2,84,19,26,109,27,36,108,0.25,StratifiedGroupKFold
+drug_grouped_cv,3,84,19,26,109,25,38,114,0.25,StratifiedGroupKFold
+drug_grouped_cv,4,85,19,25,118,24,30,90,0.25,StratifiedGroupKFold
+drug_grouped_cv,5,84,19,26,109,26,37,108,0.25517241379310346,StratifiedGroupKFold

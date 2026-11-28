@@ -1,0 +1,31 @@
+{
+  "graph_name": "NSCLC Multi-source Knowledge Graph",
+  "nodes": 8175,
+  "edges": 39535,
+  "node_type_counts": {
+    "Variant": 2030,
+    "Sample": 1822,
+    "Patient": 1689,
+    "Cell_Line": 1342,
+    "Drug": 1066,
+    "Pathway": 208,
+    "Target": 17,
+    "Disease": 1
+  },
+  "relation_counts": {
+    "HAS_PRECLINICAL_RESPONSE_MEASUREMENT": 27585,
+    "HAS_MUTATION": 4064,
+    "HAS_MUTATION_IN_GENE": 2468,
+    "IN_GENE": 2030,
+    "HAS_SAMPLE": 1822,
+    "CLINICAL_CANDIDATE_FOR": 1066,
+    "PART_OF_PATHWAY": 270,
+    "HAS_REPORTED_MECHANISM_ON": 172,
+    "FUNCTIONALLY_ASSOCIATED_WITH": 58
+  },
+  "unique_drug_target_pairs": 172,
+  "reactome_rows_excluded_leakage_filter": 92,
+  "assay_measurements": 27585,
+  "cell_line_mutation_status": "LOADED",
+  "run_utc": "2026-11-28T15:17:05.939254+00:00"
+}

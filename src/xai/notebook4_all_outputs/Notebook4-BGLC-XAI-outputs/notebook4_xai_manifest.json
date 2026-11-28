@@ -1,0 +1,68 @@
+{
+  "notebook": "Notebook4_BGLC_Model_Consistent_Explainability.ipynb",
+  "run_utc": "2026-11-28T22:15:41.537513+00:00",
+  "patient_ref": "PT-B4AA60D0C0E3",
+  "notebook3_output_sha256": "8a6b0999596a67b67f5b1786ee96c979d9037e7ad57d287ba54ca13c31472741",
+  "frozen_model_manifest_sha256": "1305b47cda8e258a0bcc35ba7418d5bcac7d213db64fb7d530814a39a5a08ca6",
+  "model_config_sha256": "4000072a72f0c47887f7a94d03fab6d118cb540ab7a43e28520af26a0f2d40f9",
+  "node_mappings_sha256": "b1009f1c829302b665a79700a365a5f99d3562b1570b3c0aed6d3d818d59d566",
+  "checkpoint_audit": [
+    {
+      "seed": 42,
+      "checkpoint_file": "bglc_final_full_graph_seed_42.pt",
+      "sha256": "ce395898f34d3662e44fe652372003e7700e26fc5910b1f52821e8a03113abb7",
+      "strict_state_dict_load": true,
+      "evaluation_mode": true
+    },
+    {
+      "seed": 43,
+      "checkpoint_file": "bglc_final_full_graph_seed_43.pt",
+      "sha256": "d1eb49d671787113b9e7ce33488e8257c4054472fff360dbe3b607de7b12f42e",
+      "strict_state_dict_load": true,
+      "evaluation_mode": true
+    },
+    {
+      "seed": 44,
+      "checkpoint_file": "bglc_final_full_graph_seed_44.pt",
+      "sha256": "f7d8ad97e87d82d4dbadd6fec2312cf96a80736ab6f09091c65b3f573d7e32ea",
+      "strict_state_dict_load": true,
+      "evaluation_mode": true
+    }
+  ],
+  "global_pair_count_rechecked": 18122,
+  "max_global_score_abs_difference": 3.278255463201596e-07,
+  "max_global_seed_sd_abs_difference": 5.066394806463315e-07,
+  "ig_settings": {
+    "enabled": true,
+    "steps": 32,
+    "top_pairs": 2,
+    "baseline": "all-zero 1025-dimensional Drug feature row"
+  },
+  "output_sha256": {
+    "figures/figure_01_candidate_association_scores.png": "1bb02a3739750945edb8050e9f96f3b1d43ec6e60c04ae4467b373b7019a990b",
+    "figures/figure_02_observed_vs_predicted_evidence.png": "9246ee39572928dfc3ab4856d079a05a9464e0ea4b4014dc3bce577bb0c3698f",
+    "figures/figure_03_pathway_string_context.png": "bdc93290774cc64cbb1e69f7a657debb6d157cd2cc8f30d6dcb94683894b11b6",
+    "figures/figure_04_morgan_integrated_gradients.png": "556ae8c9b583cf2523990269ec509153be8405e28cd40cd29526535706caf3f6",
+    "figures/figure_05_candidate_molecular_structures.png": "968b27ad6cd0da9d9fc8139ff5ca8c818fd45cc7b2f9985def265fc58c95639b",
+    "molecule_attributions/CHEMBL413376_BRAF_ig_highlights.png": "09f8e8ea13f7233b68fc87bcccdb5f6c3fc7b9b0ba60d14e3c608d6914a0114c",
+    "molecule_attributions/CHEMBL4297490_BRAF_ig_highlights.png": "a216509c4f167e410b7d11dcffb37ef6582e24aaa7b82e61abb48d0f3f34804b",
+    "reports/research_evidence_explanation_PT-B4AA60D0C0E3.md": "f5a8f98a4940d9367e9f627ec7b5ad3f54bc05a9d2aa6c8f23d0f608a1e9c4f2",
+    "reports/xai_records_PT-B4AA60D0C0E3.json": "7e521f2df449786fead10116c04735df0b28772cfcafadaba22d531fcd08289b",
+    "tables/candidate_structure_audit.csv": "a2e425d03bca9b0095bf3400856026ef79eea721fdf18406c0dbaf918a02c1b3",
+    "tables/global_score_recalculation_audit.csv": "33accc97a26977a6af65797339381bb0034379dc4b1864cc1edd024fbe8a98c8",
+    "tables/morgan_ig_pair_completeness_audit.csv": "7f9749211481565da42c6e30da177796c1cd97771a1b7608a5103a28565bb285",
+    "tables/morgan_integrated_gradients.csv": "5b9554af5fa9d866517ecea66bf33cb4cc5179299eaacf4962d8d60146b35ff5",
+    "tables/patient_candidate_explanations.csv": "323b788b240503b969c256e3ef2bd9526431da5d1077fabc42015d903e2f1744",
+    "tables/patient_candidate_target_evidence.csv": "a87f28629a705214d541f73537b482ebee6d27c025f0f1493d20d54e7d7b1636",
+    "tables/patient_known_mechanism_overlaps_separate.csv": "a3127a6256cfe895beebdc480534fcbff3293a8da3abf7a028402eabad3d1e14",
+    "tables/patient_observed_mutation_evidence.csv": "4ba8a622d55b6095781e03f63aaf9e9398db5d37af20b7ed353bc302a4f174b8"
+  },
+  "privacy": "Only Notebook 3 pseudonymous Patient_Ref values are exported; raw GENIE identifiers are not exported.",
+  "limits": [
+    "Association scores are not calibrated clinical probabilities.",
+    "Patient-context integration is post-hoc and not trained on patient outcomes.",
+    "Pathway and STRING annotations are contextual evidence only.",
+    "Morgan Integrated Gradients are input sensitivity, not causality or biochemical proof.",
+    "External and clinical validation were not performed in this notebook."
+  ]
+}

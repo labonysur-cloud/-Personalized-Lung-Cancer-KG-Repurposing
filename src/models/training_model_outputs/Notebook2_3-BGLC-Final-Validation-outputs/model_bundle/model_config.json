@@ -1,0 +1,287 @@
+{
+  "node_counts": {
+    "Drug": 1066,
+    "Target": 17,
+    "Variant": 2030,
+    "Sample": 1822,
+    "Patient": 1689,
+    "Pathway": 208,
+    "Disease": 1,
+    "Cell_Line": 1342
+  },
+  "feature_dims": {
+    "Drug": 1025,
+    "Target": 481
+  },
+  "relation_specs": [
+    {
+      "kg_relation": "HAS_SAMPLE",
+      "source_filter": null,
+      "src": "Patient",
+      "rel": "has_sample",
+      "dst": "Sample",
+      "group": "clinical_graph",
+      "key": "Patient__has_sample__Sample",
+      "direction": "forward"
+    },
+    {
+      "kg_relation": "HAS_SAMPLE",
+      "source_filter": null,
+      "src": "Sample",
+      "rel": "rev_has_sample",
+      "dst": "Patient",
+      "group": "clinical_graph",
+      "key": "Sample__rev_has_sample__Patient",
+      "direction": "reverse"
+    },
+    {
+      "kg_relation": "HAS_MUTATION",
+      "source_filter": null,
+      "src": "Sample",
+      "rel": "has_mutation",
+      "dst": "Variant",
+      "group": "genie_variant_chain",
+      "key": "Sample__has_mutation__Variant",
+      "direction": "forward"
+    },
+    {
+      "kg_relation": "HAS_MUTATION",
+      "source_filter": null,
+      "src": "Variant",
+      "rel": "rev_has_mutation",
+      "dst": "Sample",
+      "group": "genie_variant_chain",
+      "key": "Variant__rev_has_mutation__Sample",
+      "direction": "reverse"
+    },
+    {
+      "kg_relation": "IN_GENE",
+      "source_filter": null,
+      "src": "Variant",
+      "rel": "in_gene",
+      "dst": "Target",
+      "group": "genie_variant_chain",
+      "key": "Variant__in_gene__Target",
+      "direction": "forward"
+    },
+    {
+      "kg_relation": "IN_GENE",
+      "source_filter": null,
+      "src": "Target",
+      "rel": "rev_in_gene",
+      "dst": "Variant",
+      "group": "genie_variant_chain",
+      "key": "Target__rev_in_gene__Variant",
+      "direction": "reverse"
+    },
+    {
+      "kg_relation": "FUNCTIONALLY_ASSOCIATED_WITH",
+      "source_filter": null,
+      "src": "Target",
+      "rel": "functionally_associated_with",
+      "dst": "Target",
+      "group": "protein_context",
+      "key": "Target__functionally_associated_with__Target",
+      "direction": "forward"
+    },
+    {
+      "kg_relation": "FUNCTIONALLY_ASSOCIATED_WITH",
+      "source_filter": null,
+      "src": "Target",
+      "rel": "rev_functionally_associated_with",
+      "dst": "Target",
+      "group": "protein_context",
+      "key": "Target__rev_functionally_associated_with__Target",
+      "direction": "reverse"
+    },
+    {
+      "kg_relation": "PART_OF_PATHWAY",
+      "source_filter": null,
+      "src": "Target",
+      "rel": "part_of_pathway",
+      "dst": "Pathway",
+      "group": "pathway_context",
+      "key": "Target__part_of_pathway__Pathway",
+      "direction": "forward"
+    },
+    {
+      "kg_relation": "PART_OF_PATHWAY",
+      "source_filter": null,
+      "src": "Pathway",
+      "rel": "rev_part_of_pathway",
+      "dst": "Target",
+      "group": "pathway_context",
+      "key": "Pathway__rev_part_of_pathway__Target",
+      "direction": "reverse"
+    },
+    {
+      "kg_relation": "CLINICAL_CANDIDATE_FOR",
+      "source_filter": null,
+      "src": "Drug",
+      "rel": "clinical_candidate_for",
+      "dst": "Disease",
+      "group": "drug_context",
+      "key": "Drug__clinical_candidate_for__Disease",
+      "direction": "forward"
+    },
+    {
+      "kg_relation": "CLINICAL_CANDIDATE_FOR",
+      "source_filter": null,
+      "src": "Disease",
+      "rel": "rev_clinical_candidate_for",
+      "dst": "Drug",
+      "group": "drug_context",
+      "key": "Disease__rev_clinical_candidate_for__Drug",
+      "direction": "reverse"
+    },
+    {
+      "kg_relation": "HAS_REPORTED_MECHANISM_ON",
+      "source_filter": null,
+      "src": "Drug",
+      "rel": "has_reported_mechanism_on",
+      "dst": "Target",
+      "group": "target_prediction",
+      "key": "Drug__has_reported_mechanism_on__Target",
+      "direction": "forward"
+    },
+    {
+      "kg_relation": "HAS_REPORTED_MECHANISM_ON",
+      "source_filter": null,
+      "src": "Target",
+      "rel": "rev_has_reported_mechanism_on",
+      "dst": "Drug",
+      "group": "target_prediction",
+      "key": "Target__rev_has_reported_mechanism_on__Drug",
+      "direction": "reverse"
+    },
+    {
+      "kg_relation": "HAS_PRECLINICAL_RESPONSE_MEASUREMENT",
+      "source_filter": "GDSC2",
+      "src": "Drug",
+      "rel": "tested_in_gdsc2",
+      "dst": "Cell_Line",
+      "group": "assay_context",
+      "key": "Drug__tested_in_gdsc2__Cell_Line",
+      "direction": "forward"
+    },
+    {
+      "kg_relation": "HAS_PRECLINICAL_RESPONSE_MEASUREMENT",
+      "source_filter": "GDSC2",
+      "src": "Cell_Line",
+      "rel": "rev_tested_in_gdsc2",
+      "dst": "Drug",
+      "group": "assay_context",
+      "key": "Cell_Line__rev_tested_in_gdsc2__Drug",
+      "direction": "reverse"
+    },
+    {
+      "kg_relation": "HAS_PRECLINICAL_RESPONSE_MEASUREMENT",
+      "source_filter": "PRISM_23Q2",
+      "src": "Drug",
+      "rel": "tested_in_prism_23q2",
+      "dst": "Cell_Line",
+      "group": "assay_context",
+      "key": "Drug__tested_in_prism_23q2__Cell_Line",
+      "direction": "forward"
+    },
+    {
+      "kg_relation": "HAS_PRECLINICAL_RESPONSE_MEASUREMENT",
+      "source_filter": "PRISM_23Q2",
+      "src": "Cell_Line",
+      "rel": "rev_tested_in_prism_23q2",
+      "dst": "Drug",
+      "group": "assay_context",
+      "key": "Cell_Line__rev_tested_in_prism_23q2__Drug",
+      "direction": "reverse"
+    },
+    {
+      "kg_relation": "HAS_MUTATION_IN_GENE",
+      "source_filter": null,
+      "src": "Cell_Line",
+      "rel": "has_mutation_in_gene",
+      "dst": "Target",
+      "group": "depmap_context",
+      "key": "Cell_Line__has_mutation_in_gene__Target",
+      "direction": "forward"
+    },
+    {
+      "kg_relation": "HAS_MUTATION_IN_GENE",
+      "source_filter": null,
+      "src": "Target",
+      "rel": "rev_has_mutation_in_gene",
+      "dst": "Cell_Line",
+      "group": "depmap_context",
+      "key": "Target__rev_has_mutation_in_gene__Cell_Line",
+      "direction": "reverse"
+    }
+  ],
+  "config": {
+    "task": "drug_grouped_cold_start_reported_mechanism_association_link_prediction",
+    "split_mode": "five_fold_grouped_cross_validation",
+    "outer_folds": 5,
+    "inner_validation_fraction_of_outer_train_groups": 0.18,
+    "run_scaffold_cv": true,
+    "scaffold_grouping": "Bemis-Murcko; empty scaffolds grouped as ACYCLIC_EMPTY_MURCKO",
+    "drug_representation": "Morgan_feature_only_no_drug_identity_embedding",
+    "heldout_drug_graph_policy": "remove_validation_test_incident_edges; scaffold mode also isolates matching-scaffold and unknown-scaffold Drug nodes",
+    "target_relation": "HAS_REPORTED_MECHANISM_ON",
+    "negative_ratio": 3,
+    "split_seed": 42,
+    "model_seeds": [
+      42,
+      43,
+      44
+    ],
+    "hidden_dim": 64,
+    "num_layers": 2,
+    "dropout": 0.5,
+    "learning_rate": 0.0003,
+    "weight_decay": 0.01,
+    "gradient_clip_norm": 1.0,
+    "max_epochs": 100,
+    "early_stopping_patience": 15,
+    "early_stopping_min_delta": 0.0001,
+    "esm2_model_id": "facebook/esm2_t12_35M_UR50D",
+    "esm2_max_residues": 1022,
+    "morgan_radius": 2,
+    "morgan_n_bits": 1024,
+    "run_xgboost_if_available": true,
+    "bootstrap_replicates": 2000,
+    "permutation_replicates": 2000,
+    "final_refit_epochs": 31,
+    "final_refit_epoch_rule": "median best_epoch among 15 primary drug_grouped_cv GNN runs",
+    "final_refit_seeds": [
+      42,
+      43,
+      44
+    ],
+    "training_positive_pairs": 172,
+    "training_sampled_unobserved_pairs": 513,
+    "training_realised_negative_positive_ratio": 2.9825581395348837,
+    "drug_identity_embedding": "disabled",
+    "scope": "final all-data model for research-only drug-cold-start / target-warm-start association hypotheses"
+  },
+  "target_edge_key": "Drug__has_reported_mechanism_on__Target",
+  "target_reverse_edge_key": "Target__rev_has_reported_mechanism_on__Drug",
+  "drug_feature_schema": "1024-bit Morgan radius-2 fingerprint + 1 SMILES-availability indicator",
+  "target_feature_schema": "480-dimensional mean-pooled ESM-2 t12/35M/UR50D + 1 availability indicator",
+  "target_genes": {
+    "EGFR": "P00533",
+    "ALK": "Q9UM73",
+    "TP53": "P04637",
+    "KRAS": "P01116",
+    "MET": "P08581",
+    "BRAF": "P15056",
+    "ERBB2": "P04626",
+    "ROS1": "P08922",
+    "RET": "P07949",
+    "NTRK1": "P04629",
+    "NTRK2": "Q16620",
+    "NTRK3": "Q16288",
+    "PIK3CA": "P42336",
+    "STK11": "Q15831",
+    "KEAP1": "Q14145",
+    "NF1": "P21359",
+    "RB1": "P06400"
+  }
+}

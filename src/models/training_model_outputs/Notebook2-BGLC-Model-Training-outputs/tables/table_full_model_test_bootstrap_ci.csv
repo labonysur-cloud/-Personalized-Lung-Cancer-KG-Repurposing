@@ -1,0 +1,2 @@
+model,AUROC_low,AUROC_high,AP_low,AP_high,bootstrap_replicates,interpretation
+BGLC-GNN-Full_5seed_probability_ensemble,0.8392381656804735,0.9797953648915187,0.7863336939692128,0.9653791177862386,2000,Stratified pair-level bootstrap on one fixed test split; not patient/population uncertainty.

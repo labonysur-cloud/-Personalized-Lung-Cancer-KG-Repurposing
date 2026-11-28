@@ -1,0 +1,9 @@
+comparison,metric,difference_gnn_minus_baseline,paired_group_bootstrap_CI_low,paired_group_bootstrap_CI_high,interpretation
+BGLC-GNN-Full minus LogisticRegression_Features,AUROC,0.044061302681992265,-0.020518077601410972,0.09280618686868683,CI excluding zero indicates a difference under this sampled test-group design; not external validation.
+BGLC-GNN-Full minus LogisticRegression_Features,AP,0.23989940755844852,0.037788551525334474,0.3386571788215768,CI excluding zero indicates a difference under this sampled test-group design; not external validation.
+BGLC-GNN-Full minus RandomForest_Features,AUROC,0.016475095785440597,-0.018542306266221727,0.04435685948996129,CI excluding zero indicates a difference under this sampled test-group design; not external validation.
+BGLC-GNN-Full minus RandomForest_Features,AP,0.06597364239988435,-0.0007251946089674332,0.12833938570052705,CI excluding zero indicates a difference under this sampled test-group design; not external validation.
+BGLC-GNN-Full minus XGBoost_Features,AUROC,0.003831417624520994,-0.03429600235155772,0.03093972709551646,CI excluding zero indicates a difference under this sampled test-group design; not external validation.
+BGLC-GNN-Full minus XGBoost_Features,AP,0.033720439168868355,-0.020639196440015363,0.07904808097722145,CI excluding zero indicates a difference under this sampled test-group design; not external validation.
+BGLC-GNN-Full minus Training_Degree_Prior,AUROC,0.059578544061302696,-0.018240104166666736,0.11389109347442694,CI excluding zero indicates a difference under this sampled test-group design; not external validation.
+BGLC-GNN-Full minus Training_Degree_Prior,AP,0.19550947695234067,0.041114316364192834,0.31062153018711997,CI excluding zero indicates a difference under this sampled test-group design; not external validation.

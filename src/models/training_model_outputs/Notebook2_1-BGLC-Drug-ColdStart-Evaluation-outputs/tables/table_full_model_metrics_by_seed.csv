@@ -1,0 +1,6 @@
+AUROC,AveragePrecision,BrierScore,N_positive,N_sampled_unobserved,positive_prevalence,model,seed,best_epoch,epochs_run,best_validation_AP,checkpoint
+0.8793103448275862,0.8187259392193712,0.13260134325558154,30,87,0.2564102564102564,BGLC-GNN-Full,42,49,67,0.8158646176640956,/kaggle/working/Notebook2_1-BGLC-Drug-ColdStart-Evaluation/checkpoints/bglc-gnn-full_seed_42.pt
+0.9,0.8344614081838077,0.11593781356355318,30,87,0.2564102564102564,BGLC-GNN-Full,43,23,41,0.8708710084127029,/kaggle/working/Notebook2_1-BGLC-Drug-ColdStart-Evaluation/checkpoints/bglc-gnn-full_seed_43.pt
+0.8877394636015327,0.8115382797606029,0.10211268996513843,30,87,0.2564102564102564,BGLC-GNN-Full,44,107,120,0.8239786569247576,/kaggle/working/Notebook2_1-BGLC-Drug-ColdStart-Evaluation/checkpoints/bglc-gnn-full_seed_44.pt
+0.9149425287356323,0.8718916815424914,0.08258843488342049,30,87,0.2564102564102564,BGLC-GNN-Full,45,57,75,0.8532604524407981,/kaggle/working/Notebook2_1-BGLC-Drug-ColdStart-Evaluation/checkpoints/bglc-gnn-full_seed_45.pt
+0.9076628352490422,0.8474498877395552,0.13776913952108677,30,87,0.2564102564102564,BGLC-GNN-Full,46,30,48,0.8860649467491575,/kaggle/working/Notebook2_1-BGLC-Drug-ColdStart-Evaluation/checkpoints/bglc-gnn-full_seed_46.pt

@@ -1,0 +1,4 @@
+split,drug_groups,positive_pairs,sampled_unobserved_pairs,negative_to_positive_ratio,positive_prevalence
+train,90,117,351,3.0,0.25
+validation,19,25,75,3.0,0.25
+test,20,30,87,2.9,0.2564102564102564

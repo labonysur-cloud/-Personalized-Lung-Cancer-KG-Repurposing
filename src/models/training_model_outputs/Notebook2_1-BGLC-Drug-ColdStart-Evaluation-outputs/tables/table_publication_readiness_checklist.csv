@@ -1,0 +1,16 @@
+requirement,status,evidence_or_next_step
+Updated Notebook 1 dataset loaded and reconciled,PASS,/kaggle/input/datasets/labonysurinthecloud/bglc-kg-v2-updated-notebook-1-outputs
+Positive associations split by Drug node,PASS,table_drug_group_split_assignment.csv
+Drug groups disjoint across train/validation/test,PASS,Runtime assertions in grouped split cell
+All incident validation/test drug edges removed,PASS,table_cold_start_graph_edge_mask_audit.csv
+No trainable Drug identity embedding,PASS,BGLCRelationalGraphSAGE.encode uses Drug features only
+Sampled-unobserved candidates exclude every known positive,PASS,table_negative_sampling_by_drug.csv
+Five-seed GNN and baseline comparison,COMPLETED,table_all_model_metrics_by_seed.csv
+Ensemble comparison on identical held-out drug groups,COMPLETED,table_ensemble_model_comparison.csv
+Paired drug-cluster bootstrap uncertainty,COMPLETED,table_paired_group_bootstrap_comparisons.csv
+Repeated grouped cross-validation,NOT_DONE,Recommended next evaluation stage
+Scaffold-based sensitivity analysis,NOT_DONE,Requires valid SMILES and scaffold grouping
+Independent external validation,NOT_DONE,Requires a separately sourced compatible benchmark
+Primary Bangladeshi patient validation,NOT_DONE,Do not claim until approved data are collected and validated
+Patient-specific treatment ranking and path-based XAI,NOT_IMPLEMENTED,Separate modules and evaluations are required
+Clinical utility / Q1 publication readiness,NOT_ESTABLISHED,This notebook is one research evaluation component only

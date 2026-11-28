@@ -1,0 +1,14 @@
+requirement,status,evidence_or_next_step
+Drug-grouped five-fold cross-validation,COMPLETED,table_oof_predictions_drug_grouped_cv.csv
+Validation/test drug incident-edge isolation,COMPLETED,table_graph_edge_mask_audit_drug_grouped_cv.csv
+No trainable Drug identity embedding,COMPLETED,Feature-only Drug input in BGLCRelationalGraphSAGE
+Fold-specific validation and early stopping,COMPLETED,table_training_history_drug_grouped_cv.csv
+Matched feature-baseline comparison,COMPLETED,table_pooled_oof_metrics_drug_grouped_cv.csv
+Cluster bootstrap and paired permutation,COMPLETED,table_paired_cluster_tests_holm_drug_grouped_cv.csv
+Holm multiple-comparison correction,COMPLETED,paired comparison p_Holm_adjusted field
+Missing-SMILES sensitivity,COMPLETED,table_missing_smiles_sensitivity.csv
+Bemis-Murcko scaffold grouped CV,COMPLETED,table_oof_predictions_scaffold_grouped_cv.csv if generated
+Independent external validation,NOT_DONE,Requires separate independent benchmark with provenance
+Primary Bangladeshi patient validation,NOT_DONE,"Requires approved, representative patient cohort"
+Patient-specific treatment ranking and path-based XAI,NOT_IMPLEMENTED,Separate methods and independent evaluation required
+Clinical efficacy/safety/utility,NOT_ESTABLISHED,Not evaluated by association link prediction

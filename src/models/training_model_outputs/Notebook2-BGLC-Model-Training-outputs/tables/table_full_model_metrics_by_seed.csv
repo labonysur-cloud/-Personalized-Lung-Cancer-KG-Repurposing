@@ -1,0 +1,6 @@
+AUROC,AveragePrecision,BrierScore,N_positive,N_sampled_unobserved,positive_prevalence,model,seed,best_epoch,epochs_run,best_validation_AP,checkpoint
+0.900887573964497,0.8491532372445012,0.09024202204583692,26,78,0.25,BGLC-GNN-Full,42,58,76,0.650441342219559,/kaggle/working/Notebook2-BGLC-Model-Training/checkpoints/bglc-gnn-full_seed_42.pt
+0.881163708086785,0.8213338717544469,0.10207825217235239,26,78,0.25,BGLC-GNN-Full,43,27,45,0.7184392736754555,/kaggle/working/Notebook2-BGLC-Model-Training/checkpoints/bglc-gnn-full_seed_43.pt
+0.8545364891518737,0.7712588290889566,0.11906044339560005,26,78,0.25,BGLC-GNN-Full,44,29,47,0.6732845153297714,/kaggle/working/Notebook2-BGLC-Model-Training/checkpoints/bglc-gnn-full_seed_44.pt
+0.8604536489151874,0.79957604207087,0.11859938477939667,26,78,0.25,BGLC-GNN-Full,45,64,82,0.688535788954066,/kaggle/working/Notebook2-BGLC-Model-Training/checkpoints/bglc-gnn-full_seed_45.pt
+0.8964497041420119,0.813650593463966,0.11395584880596703,26,78,0.25,BGLC-GNN-Full,46,30,48,0.6870578578068851,/kaggle/working/Notebook2-BGLC-Model-Training/checkpoints/bglc-gnn-full_seed_46.pt

@@ -1,0 +1,2 @@
+status,check,checkpoint_count
+PASS,all_final_checkpoints_strict_load_and_finite_forward,3

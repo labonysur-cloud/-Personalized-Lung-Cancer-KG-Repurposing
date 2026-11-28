@@ -1,0 +1,75 @@
+{
+  "run_utc": "2026-11-28T21:48:38.707252+00:00",
+  "status": "PASS",
+  "hard_checks": {
+    "frozen_bundle_complete": true,
+    "three_checkpoints_strictly_loaded": true,
+    "feature_dimensions_match_config": true,
+    "all_graph_relation_keys_match_config": true,
+    "global_pair_count_correct": true,
+    "global_scores_finite_and_bounded": true,
+    "known_pairs_excluded_from_novel_patient_ranking": true,
+    "patient_outputs_pseudonymized": true,
+    "required_outputs_exist": true
+  },
+  "frozen_model_run_utc": "2026-11-28T21:26:13.482890+00:00",
+  "checkpoint_audit": [
+    {
+      "seed": 42,
+      "checkpoint_file": "bglc_final_full_graph_seed_42.pt",
+      "sha256": "ce395898f34d3662e44fe652372003e7700e26fc5910b1f52821e8a03113abb7",
+      "final_refit_epochs": 31,
+      "strict_state_dict_load": true,
+      "evaluation_mode": true
+    },
+    {
+      "seed": 43,
+      "checkpoint_file": "bglc_final_full_graph_seed_43.pt",
+      "sha256": "d1eb49d671787113b9e7ce33488e8257c4054472fff360dbe3b607de7b12f42e",
+      "final_refit_epochs": 31,
+      "strict_state_dict_load": true,
+      "evaluation_mode": true
+    },
+    {
+      "seed": 44,
+      "checkpoint_file": "bglc_final_full_graph_seed_44.pt",
+      "sha256": "f7d8ad97e87d82d4dbadd6fec2312cf96a80736ab6f09091c65b3f573d7e32ea",
+      "final_refit_epochs": 31,
+      "strict_state_dict_load": true,
+      "evaluation_mode": true
+    }
+  ],
+  "node_counts": {
+    "Drug": 1066,
+    "Target": 17,
+    "Variant": 2030,
+    "Sample": 1822,
+    "Patient": 1689,
+    "Pathway": 208,
+    "Disease": 1,
+    "Cell_Line": 1342
+  },
+  "feature_shapes": {
+    "Drug": [
+      1066,
+      1025
+    ],
+    "Target": [
+      17,
+      481
+    ]
+  },
+  "global_drug_target_pairs_scored": 18122,
+  "known_source_reported_pairs": 172,
+  "unreported_pairs_scored": 17950,
+  "valid_smiles_drugs": 663,
+  "patients_with_observed_seed_panel_mutations_processed": 1689,
+  "patient_target_evidence_rows": 3539,
+  "patient_drug_hypothesis_rows": 33780,
+  "patient_drug_target_evidence_rows": 65505,
+  "selected_patient_reference": "PT-B4AA60D0C0E3",
+  "device": "cuda",
+  "privacy": "Patient-level output uses per-run HMAC pseudonyms; derived GENIE data remain sensitive and must stay private.",
+  "scientific_scope": "Post-hoc patient mutation-context integration with global uncalibrated Drug-Target association scores; not patient response prediction.",
+  "external_validation": "Not performed in Notebook 3; see Notebook 2.3 limitations."
+}

@@ -1,0 +1,40 @@
+{
+  "project": "BGLC NSCLC knowledge-graph research",
+  "notebook": "Notebook3_BGLC_Patient_Aware_Explainable_Hypothesis_Prioritization.ipynb",
+  "run_utc": "2026-11-28T21:48:38.707252+00:00",
+  "frozen_model_manifest_sha256": "1305b47cda8e258a0bcc35ba7418d5bcac7d213db64fb7d530814a39a5a08ca6",
+  "model_config_sha256": "4000072a72f0c47887f7a94d03fab6d118cb540ab7a43e28520af26a0f2d40f9",
+  "node_mappings_sha256": "b1009f1c829302b665a79700a365a5f99d3562b1570b3c0aed6d3d818d59d566",
+  "checkpoint_sha256": {
+    "42": "ce395898f34d3662e44fe652372003e7700e26fc5910b1f52821e8a03113abb7",
+    "43": "d1eb49d671787113b9e7ce33488e8257c4054472fff360dbe3b607de7b12f42e",
+    "44": "f7d8ad97e87d82d4dbadd6fec2312cf96a80736ab6f09091c65b3f573d7e32ea"
+  },
+  "ensemble_seeds": [
+    42,
+    43,
+    44
+  ],
+  "drug_count": 1066,
+  "target_count": 17,
+  "patient_count_processed": 1689,
+  "global_pair_count": 18122,
+  "valid_smiles_drugs": 663,
+  "ranking_policy": {
+    "only_observed_patient_mutated_targets": true,
+    "known_open_targets_mechanism_pairs_excluded_from_novel_hypotheses": true,
+    "missing_smiles_excluded_from_primary_ranking": true,
+    "primary_rank_key": "maximum unreported drug-target ensemble association score among patient's observed mutated targets",
+    "score_is_calibrated_probability": false
+  },
+  "notebook1_dataset_optional_metadata_loaded": "/kaggle/input/datasets/labonysurinthecloud/bglc-kg-v2-updated-notebook-1-outputs",
+  "interpretation_limits": [
+    "GNN predicts source-reported mechanism association, not efficacy or patient treatment response.",
+    "Patient context is post-hoc graph evidence integration, not a patient-outcome-trained model.",
+    "AACR GENIE is not a Bangladeshi primary patient cohort.",
+    "Missing gene-panel observations are not wild-type calls.",
+    "Pathway annotation does not imply pathway activation.",
+    "GDSC2/PRISM edge counts indicate assay coverage only.",
+    "Patient pseudonyms do not anonymize the underlying sensitive cohort data."
+  ]
+}

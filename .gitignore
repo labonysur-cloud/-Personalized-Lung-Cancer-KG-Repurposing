@@ -59,3 +59,11 @@ data/processed/*
 !data/raw/.gitkeep
 !data/processed/.gitkeep
 *.zip
+
+# -- Large files (>50 MB) excluded from GitHub ----------------------------------
+raw data/BGLC Validation Files/OmicsSomaticMutations.csv
+raw data/BGLC Validation Files/Repurposing_Public_23Q2_Extended_Primary_Data_Matrix.csv
+src/inference/notebook3_all_outputs/Notebook3-BGLC-outputs/tables/patient_drug_target_evidence_top.csv
+src/models/training_model_outputs/Notebook2_3-BGLC-Final-Validation-outputs/reports/Notebook2_2-BGLC-Robust-CV-outputs-source.zip
+src/models/training_model_outputs/Notebook2_2-BGLC-Robust-CV-outputs.zip
+src/models/training_model_outputs/Notebook2_3-BGLC-Final-Validation-outputs.zip
