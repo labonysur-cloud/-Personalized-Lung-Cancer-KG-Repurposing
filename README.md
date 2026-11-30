@@ -1,4 +1,4 @@
-# BGLC-KG: Localized Knowledge Graph & Explainable GNN Platform for Lung Cancer Drug Repurposing
+# An Explainable Knowledge Graph-Based Framework for Personalized Drug Repurposing for Bangladeshi Lung Cancer Patients
 
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![PyTorch Geometric](https://img.shields.io/badge/PyG-HeteroData-orange.svg)](https://pyg.org/)
